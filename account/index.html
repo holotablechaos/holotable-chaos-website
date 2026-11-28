@@ -69,6 +69,7 @@
             <button type="button" role="tab" id="account-tab-sign-in-methods" aria-controls="sign-in-methods" aria-selected="false" tabindex="-1">Sign-in</button>
             <button type="button" role="tab" id="account-tab-alerts" aria-controls="alerts" aria-selected="false" tabindex="-1">Alerts</button>
             <button type="button" role="tab" id="account-tab-activity" aria-controls="activity" aria-selected="false" tabindex="-1">Activity</button>
+            <button type="button" role="tab" id="account-tab-listening" aria-controls="listening" aria-selected="false" tabindex="-1">Listening</button>
             <button type="button" role="tab" id="account-tab-your-data" aria-controls="your-data" aria-selected="false" tabindex="-1">Your data</button>
           </div>
 
@@ -173,6 +174,18 @@
             </div>
           </article>
 
+          <article class="panel account-tabpanel" id="listening" role="tabpanel" aria-labelledby="account-tab-listening" hidden>
+            <span class="card-kicker">LISTENING</span>
+            <h2>Your listening</h2>
+            <p class="panel-lead">Your place in each episode is saved to your account, so you can pick up on another device. Only you can see these lists.</p>
+            <div class="activity-grid">
+              <section aria-labelledby="listening-later-title"><h3 id="listening-later-title">Listen later</h3><div id="listening-later"><p class="empty-note">Loading…</p></div></section>
+              <section aria-labelledby="listening-favorites-title"><h3 id="listening-favorites-title">Favorites</h3><div id="listening-favorites"><p class="empty-note">Loading…</p></div></section>
+              <section aria-labelledby="listening-history-title"><h3 id="listening-history-title">Listened</h3><div id="listening-history"><p class="empty-note">Loading…</p></div></section>
+            </div>
+            <p class="save-status" id="listening-status" role="status" aria-live="polite"></p>
+          </article>
+
           <article class="panel account-tabpanel" id="your-data" role="tabpanel" aria-labelledby="account-tab-your-data" hidden>
             <span class="card-kicker">YOUR DATA</span>
             <h2>Download or delete</h2>
@@ -198,8 +211,10 @@
     <script src="../assets/js/account-core.js"></script>
     <script src="../assets/js/edit-mode.js"></script>
     <script src="../assets/js/activity.js"></script>
+    <script src="listening.js"></script>
     <script src="account.js"></script>
     <script src="../assets/js/site-header.js"></script>
     <script src="../assets/js/beta-notice.js"></script>
+    <script src="../podcast/listening.js"></script>
   </body>
 </html>

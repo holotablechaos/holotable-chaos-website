@@ -375,3 +375,17 @@ footer .brand{min-height:44px}
 @media(max-width:480px){.feedback-send-account{margin-left:0}}
 .account-tabs{max-width:900px;padding-bottom:0;border-bottom:0}
 @media(max-width:560px){.account-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.account-tabs [role="tab"]{padding:0 6px}}
+.episode-actions-wrap{margin-top:16px}
+.episode-actions{display:flex;flex-wrap:wrap;gap:8px}
+.episode-action{min-height:44px;padding:0 14px;border:1px solid #60c9ff55;background:#0a1726;color:#c2d2e3;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.episode-action:hover{border-color:var(--blue);color:var(--blue)}
+.episode-action[aria-pressed="true"]{border-color:var(--blue);background:#60c9ff18;color:var(--blue)}
+.episode-action:disabled{opacity:.6;cursor:progress}
+.episode-actions-compact .episode-action{padding:0 10px;font-size:11px}
+.episode-actions-status{margin:6px 0 0;color:#aab8c9;font-size:12px}
+.episode-actions-status:empty{display:none}
+.listening-list{gap:0}
+.listening-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.listening-item:first-child{border-top:0;padding-top:0}
+.listening-item-text{display:grid;gap:2px;min-width:0}
+.button-small{min-height:44px;padding:8px 12px;gap:8px;flex:none;cursor:pointer;background:transparent}

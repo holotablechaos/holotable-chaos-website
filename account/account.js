@@ -354,14 +354,23 @@
 
   // ---------- activity (filled in by later features when present) ----------
   async function loadActivity() {
-    if (typeof window.HCActivity === "function") await window.HCActivity(client, state);
+    // Each part is optional: a failed or interrupted request (for example when leaving the page) just
+    // leaves that part's empty note in place.
+    if (typeof window.HCActivity === "function") await Promise.resolve().then(() => window.HCActivity(client, state)).catch(() => {});
+  }
+  // The Listening tab's lists load the first time the tab is opened, not with every page view.
+  let listeningLoaded = false;
+  function loadListening() {
+    if (listeningLoaded || !state.user || typeof window.HCListeningTab !== "function") return;
+    listeningLoaded = true;
+    Promise.resolve().then(() => window.HCListeningTab(client, state)).catch(() => { listeningLoaded = false; });
   }
 
   // ---------- tabs (same WAI-ARIA pattern as the admin dashboard) ----------
   // Each tab panel keeps its old section id, so links like #alerts open the matching tab. With no
   // matching hash the page opens on Profile and the URL is left alone (sign-in returns use the hash).
   const tablist = $("account-tabs");
-  const TABS = ["profile", "sign-in-methods", "alerts", "activity", "your-data"];
+  const TABS = ["profile", "sign-in-methods", "alerts", "activity", "listening", "your-data"];
   const ALIASES = { "sign-in": "sign-in-methods", data: "your-data" };
   let currentTab = "profile";
   const tabButton = (id) => $(`account-tab-${id}`);
@@ -379,12 +388,16 @@
       $(tab).hidden = !selected;
     });
     currentTab = id;
+    if (id === "listening") loadListening();
     if (focus) tabButton(id).focus();
     if (updateHash) { try { history.replaceState(null, "", `#${id}`); } catch { /* ignore */ } }
   }
   // Switching tabs with unsaved edits asks first; Leave discards them.
   async function requestTab(id, { focus = false } = {}) {
-    if (id === currentTab) return true;
+    if (id === currentTab) {
+      if (focus) tabButton(id).focus();
+      return true;
+    }
     if (window.HCEdit && window.HCEdit.anyDirty()) {
       const leave = await window.HCEdit.confirm({ title: "Unsaved changes", message: "You have unsaved changes. Leave without saving?",
         confirmLabel: "Leave", cancelLabel: "Cancel" });
@@ -449,6 +462,7 @@
     renderMethods();
     renderAlertsView();
     loadActivity();
+    if (currentTab === "listening") { listeningLoaded = false; loadListening(); }
     return true;
   }
 
