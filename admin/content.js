@@ -12,7 +12,7 @@
     const { data } = await client.rpc("admin_content_counts");
     if (!data) return [];
     return [["QotW answers", data.answers], ["Answers to the open question", data.answers_open_question],
-            ["Open roster requests", data.roster_open], ["Requests to triage", data.roster_received],
+            ["Open roster requests", data.roster_open], ["New roster requests", data.roster_received],
             ["New feedback", data.feedback_received]];
   };
 
