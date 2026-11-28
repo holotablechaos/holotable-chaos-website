@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-11-28T18:17:30Z",
+  "last_successful_refresh": "2026-11-28T21:32:06Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "627e97c4fd227d3e24966fc5ef819343",
+      "uid": "735a6b5aa7dffad7c9147bfd4baadbb3",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-11-28",
       "end_date": "2026-11-28",
@@ -19,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "b0de4e0bfe39d8f22883fd87eb818655",
+      "uid": "1dd1a2c29a94ea384d2c1026669d4a42",
       "title": "Galactic Bounties II - Special Event",
       "start_date": "2026-11-29",
       "end_date": "2026-11-29",
@@ -33,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "55e6fc3a66b53b398d3475474c9238a6",
+      "uid": "9c183f4c2add730d1a062db113daea0c",
       "title": "Jakku Omega Battle - Omega Battles",
       "start_date": "2026-11-30",
       "end_date": "2026-11-30",
@@ -47,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "d393b3b5da195c43b56036585e3bb5ac",
+      "uid": "b3d4c994e819891cc0cd21ffc46d3222",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-11-30",
       "end_date": "2026-11-30",
@@ -61,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "0225ae884595d87c3655f5190f54bc0a",
+      "uid": "0abe1e5930a7d1b13731c1e54aef4c7f",
       "title": "Training Droid Smuggling - Resource Event",
       "start_date": "2026-12-01",
       "end_date": "2026-12-01",
@@ -75,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "61c2871c24fd9c6b25d3cedf1b96e675",
+      "uid": "aeba150860682f66d7dfb5d5174cbdd8",
       "title": "Places of Power - Assault Battles",
       "start_date": "2026-12-02",
       "end_date": "2026-12-02",
@@ -89,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "991aac3853586f0b4640d18ffa459fd5",
+      "uid": "9a3bca9bab8bcc4e19ae08074d5e6c8c",
       "title": "Smuggler's Run II - Resource Event",
       "start_date": "2026-12-02",
       "end_date": "2026-12-02",
@@ -103,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "bd708aea56b8f2d285f7625269f39754",
+      "uid": "3727a44275aece2ae34ff8f5a0dffa6e",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2026-12-07",
       "end_date": "2026-12-07",
