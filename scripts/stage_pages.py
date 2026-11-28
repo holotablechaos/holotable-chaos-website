@@ -42,6 +42,8 @@ ASSETS = (
     "community/qotw.json",
     "podcast/archive.js",
     "podcast/playback-progress.js",
+    "podcast/listening.js",
+    "account/listening.js",
     "roster-review/form.js",
     "roster-review/account.js",
     "assets/js/supabase-config.js",
