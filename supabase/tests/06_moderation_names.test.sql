@@ -6,6 +6,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select no_plan();
 \ir _helpers.psql
+\ir _direct_text_writes.psql
 
 create function pg_temp.as_user(p_user uuid) returns void language sql as $$
   select set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);

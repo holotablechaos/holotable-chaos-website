@@ -215,7 +215,10 @@
     const row = { id: state.user.id, ...result.row, avatar_source: chosen ? chosen.value : null };
     $("profile-save").disabled = true;
     setStatus(status, "Saving…", "");
-    const { error } = await client.from("profiles").upsert(row);
+    const before = state.profile || {};
+    const changed = (key) => (row[key] || "") !== (before[key] || "") ? row[key] : null;
+    const error = await A.checkText(client, "profile", [changed("bio")], [changed("display_name"), changed("in_game_name")])
+      || (await client.from("profiles").upsert(row)).error;
     $("profile-save").disabled = false;
     if (error) {
       const message = A.friendlyError(error);

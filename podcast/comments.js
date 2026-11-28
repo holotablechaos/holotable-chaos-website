@@ -270,7 +270,14 @@
     return { form, textarea };
   }
 
+  async function checked(text) {
+    const client = await getClient();
+    const failure = client ? await A.checkText(client, "comment", [text]) : null;
+    if (failure) throw failure;
+  }
+
   async function postComment(text, parent, replyTo) {
+    await checked(text);
     const created = await write((client) => client.from("comments")
       .insert({ episode, user_id: me, body: text, parent_id: parent ? parent.id : null, reply_to_user: replyTo || null })
       .select("id").single());
@@ -373,6 +380,7 @@
         if (!text) { error.textContent = "Write something first."; error.hidden = false; return false; }
         if (text === item.body) { setTimeout(finish, 0); return true; }
         try {
+          await checked(text);
           await write((client) => client.from("comments").update({ body: text }).eq("id", item.id).select("id").single());
           const fresh = await read("comment_item", { p_comment: item.id });
           Object.assign(item, fresh);

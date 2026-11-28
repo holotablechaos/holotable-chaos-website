@@ -3,6 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select no_plan();
 \ir _helpers.psql
+\ir _direct_text_writes.psql
 
 select pg_temp.new_user('d@example.test', 'discord', true, '100000000000000001') as d_id \gset
 select pg_temp.new_user('g@example.test', 'google', true) as g_id \gset
