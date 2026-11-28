@@ -1,9 +1,17 @@
 name: Deploy GitHub Pages
+# Automatic retries (started by the retry_deploy job below) are titled with their attempt number.
+run-name: ${{ inputs.attempt && inputs.attempt != '1' && format('Deploy GitHub Pages (automatic retry, attempt {0} of 3)', inputs.attempt) || '' }}
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      attempt:
+        description: "Deploy attempt number (set by the automatic retry; leave at 1)"
+        required: false
+        default: "1"
+        type: string
   schedule:
     - cron: "23 10 * * *"
 
@@ -66,3 +74,95 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # GitHub's artifact service sometimes loses track of a fresh upload: the deploy step then fails with
+  # 'No artifacts named "github-pages" were found' even though the upload succeeded. "Re-run failed jobs" can't fix
+  # that (it uploads a second artifact), so this job waits two minutes and starts a fresh run of this workflow on
+  # main, at most 3 attempts in total. Any other failure (calendar, build, upload, permissions) is not retried.
+  # The fresh run joins the "pages" concurrency group above, so it never overlaps another deploy: it replaces this
+  # run, and a newer push or deploy replaces both. It checks out main, so it always deploys the newest content.
+  retry_deploy:
+    needs: deploy
+    if: ${{ failure() && needs.deploy.result == 'failure' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.run_id }}
+      RUN_ATTEMPT: ${{ github.run_attempt }}
+      ATTEMPT_INPUT: ${{ inputs.attempt }}
+      MAX_ATTEMPTS: "3"
+      WAIT_SECONDS: "120"
+    steps:
+      - name: Check whether the deploy hit the artifact glitch
+        id: check
+        run: |
+          set -euo pipefail
+          note() { printf '%s\n' "$*" >> "$GITHUB_STEP_SUMMARY"; }
+          glitch='No artifacts named "github-pages" were found'
+
+          attempt="${ATTEMPT_INPUT:-1}"
+          if ! [[ "$attempt" =~ ^[0-9]{1,3}$ ]] || (( 10#$attempt < 1 )); then attempt=1; fi
+          attempt=$((10#$attempt))
+
+          jobs_json="$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs?per_page=100")"
+          job_id="$(jq -r '[.jobs[] | select(.name == "deploy")][0].id // empty' <<<"$jobs_json")"
+          failed_steps="$(jq -r '[.jobs[] | select(.name == "deploy")][0].steps // [] | map(select(.conclusion == "failure") | .name) | join(", ")' <<<"$jobs_json")"
+          upload="$(jq -r '[.jobs[] | select(.name == "deploy")][0].steps // [] | map(select(.name == "Upload Pages artifact") | .conclusion)[0] // empty' <<<"$jobs_json")"
+
+          # curl, not gh api: newer gh versions refuse to print logs that contain terminal colour codes.
+          errors=""
+          if [[ -n "$job_id" ]]; then
+            for _ in 1 2 3; do
+              if logs="$(curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                         "$GITHUB_API_URL/repos/$REPO/actions/jobs/$job_id/logs")"; then
+                errors="$(grep -F '##[error]' <<<"$logs" || true)"
+                break
+              fi
+              sleep 10
+            done
+          fi
+
+          if [[ "$failed_steps" != "Deploy to GitHub Pages" || "$upload" != "success" ]] \
+             || ! grep -qF "$glitch" <<<"$errors" \
+             || grep -qiE 'permission|forbidden|not allowed|unauthori[sz]ed|HTTP 40[13]' <<<"$errors"; then
+            note "### Deploy not retried automatically"
+            note "The deploy failed for a reason other than GitHub's artifact glitch (failed step: ${failed_steps:-unknown}), so no retry was started. Check the deploy job's log."
+            echo "action=none" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if (( attempt >= MAX_ATTEMPTS )); then
+            note "### Deploy retries ran out"
+            note "The deploy hit GitHub's artifact glitch ('$glitch') on attempt $attempt of $MAX_ATTEMPTS, so no more automatic retries will run and the site was **not** updated by this run."
+            note "When GitHub's status page is clear, start a fresh run: Actions → Deploy GitHub Pages → Run workflow (branch main), or \`gh workflow run pages.yml --ref main\`. Don't use \"Re-run failed jobs\"; it uploads a second artifact and fails again."
+            echo "::error title=Deploy retries ran out::The Pages deploy hit GitHub's artifact glitch on all $MAX_ATTEMPTS attempts. Start a fresh run of pages.yml on main when GitHub's status page is clear."
+            echo "action=exhausted" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          next=$((attempt + 1))
+          note "### Deploy hit GitHub's artifact glitch (attempt $attempt of $MAX_ATTEMPTS)"
+          note "The upload succeeded but the deploy step reported '$glitch'. Attempt $next of $MAX_ATTEMPTS will start on main in $((WAIT_SECONDS / 60)) minutes as a fresh run titled \"Deploy GitHub Pages (automatic retry, attempt $next of $MAX_ATTEMPTS)\". That run replaces this one, which may then show as cancelled."
+          echo "action=retry" >> "$GITHUB_OUTPUT"
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+
+      - name: Wait before retrying
+        if: steps.check.outputs.action == 'retry'
+        run: sleep "$WAIT_SECONDS"
+
+      - name: Start a fresh deploy run on main
+        if: steps.check.outputs.action == 'retry'
+        env:
+          NEXT_ATTEMPT: ${{ steps.check.outputs.next }}
+        run: |
+          set -euo pipefail
+          if ! gh api -X POST "repos/$REPO/actions/workflows/pages.yml/dispatches" -f ref=main -f "inputs[attempt]=$NEXT_ATTEMPT"; then
+            printf '%s\n' "### Retry could not be started" "Starting attempt $NEXT_ATTEMPT failed. Start a fresh run of pages.yml on main by hand." >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=Deploy retry not started::Could not start a fresh run of pages.yml on main."
+            exit 1
+          fi
+          echo "Started attempt $NEXT_ATTEMPT of $MAX_ATTEMPTS on main."
