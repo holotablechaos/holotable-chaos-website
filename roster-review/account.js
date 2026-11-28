@@ -163,7 +163,9 @@
       setError("rr-goals", v.goals ? "" : "Tell the crew what you're working toward."); ok = ok && Boolean(v.goals);
       if (!ok) { formStatus.textContent = "Please fix the highlighted fields."; formStatus.dataset.kind = "error"; return false; }
       const row = { ally_code: v.ally, swgoh_gg_url: v.gg || null, in_game_name: v.ign || null, goals: v.goals, current_projects: v.projects || null };
-      const { data, error } = open
+      const changed = (key) => (open && (row[key] || "") === (open[key] || "") ? null : row[key]);
+      const checkFailure = await A.checkText(client, "roster_request", [changed("goals"), changed("current_projects")], [changed("in_game_name")]);
+      const { data, error } = checkFailure ? { data: null, error: checkFailure } : open
         ? await client.from("roster_requests").update(row).eq("id", open.id).select().single()
         : await client.from("roster_requests").insert({ ...row, user_id: me.id }).select().single();
       if (error) { formStatus.textContent = A.friendlyError(error); formStatus.dataset.kind = "error"; return false; }

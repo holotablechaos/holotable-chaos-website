@@ -3,6 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select no_plan();
 \ir _helpers.psql
+\ir _direct_text_writes.psql
 
 insert into private.owner_claim (email) values ('owner@example.test');
 select pg_temp.new_user('owner@example.test', 'google', true) as owner_id \gset

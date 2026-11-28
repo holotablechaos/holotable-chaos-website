@@ -1,0 +1,7 @@
+-- These tests check each table's own rules (row-level security, the blocked-words filter, rate limits,
+-- bans) by writing to the tables directly. The "check the text first" step added in
+-- 20261211000000_text_checks.sql is tested on its own in 18_text_checks.test.sql (and end to end by
+-- the browser suites), so it is switched off here for this test's transaction only. Every test
+-- rolls back at the end, which puts the real function back.
+create or replace function private.consume_text_approvals(p_kind text, p_texts text[])
+returns boolean language sql security definer set search_path = '' as $$ select false $$;

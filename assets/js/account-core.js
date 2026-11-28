@@ -201,6 +201,20 @@
     return message || "Something went wrong. Please try again.";
   }
 
+  // Text a listener saves is checked first: the check counts toward the rate limit whether it passes
+  // or not, and approves only that exact text for one save. Pass only the text that changed. Returns
+  // null when it may be saved, or an error with the usual message.
+  async function checkText(client, kind, texts, names) {
+    const keep = (list) => (list || []).filter((text) => typeof text === "string" && text.trim() !== "").map((text) => text.trim());
+    const pTexts = keep(texts);
+    const pNames = keep(names);
+    if (!pTexts.length && !pNames.length) return null;
+    const { data, error } = await client.rpc("check_text", { p_kind: kind, p_texts: pTexts, p_names: pNames });
+    if (error) return error;
+    if (data && data.ok === true) return null;
+    return { message: data && data.reason === "too_long" ? "That text is too long. Please shorten it." : "That text isn't allowed. Please reword it." };
+  }
+
   function isConfigured(config) {
     return Boolean(config && /^https:\/\/[a-z0-9-]+\.supabase\.co$|^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(config.url || "")
       && typeof config.publishableKey === "string" && config.publishableKey.length > 20);
@@ -294,6 +308,7 @@
     providerLabel,
     missingProviders,
     friendlyError,
+    checkText,
     isConfigured,
     createClient,
     loadSupabase,

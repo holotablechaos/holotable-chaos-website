@@ -97,7 +97,8 @@
     sending = true;
     sendButton.disabled = true;
     sendButton.textContent = "Sending…";
-    const { data, error: failure } = await client.from("feedback")
+    const checkFailure = await A.checkText(client, "feedback", [subject, message]);
+    const { data, error: failure } = checkFailure ? { data: null, error: checkFailure } : await client.from("feedback")
       .insert({ user_id: me.id, message_type: type, subject, message })
       .select("id, message_type, subject, message, status, created_at, status_changed_at").single();
     sending = false;
@@ -169,8 +170,12 @@
     async onSave() {
       const problem = check(edit.type.value, edit.subject.value.trim(), edit.message.value.trim());
       if (problem) { editStatus.textContent = problem[0]; editStatus.dataset.kind = "error"; return false; }
-      const { data, error: failure } = await client.from("feedback")
-        .update({ message_type: edit.type.value, subject: edit.subject.value.trim(), message: edit.message.value.trim() })
+      const subject = edit.subject.value.trim();
+      const message = edit.message.value.trim();
+      const checkFailure = await A.checkText(client, "feedback",
+        [subject !== latest.subject ? subject : null, message !== latest.message ? message : null]);
+      const { data, error: failure } = checkFailure ? { data: null, error: checkFailure } : await client.from("feedback")
+        .update({ message_type: edit.type.value, subject, message })
         .eq("id", latest.id).select("id, message_type, subject, message, status, created_at, status_changed_at").single();
       if (failure) { editStatus.textContent = A.friendlyError(failure); editStatus.dataset.kind = "error"; return false; }
       latest = data;

@@ -4,6 +4,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select no_plan();
 \ir _helpers.psql
+\ir _direct_text_writes.psql
 
 -- ---------------- the catalog: which public functions can touch the lists ----------------
 select is(

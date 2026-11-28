@@ -95,10 +95,10 @@
         const body = textarea.value.trim();
         if (!body) { error.textContent = "Write an answer first."; error.hidden = false; textarea.focus(); return false; }
         if (body.length > 1000) { error.textContent = "Answers can be up to 1000 characters."; error.hidden = false; return false; }
-        const request = saved
+        const checkFailure = await A.checkText(client, "qotw_answer", [saved && saved.body === body ? null : body]);
+        const { data, error: saveError } = checkFailure ? { data: null, error: checkFailure } : await (saved
           ? client.from("qotw_answers").update({ body }).eq("id", saved.id).select("id, body, updated_at").single()
-          : client.from("qotw_answers").insert({ episode: currentEpisode, user_id: me.id, body }).select("id, body, updated_at").single();
-        const { data, error: saveError } = await request;
+          : client.from("qotw_answers").insert({ episode: currentEpisode, user_id: me.id, body }).select("id, body, updated_at").single());
         if (saveError) { error.textContent = A.friendlyError(saveError); error.hidden = false; return false; }
         saved = data;
         renderView();
