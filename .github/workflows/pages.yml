@@ -67,6 +67,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build allowlisted static site
         run: python3 scripts/stage_pages.py
+      - name: Add the latest comments for visitors without JavaScript
+        run: python3 scripts/render_comment_snapshots.py _site
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

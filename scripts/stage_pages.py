@@ -43,6 +43,7 @@ ASSETS = (
     "podcast/archive.js",
     "podcast/playback-progress.js",
     "podcast/listening.js",
+    "podcast/comments.js",
     "account/listening.js",
     "roster-review/form.js",
     "roster-review/account.js",
@@ -56,6 +57,7 @@ ASSETS = (
     "admin/admin.js",
     "admin/moderation.js",
     "admin/content.js",
+    "admin/comments.js",
 )
 AUDIO_FILES = (
     "Holotable Chaos/Ep. 1 - Intro to Holotable Chaos/Episode 1 - Intro to Holotable Chaos.mp3",

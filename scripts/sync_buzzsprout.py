@@ -502,10 +502,11 @@ def _episode_page(episode: dict[str, Any]) -> str:
     <main>
       <section class="page-intro"><p class="eyebrow"><span></span> THE SHOW / EPISODE {number}</p><h1>{safe_title}</h1>{date_block}{episode_link_block}<p><a class="card-link" href="../index.html">← Back to all episodes</a></p></section>
       <section class="page-content" aria-label="Episode {number} player"><article class="episode-card"><span class="card-kicker">LISTEN TO THE EPISODE</span>{audio_block}</article>{description_block}{navigation_block}</section>
+      <section class="page-content episode-comments" id="comments" aria-labelledby="comments-title" data-episode="{number}"><div class="comments-head"><h2 id="comments-title">Comments</h2><a class="card-link comments-jump" href="#comments-newest">Jump to newest <span aria-hidden="true">↓</span></a></div><div class="comments-body" id="comments-body"><!-- HC_COMMENTS_SNAPSHOT_START --><p class="empty-note">Turn on JavaScript to read the comments and join the conversation.</p><!-- HC_COMMENTS_SNAPSHOT_END --><span id="comments-newest"></span></div></section>
     </main>
     <footer><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../../privacy/index.html">Privacy</a> · <a href="../../terms/index.html">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
     <script src="../playback-progress.js"></script>
-    <script src="../../assets/js/supabase-config.js" defer></script><script src="../../assets/js/account-core.js" defer></script><script src="../../assets/js/site-header.js" defer></script><script src="../../assets/js/beta-notice.js" defer></script><script src="../listening.js" defer></script>
+    <script src="../../assets/js/supabase-config.js" defer></script><script src="../../assets/js/account-core.js" defer></script><script src="../../assets/js/site-header.js" defer></script><script src="../../assets/js/beta-notice.js" defer></script><script src="../listening.js" defer></script><script src="../../assets/js/edit-mode.js" defer></script><script src="../comments.js" defer></script>
   </body>
 </html>
 '''

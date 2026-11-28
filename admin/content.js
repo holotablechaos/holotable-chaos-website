@@ -13,7 +13,7 @@
     if (!data) return [];
     return [["QotW answers", data.answers], ["Answers to the open question", data.answers_open_question],
             ["Open roster requests", data.roster_open], ["New roster requests", data.roster_received],
-            ["New feedback", data.feedback_received]];
+            ["New feedback", data.feedback_received], ["Comments", data.comments], ["Open comment reports", data.comment_reports_open]];
   };
 
   // CSV with formula-injection protection (cells starting with = + - @ are prefixed with ').
@@ -47,7 +47,7 @@
       const extras = el("div", { className: "admin-subsection" }, [
         el("h3", { text: "Discord alerts" }),
         el("p", { className: "panel-lead", id: "admin-alerts-status", text: alerts
-          ? "On: new answers, roster requests and feedback are posted to the admin channel."
+          ? "On: new answers, roster requests, feedback and comment reports are posted to the admin channel."
           : "Off: no webhook is set yet, so new submissions aren't posted to Discord. Everything else works." }),
       ]);
       if (state.isOwner) {
