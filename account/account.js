@@ -356,10 +356,14 @@
   async function loadActivity() {
     // Each part is optional: a failed or interrupted request (for example when leaving the page) just
     // leaves that part's empty note in place.
-    await Promise.all([
-      typeof window.HCActivity === "function" ? Promise.resolve().then(() => window.HCActivity(client, state)).catch(() => {}) : null,
-      typeof window.HCListeningTab === "function" ? Promise.resolve().then(() => window.HCListeningTab(client, state)).catch(() => {}) : null,
-    ]);
+    if (typeof window.HCActivity === "function") await Promise.resolve().then(() => window.HCActivity(client, state)).catch(() => {});
+  }
+  // The Listening tab's lists load the first time the tab is opened, not with every page view.
+  let listeningLoaded = false;
+  function loadListening() {
+    if (listeningLoaded || !state.user || typeof window.HCListeningTab !== "function") return;
+    listeningLoaded = true;
+    Promise.resolve().then(() => window.HCListeningTab(client, state)).catch(() => { listeningLoaded = false; });
   }
 
   // ---------- tabs (same WAI-ARIA pattern as the admin dashboard) ----------
@@ -384,6 +388,7 @@
       $(tab).hidden = !selected;
     });
     currentTab = id;
+    if (id === "listening") loadListening();
     if (focus) tabButton(id).focus();
     if (updateHash) { try { history.replaceState(null, "", `#${id}`); } catch { /* ignore */ } }
   }
@@ -457,6 +462,7 @@
     renderMethods();
     renderAlertsView();
     loadActivity();
+    if (currentTab === "listening") { listeningLoaded = false; loadListening(); }
     return true;
   }
 
