@@ -519,3 +519,15 @@ footer .brand{min-height:44px}
 .discord-link-extra{display:none}
 .account-menu-button{max-width:160px}
 }
+/* Wide screens (1440px and up): the nav sits on the true centre of the header. The logo stays left and the
+   Discord, search and account group stays right. Between 1440 and 1679px the account name is capped so the
+   group never reaches the nav; below 1440px the layout above applies. */
+@media(min-width:1440px){
+.site-header nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:0;gap:28px}
+.discord-link{margin-left:auto}
+.account-menu-button{max-width:140px}
+}
+@media(min-width:1680px){
+.site-header nav{gap:38px}
+.account-menu-button{max-width:220px}
+}
