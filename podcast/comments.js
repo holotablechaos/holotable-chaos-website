@@ -104,7 +104,7 @@
 
   function renderComment(item, thread) {
     const isReply = Boolean(item.parent_id);
-    const li = el("li", { className: `comment${isReply ? " comment-reply" : ""}${item.state !== "visible" ? ` comment-${item.state}` : ""}`, "data-id": item.id });
+    const li = el("li", { className: `comment${isReply ? " comment-reply" : ""}${item.state !== "visible" ? ` comment-${item.state}` : ""}`, "data-id": item.id, id: `comment-${item.id}` });
     li._item = item;
     const meta = el("div", { className: "comment-meta" });
     const content = el("div", { className: "comment-body" });
@@ -172,6 +172,7 @@
       more: el("button", { type: "button", className: "comment-action comment-more-replies" }), lastReply: null, loaded: 0, formHost: el("div", { className: "comment-reply-host" }) };
     const li = renderComment(item, thread);
     thread.li = li;
+    li._thread = thread;
     (item.replies || []).forEach((reply) => addReply(thread, reply));
     thread.hasMore = Boolean(item.has_more);
     thread.more.addEventListener("click", () => loadMoreReplies(thread));
@@ -479,6 +480,32 @@
     items.forEach((item) => list.append(renderThread(item)));
     A.fill(body, olderButton, items.length ? null : empty, list, newest, composerHost, status);
     renderComposer();
+    focusLinked().catch(() => {});
+  }
+
+  // A link from search (?comment=<id>) opens that comment, loading older comments or more replies if
+  // needed. Only then does the page move (to show the comment the reader asked for).
+  async function focusLinked() {
+    const wanted = new URLSearchParams(window.location.search).get("comment");
+    if (!wanted || !/^[0-9a-f-]{36}$/i.test(wanted)) return;
+    const find = () => document.getElementById(`comment-${wanted}`);
+    let node = find();
+    if (!node) {
+      const item = await read("comment_item", { p_comment: wanted }).catch(() => null);
+      if (!item || item.state !== "visible" || Number(item.episode) !== episode) { say("That comment is no longer available."); return; }
+      const topId = item.parent_id || item.id;
+      for (let i = 0; i < 10 && !document.getElementById(`comment-${topId}`) && !olderButton.hidden; i += 1) await showOlder();
+      const threadLi = document.getElementById(`comment-${topId}`);
+      if (item.parent_id && threadLi && threadLi._thread) {
+        for (let i = 0; i < 10 && !find() && threadLi._thread.hasMore; i += 1) await loadMoreReplies(threadLi._thread);
+      }
+      node = find();
+    }
+    if (!node) return;
+    node.classList.add("comment-linked");
+    node.tabIndex = -1;
+    node.scrollIntoView({ block: "center", behavior: "instant" });
+    node.focus({ preventScroll: true });
   }
   start();
 })();

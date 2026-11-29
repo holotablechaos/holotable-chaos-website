@@ -3,6 +3,17 @@
 // and no avatar is loaded. When a sign-in session is stored in this browser, the link becomes an
 // avatar-and-name button that opens a small menu: Profile, Admin dashboard (admins only), Sign out.
 // It reads the stored session directly, so pages don't load the Supabase library or call the server.
+// Site search (assets/js/site-search.js) is loaded from here, so every page with the header gets it,
+// including the generated episode and Question of the Week pages, without changing their templates.
+(() => {
+  const me = document.currentScript;
+  if (!me || !me.src || document.querySelector("script[data-site-search]")) return;
+  const script = document.createElement("script");
+  script.src = new URL("site-search.js", me.src).href;
+  script.dataset.siteSearch = "1";
+  document.head.append(script);
+})();
+
 (() => {
   "use strict";
   const A = window.HCAccount;

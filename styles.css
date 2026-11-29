@@ -475,3 +475,25 @@ footer .brand{min-height:44px}
 .board-person{min-width:0;min-height:44px;display:flex;align-items:center}
 .board-score{color:#c2d2e3;font-size:13px;white-space:nowrap}
 @media(max-width:560px){.board-row{grid-template-columns:auto minmax(0,1fr)}.board-score{grid-column:2}}
+.site-header{position:relative}
+.site-search-button{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:1px solid #60c9ff66;background:transparent;color:var(--blue);cursor:pointer}
+.site-search-button:hover,.site-search-button[aria-expanded="true"]{background:#60c9ff18}
+.site-search-panel{position:absolute;left:0;right:0;top:100%;z-index:20;padding:14px 7.1%;background:#081424;border-bottom:1px solid var(--line);box-shadow:0 18px 40px #0009;max-height:min(75vh,640px);overflow:auto}
+.site-search-form{display:grid;gap:6px;max-width:780px}
+.site-search-label{font:600 12px 'DM Sans',sans-serif;color:#c2d2e3}
+.site-search-form input{width:100%;box-sizing:border-box;border:1px solid #7f95ad55;border-radius:2px;background:#071321;color:var(--ink);font:400 15px/1.5 'DM Sans',sans-serif;padding:11px 12px}
+.site-search-form input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.site-search-results{max-width:780px;margin-top:10px}
+.search-group{margin-top:12px}
+.search-group-title{margin:0 0 6px;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.search-results{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.search-result{display:grid;gap:3px;min-height:44px;padding:9px 11px;border:1px solid var(--line);background:#071321;color:var(--ink);overflow-wrap:anywhere}
+.search-result:hover,.search-result:focus-visible{border-color:var(--blue)}
+.search-result-text{color:#aab8c9;font-size:13px}
+.search-result-external{display:inline-block;margin:4px 0 0 11px;font-size:12px}
+.search-see-all{margin:12px 0 0}
+.search-page{max-width:900px}
+.search-page-form{grid-template-columns:minmax(0,1fr) auto}
+.comment-linked{border-color:var(--blue);box-shadow:0 0 0 2px #60c9ff55}
+@media(max-width:760px){.site-search-panel{padding:12px 6%}}
+@media(max-width:560px){.search-page-form{grid-template-columns:1fr}}
