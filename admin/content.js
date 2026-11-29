@@ -13,7 +13,7 @@
     if (!data) return [];
     return [["QotW answers", data.answers], ["Answers to the open question", data.answers_open_question],
             ["Open roster requests", data.roster_open], ["New roster requests", data.roster_received],
-            ["New feedback", data.feedback_received], ["Comments", data.comments], ["Open comment reports", data.comment_reports_open]];
+            ["New feedback", data.feedback_received], ["Comments", data.comments], ["Open comment reports", data.comment_reports_open], ["Open topics", data.topics_open]];
   };
 
   // CSV with formula-injection protection (cells starting with = + - @ are prefixed with ').
