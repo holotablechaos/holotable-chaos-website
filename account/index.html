@@ -54,6 +54,7 @@
 
         <div class="account-signed-in-layout" id="account-signed-in" hidden>
           <div id="beta-banner"></div>
+          <div id="privacy-setup"></div>
           <div id="badges-celebration"></div>
           <div id="badges-notice"></div>
           <article class="panel profile-header">
@@ -68,6 +69,7 @@
 
           <div class="admin-tabs account-tabs" role="tablist" aria-label="Account sections" id="account-tabs">
             <button type="button" role="tab" id="account-tab-profile" aria-controls="profile" aria-selected="true">Profile</button>
+            <button type="button" role="tab" id="account-tab-privacy" aria-controls="privacy" aria-selected="false" tabindex="-1">Privacy</button>
             <button type="button" role="tab" id="account-tab-sign-in-methods" aria-controls="sign-in-methods" aria-selected="false" tabindex="-1">Sign-in</button>
             <button type="button" role="tab" id="account-tab-alerts" aria-controls="alerts" aria-selected="false" tabindex="-1">Alerts</button>
             <button type="button" role="tab" id="account-tab-activity" aria-controls="activity" aria-selected="false" tabindex="-1">Activity</button>
@@ -152,6 +154,33 @@
                 </div>
               </form>
               <p class="save-status" id="badges-status" role="status" aria-live="polite"></p>
+              <p class="field-help review-privacy"><a class="card-link" href="#privacy" id="review-privacy-link">Review privacy choices</a></p>
+            </section>
+          </article>
+
+          <article class="panel account-tabpanel" id="privacy" role="tabpanel" aria-labelledby="account-tab-privacy" hidden>
+            <span class="card-kicker">PRIVACY</span>
+            <h2>Who sees what</h2>
+            <p class="panel-lead">Everything about you is private unless you choose otherwise. Your choices take effect straight away. <a class="card-link" href="../members/index.html">See the member list</a></p>
+            <div class="edit-view" id="privacy-view">
+              <ul class="detail-list alert-summary" id="privacy-summary"><li class="empty-note">Loading…</li></ul>
+              <div class="form-actions">
+                <button type="button" class="button button-outline edit-button" id="privacy-edit" aria-controls="privacy-form">Edit privacy choices</button>
+              </div>
+            </div>
+            <p class="sr-only" id="privacy-announce" aria-live="polite"></p>
+            <form id="privacy-form" class="edit-form" novalidate hidden>
+              <div id="privacy-switches"></div>
+              <div class="form-actions">
+                <button type="submit" class="button button-primary" id="privacy-save">Save</button>
+                <button type="button" class="button button-outline" id="privacy-cancel">Cancel</button>
+              </div>
+            </form>
+            <p class="save-status" id="privacy-status" role="status" aria-live="polite"></p>
+            <section class="account-subsection" aria-labelledby="privacy-preview-title">
+              <h3 id="privacy-preview-title">View as another member</h3>
+              <p class="field-help" id="privacy-preview-note"></p>
+              <div class="badge-preview" id="privacy-preview"></div>
             </section>
           </article>
 
@@ -241,6 +270,8 @@
     <script src="../assets/js/activity.js"></script>
     <script src="listening.js"></script>
     <script src="badges.js"></script>
+    <script src="privacy.js"></script>
+    <script src="../members/members.js"></script>
     <script src="account.js"></script>
     <script src="../assets/js/site-header.js"></script>
     <script src="../assets/js/beta-notice.js"></script>

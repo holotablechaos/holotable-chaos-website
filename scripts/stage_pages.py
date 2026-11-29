@@ -31,6 +31,8 @@ PAGES = (
     "admin/index.html",
     "privacy/index.html",
     "terms/index.html",
+    "members/index.html",
+    "members/profile.html",
     *(f"podcast/episodes/episode-{n}.html" for n in range(1, 18)),
 )
 ASSETS = (
@@ -47,6 +49,9 @@ ASSETS = (
     "podcast/comments.js",
     "account/listening.js",
     "account/badges.js",
+    "account/privacy.js",
+    "members/members.js",
+    "admin/members.js",
     "roster-review/form.js",
     "roster-review/account.js",
     "assets/js/supabase-config.js",
