@@ -54,6 +54,8 @@
 
         <div class="account-signed-in-layout" id="account-signed-in" hidden>
           <div id="beta-banner"></div>
+          <div id="badges-celebration"></div>
+          <div id="badges-notice"></div>
           <article class="panel profile-header">
             <div id="profile-card"></div>
             <p class="profile-header-meta"><span id="account-member-since"></span><span id="account-email"></span></p>
@@ -127,6 +129,30 @@
               </div>
               <p class="field-help blocked-help">Think something was blocked by mistake? Email <a class="card-link" href="mailto:holotablechaos@gmail.com?subject=Holotable%20Chaos%3A%20text%20blocked%20by%20mistake">holotablechaos@gmail.com</a> and we'll take a look.</p>
             </form>
+
+            <section class="account-subsection" id="badge-visibility" aria-labelledby="badge-visibility-title">
+              <h3 id="badge-visibility-title">Show my badges</h3>
+              <div class="edit-view" id="badges-view">
+                <p class="field-help" id="badges-setting-text">Loading…</p>
+                <p class="field-help">Preview: this is how your name looks to other listeners.</p>
+                <div class="badge-preview" id="badges-preview"></div>
+                <div class="form-actions">
+                  <button type="button" class="button button-outline edit-button" id="badges-edit" aria-controls="badges-form">Edit badge setting</button>
+                </div>
+              </div>
+              <p class="sr-only" id="badges-announce" aria-live="polite"></p>
+              <form id="badges-form" class="edit-form" novalidate hidden>
+                <div class="switch-list">
+                  <label class="switch-row"><span><strong>Show my badges</strong><span class="field-help">Who sees this: when on, everyone who sees your name (next to your comments, answers and anywhere else your name appears) sees your top badges. When off, only the show's admins do.</span></span><input type="checkbox" role="switch" id="show-badges" /></label>
+                </div>
+                <p class="field-help badge-always-public-note">One hidden achievement is always public once earned, even with badges off.</p>
+                <div class="form-actions">
+                  <button type="submit" class="button button-primary" id="badges-save">Save</button>
+                  <button type="button" class="button button-outline" id="badges-cancel">Cancel</button>
+                </div>
+              </form>
+              <p class="save-status" id="badges-status" role="status" aria-live="polite"></p>
+            </section>
           </article>
 
           <article class="panel account-tabpanel" id="sign-in-methods" role="tabpanel" aria-labelledby="account-tab-sign-in-methods" hidden>
@@ -172,6 +198,8 @@
               <section aria-labelledby="activity-roster-title"><h3 id="activity-roster-title">Roster review</h3><div id="activity-roster"><p class="empty-note">No request yet. <a class="card-link" href="../roster-review/index.html">Apply for a roster review <span aria-hidden="true">↗</span></a></p></div></section>
               <section aria-labelledby="activity-feedback-title"><h3 id="activity-feedback-title">Questions &amp; feedback</h3><div id="activity-feedback"><p class="empty-note">No messages yet. <a class="card-link" href="../community/index.html#general-questions-feedback">Send a question or feedback <span aria-hidden="true">↗</span></a></p></div></section>
             </div>
+            <section class="account-subsection" aria-labelledby="activity-badges-title"><h3 id="activity-badges-title">Badges</h3><div id="activity-badges"><p class="empty-note">Loading…</p></div></section>
+            <section class="account-subsection" aria-labelledby="activity-milestones-title"><h3 id="activity-milestones-title">Milestones</h3><p class="field-help">Only you can see these.</p><div id="activity-milestones"><p class="empty-note">Loading…</p></div></section>
           </article>
 
           <article class="panel account-tabpanel" id="listening" role="tabpanel" aria-labelledby="account-tab-listening" hidden>
@@ -212,6 +240,7 @@
     <script src="../assets/js/edit-mode.js"></script>
     <script src="../assets/js/activity.js"></script>
     <script src="listening.js"></script>
+    <script src="badges.js"></script>
     <script src="account.js"></script>
     <script src="../assets/js/site-header.js"></script>
     <script src="../assets/js/beta-notice.js"></script>
