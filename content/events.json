@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-11-28T21:32:06Z",
+  "last_successful_refresh": "2026-11-29T18:45:30Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "735a6b5aa7dffad7c9147bfd4baadbb3",
-      "title": "Ground War - Assault Battles",
-      "start_date": "2026-11-28",
-      "end_date": "2026-11-28",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "ASSAULT BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/ground-war\n\nRequires Jedi, Ewoks, or Ugnaught",
-      "url": "https://swgohevents.com/event/ground-war",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "1dd1a2c29a94ea384d2c1026669d4a42",
+      "uid": "5b5617e73cd4112b12a1c92da4c39fc1",
       "title": "Galactic Bounties II - Special Event",
       "start_date": "2026-11-29",
       "end_date": "2026-11-29",
@@ -33,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "9c183f4c2add730d1a062db113daea0c",
+      "uid": "20928d6380328ba724b5439044c876f1",
       "title": "Jakku Omega Battle - Omega Battles",
       "start_date": "2026-11-30",
       "end_date": "2026-11-30",
@@ -47,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "b3d4c994e819891cc0cd21ffc46d3222",
+      "uid": "c796836b31a45c482411e774d573524f",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-11-30",
       "end_date": "2026-11-30",
@@ -61,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "0abe1e5930a7d1b13731c1e54aef4c7f",
+      "uid": "54d409a0bbcea80be86a4a77a90d45db",
       "title": "Training Droid Smuggling - Resource Event",
       "start_date": "2026-12-01",
       "end_date": "2026-12-01",
@@ -75,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "aeba150860682f66d7dfb5d5174cbdd8",
+      "uid": "a30305e45b9d324c629f139088d3c665",
       "title": "Places of Power - Assault Battles",
       "start_date": "2026-12-02",
       "end_date": "2026-12-02",
@@ -89,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "9a3bca9bab8bcc4e19ae08074d5e6c8c",
+      "uid": "2f08a5770e45717adaf113b6f0cd4e51",
       "title": "Smuggler's Run II - Resource Event",
       "start_date": "2026-12-02",
       "end_date": "2026-12-02",
@@ -103,7 +89,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "3727a44275aece2ae34ff8f5a0dffa6e",
+      "uid": "90d4da28f5fd5090e003c295e45f5662",
+      "title": "Credit Heist - Resource Event",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/credit-heist\n\nOccurs roughly every 10-16 days, however, there is no official cadence.\n\nRequires Scoundrels",
+      "url": "https://swgohevents.com/event/credit-heist",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "927c682613713861c4d9dc409f5ccb47",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2026-12-07",
       "end_date": "2026-12-07",
