@@ -24,10 +24,11 @@ select pg_temp.new_user('banned@example.test', 'google', true) as banned_id \gse
 select pg_temp.new_user('gone@example.test', 'google', true) as gone_id \gset
 insert into public.profiles (id, display_name, ally_code) values (:'a_id', 'Fictional Ana', '999999999'), (:'b_id', 'Fictional Ben', '111111111'),
   (:'c_id', 'Fictional Cy', null), (:'d_id', 'Fictional Dee', null), (:'banned_id', 'Fictional Bo', null), (:'gone_id', 'Fictional Gil', null);
--- A, B, Dee, the banned account and Gil are listed; Cy is not.
+-- A, B, Dee, the banned account and Gil are listed; Cy has opted out.
+update public.member_settings set listed = false;
 update public.member_settings set listed = true where user_id in (:'a_id', :'b_id', :'d_id', :'banned_id', :'gone_id');
 update public.member_settings set show_badges = false where user_id = :'d_id';
-insert into private.earned_badges (user_id, badge_key) values (:'a_id', 'first_answer'), (:'d_id', 'first_answer');
+insert into private.earned_badges (user_id, badge_key) values (:'a_id', 'rookie'), (:'d_id', 'rookie');
 select private.qotw_apply(jsonb_build_object('schema', 1, 'current_episode', 6, 'questions',
   (select jsonb_agg(jsonb_build_object('episode', e, 'episode_title', 'Episode ' || e, 'text', 'Fictional question ' || e || '?', 'published_at', '2026-01-01T12:00:00Z'))
      from generate_series(1, 6) e)));
@@ -61,7 +62,7 @@ select is(pg_temp.board('upvotes'), array['1:Fictional Ana:3'], 'upvotes receive
 select ok(public.leaderboard('answers')::text !~ 'Fictional Cy|Fictional Bo', 'unlisted and banned people never appear');
 select ok(public.leaderboard('answers')::text !~ '999999999|111111111|swgoh', 'nothing self-reported appears');
 select ok((select e -> 'member' -> 'badges' from jsonb_array_elements(public.leaderboard('answers') -> 'entries') e where e -> 'member' ->> 'name' = 'Fictional Ana')
-          @> '[{"key": "first_answer"}]', 'badges show for people whose switch is on');
+          @> '[{"key": "rookie"}]', 'badges show for people whose switch is on');
 reset role;
 select pg_temp.new_user('e@example.test', 'google', true) as e_id \gset
 insert into public.qotw_answers (episode, user_id, body) values (6, :'d_id', 'A fictional answer');

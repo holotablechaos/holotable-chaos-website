@@ -32,7 +32,8 @@ select is(
   (select array_agg(c.relname::text order by c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace
     where n.nspname in ('public', 'private') and c.relkind = 'r' and not c.relrowsecurity),
   null, 'every table still has row-level security turned on');
-select is((select count(*)::int from public.member_settings where listed), 0, 'everyone starts unlisted');
+select is((select count(*)::int from public.member_settings where not listed), 0, 'everyone starts listed (display name and picture only)');
+update public.member_settings set listed = false;  -- the rest of this file starts from everyone opted out
 select ok((select bool_and(not show_in_game_name and not show_bio and not show_ally_code and not show_swgoh_gg and not show_role) from public.member_settings),
   'and with every field hidden');
 

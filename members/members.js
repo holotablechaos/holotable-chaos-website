@@ -106,7 +106,7 @@
       load(false);
     });
     more.addEventListener("click", () => load(true));
-    A.fill(app, form, el("p", { className: "field-help" }, ["Want to be listed? Choose what others see on ",
+    A.fill(app, form, el("p", { className: "field-help" }, ["Everyone is listed with their display name and picture unless they opt out. Choose what others see on ",
       el("a", { className: "card-link", href: "../account/index.html#privacy", text: "your account's Privacy tab" }), "."]), status, list,
       el("div", { className: "form-actions" }, [more]));
     await load(false);

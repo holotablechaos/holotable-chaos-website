@@ -36,7 +36,8 @@ select is(
   (select array_agg(c.relname::text order by c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace
     where n.nspname in ('public', 'private') and c.relkind = 'r' and not c.relrowsecurity),
   null, 'every table still has row-level security turned on');
-select is((select count(*)::int from private.badge_catalog where kind = 'badge'), 30, 'the catalog has 30 badges');
+select is((select count(*)::int from private.badge_catalog where kind = 'badge'), 29, 'the catalog has 29 badges');
+select is((select count(*)::int from private.badge_catalog where key = 'first_answer'), 0, 'First Answer is gone (it duplicated Rookie)');
 select is((select array_agg(key order by key) from private.badge_catalog where hidden),
   array['completionist', 'connected', 'crossfader', 'day_one', 'early_listener', 'fan_favorite', 'thread_starter'], 'seven badges are hidden');
 select is((select count(*)::int from private.badge_catalog where key ~ 'staff|admin|award|report|feedback|ally|swgoh|login|streak_login'), 0,
@@ -171,8 +172,9 @@ select private.qotw_apply(jsonb_build_object('schema', 1, 'current_episode', 13,
   (select jsonb_agg(jsonb_build_object('episode', e, 'episode_title', 'Episode ' || e, 'text', 'Fictional question ' || e || '?',
                                        'published_at', '2026-01-01T12:00:00Z')) from generate_series(1, 13) e)));
 insert into public.qotw_answers (episode, user_id, body) values (1, :'c_id', 'A fictional answer');
-select ok(pg_temp.has_badge(:'c_id', 'first_answer') and pg_temp.has_badge(:'c_id', 'rookie') and pg_temp.has_badge(:'c_id', 'm_first_answer'),
-  'one answer earns First Answer, Rookie and the milestone');
+select ok(pg_temp.has_badge(:'c_id', 'rookie') and pg_temp.has_badge(:'c_id', 'm_first_answer'),
+  'one answer earns Rookie and the first-answer milestone');
+select ok(not pg_temp.has_badge(:'c_id', 'first_answer'), 'and nothing tries to award First Answer');
 insert into public.qotw_answers (episode, user_id, body) select e, :'c_id', 'A fictional answer' from generate_series(3, 5) e;
 select ok(pg_temp.has_badge(:'c_id', 'on_a_roll'), 'three questions in a row earn On a Roll');
 select ok(not pg_temp.has_badge(:'c_id', 'regular'), 'four answers are not Regular');
