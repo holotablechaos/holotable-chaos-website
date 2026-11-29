@@ -359,6 +359,7 @@
   async function loadActivity() {
     // Each part is optional: a failed or interrupted request (for example when leaving the page) just
     // leaves that part's empty note in place.
+    if (typeof window.HCBadges === "function") Promise.resolve().then(() => window.HCBadges(client, state)).catch(() => {});
     if (typeof window.HCActivity === "function") await Promise.resolve().then(() => window.HCActivity(client, state)).catch(() => {});
   }
   // The Listening tab's lists load the first time the tab is opened, not with every page view.

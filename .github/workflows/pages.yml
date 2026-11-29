@@ -69,6 +69,8 @@ jobs:
         run: python3 scripts/stage_pages.py
       - name: Add the latest comments for visitors without JavaScript
         run: python3 scripts/render_comment_snapshots.py _site
+      - name: Publish the episode list for the database's episode sync
+        run: python3 scripts/build_episode_index.py _site
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

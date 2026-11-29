@@ -45,6 +45,7 @@ ASSETS = (
     "podcast/listening.js",
     "podcast/comments.js",
     "account/listening.js",
+    "account/badges.js",
     "roster-review/form.js",
     "roster-review/account.js",
     "assets/js/supabase-config.js",

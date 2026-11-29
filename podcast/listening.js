@@ -189,7 +189,41 @@
       }
     };
 
+    // Real playback for badges: only time that passes while the audio plays normally counts. Opening the
+    // player, a restored position and seeking add nothing. Reported with this browser's device id.
+    let lastMediaTime = null;
+    let playedSinceReport = 0;
+    let lastReportAt = 0;
+    let reporting = false;
+    const report = async (force, finished) => {
+      const seconds = Math.floor(playedSinceReport);
+      if (reporting && finished) { setTimeout(() => report(true, true), 400); return; }  // never drop a finish
+      if (reporting || (!finished && seconds < 1) || (!force && Date.now() - lastReportAt < SAVE_EVERY_MS)) return;
+      reporting = true;
+      lastReportAt = Date.now();
+      playedSinceReport -= seconds;
+      const duration = Number.isFinite(player.duration) ? Math.round(player.duration) : null;
+      try {
+        await client.rpc("record_listening", { p_episode: episode, p_device: deviceId(), p_seconds: seconds,
+          p_finished: Boolean(finished), p_duration: duration });
+      } catch { /* listening credit is optional; the player keeps working */ } finally {
+        reporting = false;
+      }
+    };
+    player.addEventListener("play", () => { lastMediaTime = player.currentTime; });
+    player.addEventListener("seeking", () => { lastMediaTime = null; });
+    player.addEventListener("seeked", () => { lastMediaTime = player.paused ? null : player.currentTime; });
+
     player.addEventListener("timeupdate", () => {
+      if (userStarted && !player.paused && !player.seeking) {
+        const now = player.currentTime;
+        if (lastMediaTime !== null) {
+          const step = now - lastMediaTime;
+          if (step > 0 && step < 2) playedSinceReport += step;
+        }
+        lastMediaTime = now;
+        report(false, false);
+      }
       save(false);
       const duration = player.duration;
       if (!autoMarked && Number.isFinite(duration) && duration > 0 && player.currentTime / duration >= LISTENED_SHARE) {
@@ -197,8 +231,20 @@
         if (!has(episode, "listened")) setList(client, episode, "listened", true, true).catch(() => {});
       }
     });
-    player.addEventListener("pause", () => { save(true); });
-    player.addEventListener("ended", () => { save(true); });
+    player.addEventListener("pause", () => { save(true); if (userStarted) report(true, false); lastMediaTime = null; });
+    player.addEventListener("ended", () => { save(true); if (userStarted) report(true, true); lastMediaTime = null; });
+  }
+
+  // A random identifier for this browser, kept with its saved progress (never shown to anyone).
+  function deviceId() {
+    const key = "holotable-chaos:device-id:v1";
+    let id = read(key);
+    if (!id || !/^[0-9a-f-]{36}$/.test(id)) {
+      id = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID()
+        : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (c ^ (Math.random() * 16 >> c / 4)).toString(16));
+      write(key, id);
+    }
+    return id;
   }
 
   // ---------- start ----------

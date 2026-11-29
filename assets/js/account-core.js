@@ -113,7 +113,21 @@
     return node;
   }
 
-  // Avatar + name (+ optional badge and detail line). Reused for headers, admin lists, answers.
+  // Earned badges beside a name (the server already decided which ones this viewer may see): up to 3 on
+  // wide screens and 1 on phones (CSS). Each has a text label; the always-public one looks different and
+  // says so in words, never by colour alone. Role badges (Owner/Admin) are separate.
+  function badgeList(badges, limit) {
+    const list = (Array.isArray(badges) ? badges : []).filter((badge) => badge && typeof badge.name === "string" && badge.name);
+    if (!list.length) return null;
+    return el("span", { className: "earned-badges", role: "list", "aria-label": "Badges" }, list.slice(0, limit || 3).map((badge) =>
+      el("span", { role: "listitem", className: `earned-badge${badge.always_public ? " earned-badge-legendary" : ""}` }, [
+        el("span", { className: "earned-badge-icon", "aria-hidden": "true", text: badge.always_public ? "✦" : "◆" }),
+        el("span", { className: "earned-badge-name", text: badge.always_public ? `${badge.name} (hidden achievement)` : badge.name }),
+      ])));
+  }
+
+  // Avatar + name (+ optional role badge, earned badges and detail line). Reused for headers, admin lists,
+  // answers and comments.
   function personChip(person, options) {
     const opts = options || {};
     const role = person && person.role;
@@ -123,6 +137,7 @@
         el("span", { className: "person-chip-name" }, [
           el("span", { text: displayName(person) }),
           opts.showRole !== false && role ? el("span", { className: "account-badge", text: role === "owner" ? "Owner" : "Admin" }) : null,
+          opts.showBadges !== false ? badgeList(person && person.badges, opts.badgeLimit) : null,
         ]),
         opts.detail ? el("span", { className: "person-chip-detail", text: opts.detail }) : null,
       ]),
@@ -300,6 +315,7 @@
     initials,
     avatarColour,
     avatar,
+    badgeList,
     personChip,
     storedSession,
     saveSummary,
