@@ -444,6 +444,8 @@ footer .brand{min-height:44px}
 .badge-subheading{margin:18px 0 0;font-size:14px}
 .account-notice{margin-bottom:16px;border-left:3px solid var(--blue)}
 .account-notice p{margin:0}
+.discord-role-note{display:flex;align-items:flex-start;gap:12px}.discord-role-note p{flex:1;min-width:0;color:#c2d2e3;font-size:14px;font-weight:400;line-height:1.5}
+.discord-role-state{margin:12px 0 0;color:#c2d2e3;font-size:14px;line-height:1.5}
 .celebration{margin-bottom:16px;border:1px solid #f5b94a;background:linear-gradient(135deg,#2a1f08,#0c1929 70%)}
 .celebration h2{color:#ffd88a}
 .topic-voting-body{max-width:900px}
