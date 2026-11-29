@@ -453,3 +453,17 @@ footer .brand{min-height:44px}
 .topic-text{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
 .topic-vote{flex:none}
 @media(max-width:560px){.topic-item{flex-direction:column;align-items:stretch}}
+.members-page{max-width:900px}
+.member-search{grid-template-columns:minmax(0,1fr) auto}
+.member-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.member-item{min-width:0}
+.member-link{display:flex;min-height:44px;align-items:center;padding:12px;border:1px solid var(--line);background:#071321}
+.member-link:hover,.member-link:focus-visible{border-color:var(--blue)}
+.member-profile{display:grid;gap:16px;padding:20px;border:1px solid var(--line);background:linear-gradient(135deg,#0d1d2d,#091522)}
+.member-badges-title{font-size:20px;margin:0 0 8px}
+.member-badges .earned-badges .earned-badge{display:inline-flex}
+.privacy-setup{margin-bottom:16px;border-left:3px solid var(--blue)}
+.privacy-switches .switch-row{align-items:flex-start}
+.status-pill.is-on{border-color:var(--blue);color:var(--blue)}
+.review-privacy{margin-top:12px}
+@media(max-width:560px){.member-search{grid-template-columns:1fr}}

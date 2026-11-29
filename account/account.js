@@ -359,7 +359,9 @@
   async function loadActivity() {
     // Each part is optional: a failed or interrupted request (for example when leaving the page) just
     // leaves that part's empty note in place.
-    if (typeof window.HCBadges === "function") Promise.resolve().then(() => window.HCBadges(client, state)).catch(() => {});
+    Promise.resolve()
+      .then(() => (typeof window.HCBadges === "function" ? window.HCBadges(client, state) : null)).catch(() => {})
+      .then(() => (typeof window.HCPrivacy === "function" ? window.HCPrivacy(client, state) : null)).catch(() => {});
     if (typeof window.HCActivity === "function") await Promise.resolve().then(() => window.HCActivity(client, state)).catch(() => {});
   }
   // The Listening tab's lists load the first time the tab is opened, not with every page view.
@@ -374,7 +376,7 @@
   // Each tab panel keeps its old section id, so links like #alerts open the matching tab. With no
   // matching hash the page opens on Profile and the URL is left alone (sign-in returns use the hash).
   const tablist = $("account-tabs");
-  const TABS = ["profile", "sign-in-methods", "alerts", "activity", "listening", "your-data"];
+  const TABS = ["profile", "privacy", "sign-in-methods", "alerts", "activity", "listening", "your-data"];
   const ALIASES = { "sign-in": "sign-in-methods", data: "your-data" };
   let currentTab = "profile";
   const tabButton = (id) => $(`account-tab-${id}`);

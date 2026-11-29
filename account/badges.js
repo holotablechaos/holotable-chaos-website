@@ -17,6 +17,7 @@ window.HCBadges = async function (client, state) {
     return;
   }
   const earned = Array.isArray(data.earned) ? data.earned : [];
+  state.earnedBadges = earned;  // used by the Privacy tab's "View as another member" preview
   const locked = Array.isArray(data.locked) ? data.locked : [];
   const hiddenLocked = Number(data.hidden_locked) || 0;
   const milestones = Array.isArray(data.milestones) ? data.milestones : [];
