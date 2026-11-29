@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <meta name="description" content="Search Holotable Chaos episodes, SWGoH resources, Questions of the Week and comments." />
+    <title>Search — Holotable Chaos</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Holotable Chaos home"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a>
+      <nav aria-label="Main navigation"><a href="../podcast/index.html">Podcast</a><a href="../resources/index.html">SWGoH Resources</a><a href="../community/index.html">Community</a><a href="../about/index.html">About</a></nav>
+      <a class="discord-link" href="https://discord.gg/4HNxXZBkbf" target="_blank" rel="noopener noreferrer"><span class="discord-link-extra">Join our </span>Discord <span aria-hidden="true">↗</span></a><div class="account-slot" data-admin-href="../admin/index.html"><a class="account-link" href="../account/index.html">Sign in</a></div>
+    </header>
+    <main>
+      <section class="page-intro"><p class="eyebrow"><span></span> SEARCH</p><h1>Find <em>anything.</em></h1><p>Episodes, SWGoH resources, Questions of the Week and comments. Signed-in listeners also see listed members.</p></section>
+      <section class="page-content search-page" aria-label="Search">
+        <form class="episode-filters search-page-form" id="search-page-form" role="search" action="index.html" method="get">
+          <div class="episode-filter-field"><label for="search-page-input">Search the site</label><input id="search-page-input" name="q" type="search" maxlength="60" autocomplete="off" /></div>
+          <button type="submit" class="button button-primary">Search</button>
+        </form>
+        <div id="search-page-results" aria-live="polite"><noscript><p class="field-help">Search needs JavaScript. You can browse the <a class="card-link" href="../podcast/index.html">episode archive</a> and <a class="card-link" href="../resources/index.html">resources</a> instead.</p></noscript></div>
+      </section>
+    </main>
+    <footer><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../privacy/index.html">Privacy</a> · <a href="../terms/index.html">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
+    <script src="../assets/js/supabase-config.js" defer></script><script src="../assets/js/account-core.js" defer></script><script src="../assets/js/site-search.js" defer></script><script src="../assets/js/site-header.js" defer></script><script src="../assets/js/beta-notice.js" defer></script><script src="search-page.js" defer></script>
+  </body>
+</html>

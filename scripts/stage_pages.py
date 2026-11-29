@@ -33,6 +33,7 @@ PAGES = (
     "terms/index.html",
     "members/index.html",
     "members/profile.html",
+    "search/index.html",
     *(f"podcast/episodes/episode-{n}.html" for n in range(1, 18)),
 )
 ASSETS = (
@@ -59,6 +60,8 @@ ASSETS = (
     "assets/js/supabase-config.js",
     "assets/js/account-core.js",
     "assets/js/site-header.js",
+    "assets/js/site-search.js",
+    "search/search-page.js",
     "assets/js/beta-notice.js",
     "assets/js/edit-mode.js",
     "assets/js/activity.js",

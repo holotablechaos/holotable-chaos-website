@@ -71,6 +71,8 @@ jobs:
         run: python3 scripts/render_comment_snapshots.py _site
       - name: Publish the episode list for the database's episode sync
         run: python3 scripts/build_episode_index.py _site
+      - name: Build the static search index (episodes, questions, resources)
+        run: python3 scripts/build_search_index.py _site
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
