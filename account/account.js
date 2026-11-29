@@ -359,6 +359,7 @@
   async function loadActivity() {
     // Each part is optional: a failed or interrupted request (for example when leaving the page) just
     // leaves that part's empty note in place.
+    if (typeof window.HCDiscordRole === "function") Promise.resolve().then(() => window.HCDiscordRole(client, state)).catch(() => {});
     Promise.resolve()
       .then(() => (typeof window.HCBadges === "function" ? window.HCBadges(client, state) : null)).catch(() => {})
       .then(() => (typeof window.HCPrivacy === "function" ? window.HCPrivacy(client, state) : null)).catch(() => {});
