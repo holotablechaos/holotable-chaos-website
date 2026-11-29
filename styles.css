@@ -467,3 +467,11 @@ footer .brand{min-height:44px}
 .status-pill.is-on{border-color:var(--blue);color:var(--blue)}
 .review-privacy{margin-top:12px}
 @media(max-width:560px){.member-search{grid-template-columns:1fr}}
+.leaderboards-body{max-width:900px}
+.board-choices{display:flex;flex-wrap:wrap;gap:8px}
+.board-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.board-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:#071321}
+.board-rank{font:700 16px 'Barlow Condensed',sans-serif;color:var(--blue);white-space:nowrap}
+.board-person{min-width:0;min-height:44px;display:flex;align-items:center}
+.board-score{color:#c2d2e3;font-size:13px;white-space:nowrap}
+@media(max-width:560px){.board-row{grid-template-columns:auto minmax(0,1fr)}.board-score{grid-column:2}}

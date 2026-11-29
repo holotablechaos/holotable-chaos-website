@@ -42,6 +42,7 @@ ASSETS = (
     "community/general-feedback.js",
     "community/qotw.js",
     "community/topics.js",
+    "community/leaderboards.js",
     "community/qotw.json",
     "podcast/archive.js",
     "podcast/playback-progress.js",
