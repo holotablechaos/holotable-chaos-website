@@ -11,14 +11,14 @@ window.HCPrivacy = async function (client, state) {
   const SWITCHES = [
     { key: "show_badges", label: "Show my badges", who: "Who sees this: everyone who sees your name (next to your comments and answers, in the member list and on your profile). When off, only the show's admins see your badges.",
       note: "One hidden achievement is always public once earned, even with badges off." },
-    { key: "listed", label: "List me in the member list", who: "Who sees this: signed-in listeners can find you in the member list and open your profile, which always shows your display name and picture. Never shown to signed-out visitors or search engines." },
+    { key: "listed", label: "List me in the member list", who: "Who sees this: signed-in listeners can find you in the member list and on the leaderboards, and open your profile, which shows only your display name and picture unless you switch on more below. Never shown to signed-out visitors or search engines. Switch off to leave the list." },
     { key: "show_in_game_name", label: "In-game name", who: "Who sees this: signed-in listeners, in the member list and on your profile, while you're listed." },
     { key: "show_bio", label: "Bio", who: "Who sees this: signed-in listeners who open your profile, while you're listed." },
     { key: "show_ally_code", label: "Ally code", who: "Who sees this: only other listed members, and only on your profile page (never in the list). Self-reported and unverified." },
     { key: "show_swgoh_gg", label: "SWGOH.GG link", who: "Who sees this: signed-in listeners who open your profile, while you're listed. Self-reported and unverified." },
     { key: "show_role", label: "Role badge", who: "Who sees this: signed-in listeners, next to your name in the member list and on your profile (Owner or Admin only)." },
   ];
-  const DEFAULTS = { show_badges: true, listed: false, show_in_game_name: false, show_bio: false, show_ally_code: false, show_swgoh_gg: false, show_role: false };
+  const DEFAULTS = { show_badges: true, listed: true, show_in_game_name: false, show_bio: false, show_ally_code: false, show_swgoh_gg: false, show_role: false };
 
   const { data, error } = await client.rpc("my_privacy");
   if (error || !data) {
@@ -46,6 +46,13 @@ window.HCPrivacy = async function (client, state) {
     p_show_ally_code: values.show_ally_code, p_show_swgoh_gg: values.show_swgoh_gg, p_show_role: values.show_role });
 
   // ---------- summary and preview ----------
+  // The member list shows the display name, or "Listener · 1234" without one (never the Discord or Google name).
+  function listName() {
+    const name = (state.card && state.card.name) || "Listener";
+    if (state.profile && state.profile.display_name) return state.profile.display_name;
+    const cut = name.lastIndexOf(" · ");
+    return cut >= 0 ? `Listener${name.slice(cut)}` : "Listener";
+  }
   function preview(values) {
     const profile = state.profile || {};
     const earned = Array.isArray(state.earnedBadges) ? state.earnedBadges : [];
@@ -61,7 +68,7 @@ window.HCPrivacy = async function (client, state) {
     $("privacy-preview-note").textContent = values.listed
       ? (values.show_ally_code && profile.ally_code ? "This is your profile as other members see it. Your ally code is shown only to other listed members." : "This is your profile as other members see it.")
       : "You're not listed, so other members can't find or open your profile. Your name, picture and badges still show next to your comments and answers.";
-    A.fill($("privacy-preview"), values.listed && window.HCMemberProfile ? window.HCMemberProfile.render(person)
+    A.fill($("privacy-preview"), values.listed && window.HCMemberProfile ? window.HCMemberProfile.render({ ...person, name: listName() })
       : A.personChip({ ...person, badges: person.badges.slice(0, 3) }));
   }
   function summary() {
@@ -123,12 +130,12 @@ window.HCPrivacy = async function (client, state) {
     skipButton.addEventListener("click", async () => {
       saveButton.disabled = skipButton.disabled = true;
       await client.rpc("skip_privacy_setup");
-      finish("Skipped. Everything stays private; you can review your choices any time on the Privacy tab.");
+      finish("Skipped. You're listed with your display name and picture only; you can change this any time on the Privacy tab.");
     });
     A.fill(card,
       el("span", { className: "card-kicker", text: "PRIVACY SETUP" }),
       el("h2", { id: "privacy-setup-title", text: "Choose what others see" }),
-      el("p", { className: "panel-lead", text: "Everything starts private except your badges. You can change any of this later on the Privacy tab." }),
+      el("p", { className: "panel-lead", text: "You're in the member list with your display name and picture only, and your badges show next to your name. Everything else starts off. You can change any of this later on the Privacy tab." }),
       list, el("div", { className: "form-actions" }, [saveButton, skipButton]), status);
     A.fill($("privacy-setup"), card);
     if (fromBanner) { const first = card.querySelector("input"); if (first) first.focus(); }
@@ -146,8 +153,9 @@ window.HCPrivacy = async function (client, state) {
       A.fill($("privacy-setup"));
     });
     A.fill($("privacy-setup"), el("div", { className: "panel account-notice", role: "note" }, [
-      el("p", {}, [el("strong", { text: "New: a member list and privacy choices. " }),
-        "Everything about you stays private unless you choose otherwise."]),
+      el("p", {}, [el("strong", { text: "You've been added to the member list. " }),
+        "Signed-in listeners see only your display name and picture. ",
+        el("a", { className: "card-link", href: "#privacy", text: "Change this on the Privacy tab" }), "."]),
       el("div", { className: "form-actions" }, [review, dismiss])]));
   } else {
     A.fill($("privacy-setup"));
