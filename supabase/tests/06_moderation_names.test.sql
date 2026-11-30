@@ -175,7 +175,8 @@ values ('11111111-1111-1111-1111-111111111111', '00000000-0000-0000-0000-0000000
 insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
 values ('twin-1', '11111111-1111-1111-1111-111111111111', '{"email": "twin1@example.test", "email_verified": true, "full_name": "Same Name"}', 'google', now(), now()),
        ('twin-2', '22222222-2222-2222-2222-222222222222', '{"email": "twin2@example.test", "email_verified": true, "full_name": "Same Name"}', 'google', now(), now());
-select matches(private.display_name_for('11111111-1111-1111-1111-111111111111'), '^Same Name · [0-9]{4}$', 'fallback names carry a numbered suffix');
+select matches(private.display_name_for('11111111-1111-1111-1111-111111111111'), '^Listener · [0-9]{4}$', 'fallback names are "Listener" with a numbered suffix');
+select matches(private.admin_name_for('11111111-1111-1111-1111-111111111111'), '^Same Name · [0-9]{4}$', 'admins see the provider name with the same suffix');
 select isnt(private.display_name_for('11111111-1111-1111-1111-111111111111'), private.display_name_for('22222222-2222-2222-2222-222222222222'),
   'two people with the same provider name look different');
 select is(private.display_name_for('11111111-1111-1111-1111-111111111111'), private.display_name_for('11111111-1111-1111-1111-111111111111'),
