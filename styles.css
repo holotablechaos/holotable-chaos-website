@@ -429,7 +429,7 @@ footer .brand{min-height:44px}
 .earned-badge-icon{color:var(--blue)}
 .earned-badge-legendary{border:1px solid #f5b94a;background:linear-gradient(135deg,#2a1f08,#11161f);color:#ffd88a}
 .earned-badge-legendary .earned-badge-icon{color:#f5b94a}
-@media(max-width:560px){.earned-badges .earned-badge:nth-child(n+2){display:none}.earned-badge{font-size:10px;padding:1px 6px}}
+@media(max-width:560px){.earned-badge{font-size:10px;padding:1px 6px}}
 .account-subsection{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
 .account-subsection h3{margin:0 0 8px}
 .badge-preview{margin:10px 0 14px;padding:12px;border:1px solid var(--line);background:#071321}
@@ -533,3 +533,14 @@ footer .brand{min-height:44px}
 .site-header nav{gap:38px}
 .account-menu-button{max-width:220px}
 }
+
+/* Featured badge (account Profile tab): a radio group with 44px rows. */
+.featured-fieldset{border:0;margin:0;padding:0;min-width:0}
+.featured-fieldset legend{padding:0;font-weight:700;font-size:14px}
+.featured-options{display:grid;gap:6px;margin-top:8px}
+.featured-option{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:10px 12px;border:1px solid var(--line);background:#0b1828;cursor:pointer}
+.featured-option:has(input:checked){border-color:var(--blue);background:#0b1d31}
+.featured-option input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue)}
+.featured-option input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.featured-option-text{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.featured-unsaved{color:#ffd88a}

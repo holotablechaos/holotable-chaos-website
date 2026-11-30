@@ -113,8 +113,8 @@
     return node;
   }
 
-  // Earned badges beside a name (the server already decided which ones this viewer may see): up to 3 on
-  // wide screens and 1 on phones (CSS). Each has a text label; the always-public one looks different and
+  // Earned badges beside a name (the server already decided which ones this viewer may see): the one
+  // featured badge, plus the always-public achievement once earned, at every width. Each has a text label; the always-public one looks different and
   // says so in words, never by colour alone. Role badges (Owner/Admin) are separate.
   function badgeList(badges, limit) {
     const list = (Array.isArray(badges) ? badges : []).filter((badge) => badge && typeof badge.name === "string" && badge.name);

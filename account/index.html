@@ -146,7 +146,7 @@
               <p class="sr-only" id="badges-announce" aria-live="polite"></p>
               <form id="badges-form" class="edit-form" novalidate hidden>
                 <div class="switch-list">
-                  <label class="switch-row"><span><strong>Show my badges</strong><span class="field-help">Who sees this: when on, everyone who sees your name (next to your comments, answers and anywhere else your name appears) sees your top badges. When off, only the show's admins do.</span></span><input type="checkbox" role="switch" id="show-badges" /></label>
+                  <label class="switch-row"><span><strong>Show my badges</strong><span class="field-help">Who sees this: when on, everyone who sees your name (next to your comments, answers and anywhere else your name appears) sees your featured badge. When off, only the show's admins do.</span></span><input type="checkbox" role="switch" id="show-badges" /></label>
                 </div>
                 <p class="field-help badge-always-public-note">One hidden achievement is always public once earned, even with badges off.</p>
                 <div class="form-actions">
@@ -156,6 +156,33 @@
               </form>
               <p class="save-status" id="badges-status" role="status" aria-live="polite"></p>
               <p class="field-help review-privacy"><a class="card-link" href="#privacy" id="review-privacy-link">Review privacy choices</a></p>
+            </section>
+
+            <section class="account-subsection" id="featured-badge" aria-labelledby="featured-badge-title">
+              <h3 id="featured-badge-title">Featured badge</h3>
+              <div class="edit-view" id="featured-view">
+                <p class="field-help" id="featured-summary">Loading…</p>
+                <div class="form-actions">
+                  <button type="button" class="button button-outline edit-button" id="featured-edit" aria-controls="featured-form">Choose featured badge</button>
+                </div>
+              </div>
+              <p class="sr-only" id="featured-announce" aria-live="polite"></p>
+              <form id="featured-form" class="edit-form" novalidate hidden>
+                <fieldset class="featured-fieldset">
+                  <legend>Badge shown beside your name</legend>
+                  <p class="field-help" id="featured-help">One badge shows beside your name everywhere. One special achievement is always shown, by design.</p>
+                  <p class="field-help featured-switch-note" id="featured-switch-note"></p>
+                  <div class="featured-options" id="featured-options"></div>
+                </fieldset>
+                <p class="field-help">Preview: this is how your name looks to other listeners.</p>
+                <div class="badge-preview" id="featured-preview"></div>
+                <p class="field-help featured-unsaved" id="featured-unsaved" hidden>You have unsaved changes.</p>
+                <div class="form-actions">
+                  <button type="submit" class="button button-primary" id="featured-save">Save</button>
+                  <button type="button" class="button button-outline" id="featured-cancel">Cancel</button>
+                </div>
+              </form>
+              <p class="save-status" id="featured-status" role="status" aria-live="polite"></p>
             </section>
           </article>
 

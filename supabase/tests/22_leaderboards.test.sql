@@ -62,7 +62,9 @@ select is(pg_temp.board('upvotes'), array['1:Fictional Ana:3'], 'upvotes receive
 select ok(public.leaderboard('answers')::text !~ 'Fictional Cy|Fictional Bo', 'unlisted and banned people never appear');
 select ok(public.leaderboard('answers')::text !~ '999999999|111111111|swgoh', 'nothing self-reported appears');
 select ok((select e -> 'member' -> 'badges' from jsonb_array_elements(public.leaderboard('answers') -> 'entries') e where e -> 'member' ->> 'name' = 'Fictional Ana')
-          @> '[{"key": "rookie"}]', 'badges show for people whose switch is on');
+          ->> 0 is not null
+          and jsonb_array_length((select e -> 'member' -> 'badges' from jsonb_array_elements(public.leaderboard('answers') -> 'entries') e where e -> 'member' ->> 'name' = 'Fictional Ana')) = 1,
+  'badges show for people whose switch is on (one featured badge beside the name)');
 reset role;
 select pg_temp.new_user('e@example.test', 'google', true) as e_id \gset
 insert into public.qotw_answers (episode, user_id, body) values (6, :'d_id', 'A fictional answer');
