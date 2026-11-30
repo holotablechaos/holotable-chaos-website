@@ -313,6 +313,29 @@ class BuzzsproutSyncTests(unittest.TestCase):
         self.assertEqual(first_numbers["guid-b"], 21)
         self.assertEqual(first_numbers, second_numbers)
 
+    def test_known_durations_are_never_replaced_or_emptied_by_the_feed(self):
+        base = {"episodes": [
+            {"guid": "legacy:episode-901", "alternate_guids": ["fictional-guid-901"], "episode_number": 901,
+             "title": "Fictional Episode", "duration": "1290", "source": "manual"},
+            {"guid": "legacy:episode-902", "alternate_guids": [], "episode_number": 902,
+             "title": "Another Fictional Episode", "duration": None, "source": "manual"},
+        ]}
+        entries = [
+            {"guid": "fictional-guid-901", "title": "Fictional Episode", "duration": None},
+            {"guid": "fictional-guid-901", "title": "Fictional Episode", "duration": ""},
+        ]
+        merged, additions, _ = syncer.merge_items(json.loads(json.dumps(base)), entries)
+        self.assertEqual(additions, [])
+        self.assertEqual({e["episode_number"]: e["duration"] for e in merged["episodes"]}, {901: "1290", 902: None})
+        # Every real length in the archive survives feed items that carry none.
+        archive = syncer.read_archive(PROJECT_ROOT / "content" / "episodes.json")
+        lengths = {e["episode_number"]: e["duration"] for e in archive["episodes"]}
+        self.assertTrue(all(str(v).isdigit() for v in lengths.values()), "every episode has a length in seconds")
+        stripped = [{"guid": e["guid"], "title": e["title"], "duration": None} for e in archive["episodes"]]
+        again, added, _ = syncer.merge_items(json.loads(json.dumps(archive)), stripped)
+        self.assertEqual(added, [])
+        self.assertEqual({e["episode_number"]: e["duration"] for e in again["episodes"]}, lengths)
+
 
 class ShowFooterTests(unittest.TestCase):
     BODY = "We break down the new raid and the best teams. Question of the Week: Which team surprised you most?"
