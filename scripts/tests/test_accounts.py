@@ -83,10 +83,10 @@ class AccountHelperTests(unittest.TestCase):
         )
         none, from_session, cached, other, broken = node(script)
         self.assertIsNone(none, "signed-out visitors get no card, so no avatar is ever loaded")
-        self.assertEqual(from_session["name"], "Dee")
+        self.assertEqual(from_session["name"], "Listener", "the sign-in (Discord or Google) name is never shown, even before the card loads")
         self.assertEqual(cached["name"], "Saved Name")
         self.assertIsNone(cached["avatar_url"], "unsafe cached avatar URLs are dropped")
-        self.assertEqual(other, "Dee", "a cached summary for another account is ignored")
+        self.assertEqual(other, "Listener", "a cached summary for another account is ignored")
         self.assertIsNone(broken)
 
     def test_errors_are_explained_in_plain_words(self):

@@ -102,7 +102,7 @@
     fields.allyCode.value = p.ally_code ? A.formatAllyCode(p.ally_code) : "";
     fields.swgohGgUrl.value = p.swgoh_gg_url || "";
     fields.bio.value = p.bio || "";
-    $("display-name-default").textContent = state.card.provider_name ? `"${state.card.provider_name}" with a short number` : '"Listener" with a short number';
+    $("display-name-default").textContent = state.card.fallback_name ? `"${state.card.fallback_name}"` : '"Listener" with a short number';
     const locked = Boolean(state.nameLockedUntil);
     fields.displayName.readOnly = locked;
     fields.displayName.setAttribute("aria-readonly", String(locked));

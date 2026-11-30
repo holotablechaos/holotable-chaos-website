@@ -183,8 +183,8 @@
     try { cached = JSON.parse((storage() && storage().getItem(SUMMARY_KEY)) || "null"); } catch { cached = null; }
     if (cached && cached.id === user.id) return cached;
     const meta = user.user_metadata || {};
-    const claims = meta.custom_claims || {};
-    return { id: user.id, name: clean(claims.global_name || meta.full_name || meta.name) || "Listener",
+    // Until the real card loads, never show the Discord or Google name: people without a display name are "Listener · 1234".
+    return { id: user.id, name: "Listener",
              avatar_url: resolveAvatar(user.identities || [], null) || safeAvatarUrl(meta.avatar_url), role: null };
   }
 
