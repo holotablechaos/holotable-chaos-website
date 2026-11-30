@@ -38,7 +38,7 @@
     const menuId = "account-menu";
     const button = A.el("button", {
       type: "button", className: "account-menu-button", "aria-haspopup": "menu", "aria-expanded": "false",
-      "aria-controls": menuId, "aria-label": `Account menu for ${A.displayName(card)}`,
+      "aria-controls": menuId, "aria-label": `Account menu for ${A.displayName(card)}`, title: A.displayName(card),
     }, [A.avatar(card, 30), A.el("span", { className: "account-menu-name", text: A.displayName(card) }),
         A.el("span", { className: "account-menu-caret", "aria-hidden": "true", text: "▾" })]);
     const items = [
