@@ -2,6 +2,21 @@
   "feed_url": "https://rss.buzzsprout.com/2606659.rss",
   "episodes": [
     {
+      "guid": "Buzzsprout-20198433",
+      "alternate_guids": [],
+      "episode_number": 24,
+      "title": "A Day in the Life | How I Actually Play SWGoH",
+      "description": "This week on Holotable Chaos, Jonny goes solo to walk through how he actually plays Star Wars: Galaxy of Heroes day to day. We cover the daily routine from first login to last check of the night, where Droid Destruction fits in, and the tasks that get skipped on purpose. We also cover the stripped-down ten-minute version for busy days, plus the one habit that's inefficient but sticks around anyway. We also have big news: the new Holotable Chaos website is live! Head to holotablechaos.com for SWGoH resources and past episodes, plus optional listener accounts, now in beta. Sign in with Discord or Google to answer the weekly question on the site, comment on episodes, and pick up where you left off on any device. Accounts made before January 1 get a Founding Member badge. It's still a beta, so tell us what breaks through the feedback form on the Community page. Question of the Week: What does your daily SWGoH routine look like, and what's the one thing you never skip? Want your roster reviewed or have a Question of the Week answer? Send your ally code, questions, and stories to holotablechaos@gmail.com , check out the website for SWGoH resources and past episodes, or join the Holotable Chaos Discord.",
+      "summary": "This week on Holotable Chaos, Jonny goes solo to walk through how he actually plays Star Wars: Galaxy of Heroes day to day. We cover the daily routine from first login to last check of the night, where…",
+      "published_at": "2026-11-30T05:00:00Z",
+      "audio_url": "https://www.buzzsprout.com/2606659/episodes/20198433-a-day-in-the-life-how-i-actually-play-swgoh.mp3",
+      "audio_type": "audio/mpeg",
+      "duration": "1480",
+      "link": "",
+      "artwork_url": "https://storage.buzzsprout.com/nrb7dpiq9rw2prps6qvnbyv665z2?.jpg",
+      "source": "buzzsprout"
+    },
+    {
       "guid": "Buzzsprout-20171798",
       "alternate_guids": [],
       "episode_number": 23,
