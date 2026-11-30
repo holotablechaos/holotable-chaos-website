@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-11-30T10:12:20Z",
+  "last_successful_refresh": "2026-11-30T23:28:19Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "85a5bffb7153c822ad4e5131446aa60e",
+      "uid": "305cee2228a41a61fef6d6fc39f7e032",
       "title": "Jakku Omega Battle - Omega Battles",
       "start_date": "2026-11-30",
       "end_date": "2026-11-30",
@@ -19,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "72676cb0df35499cddd6c0fa10f1723b",
+      "uid": "6c78f1f95b94dd1bb5d7c74a64bb1ed0",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-11-30",
       "end_date": "2026-11-30",
@@ -33,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "c693716af35fff3542458085ec871116",
+      "uid": "513bff0e11634d68611947bfd96628d7",
       "title": "Training Droid Smuggling - Resource Event",
       "start_date": "2026-12-01",
       "end_date": "2026-12-01",
@@ -47,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "0b03ee943b4ad40e02a30111ee6edce5",
+      "uid": "b236f1c24217e591c014defa2abd182b",
       "title": "Places of Power - Assault Battles",
       "start_date": "2026-12-02",
       "end_date": "2026-12-02",
@@ -61,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "90aa43cb5b53e5791f6a1dafda35472f",
+      "uid": "3bec1422911dcdb2d3d9632de47f074e",
       "title": "Smuggler's Run II - Resource Event",
       "start_date": "2026-12-02",
       "end_date": "2026-12-02",
@@ -75,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "f1b0f1591aa63b3d48178f91bda66632",
+      "uid": "09be2b495cf10b5324e049fd31353ddb",
       "title": "Credit Heist - Resource Event",
       "start_date": "2026-12-03",
       "end_date": "2026-12-03",
@@ -89,7 +89,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "a1505bfe4f77b20fc67b99b6f317bf8e",
+      "uid": "809a8f885178414ca6ed6109eaa41170",
+      "title": "Smuggler's Run III - Resource Event",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/smugglers-run-iii",
+      "url": "https://swgohevents.com/event/smugglers-run-iii",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "f4bfcb62147a39180f07836ddc7d8a44",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2026-12-07",
       "end_date": "2026-12-07",
@@ -100,6 +114,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/bespin-omega-battles\n\nRequires: Rebels & Geonosian",
       "url": "https://swgohevents.com/event/bespin-omega-battles",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "2f3fdc80f41c351e94556f147b8cb101",
+      "title": "Secrets and Shadows - Assault Battles",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-09",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "ASSAULT BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/secrets-shadows\n\nRequires: Phoenix or Nightsisters\n\nLevel 75+ recommended.",
+      "url": "https://swgohevents.com/event/secrets-shadows",
       "status": "CONFIRMED"
     }
   ]
