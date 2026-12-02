@@ -1,53 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-11-30T23:28:19Z",
+  "last_successful_refresh": "2026-12-02T08:05:16Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "305cee2228a41a61fef6d6fc39f7e032",
-      "title": "Jakku Omega Battle - Omega Battles",
-      "start_date": "2026-11-30",
-      "end_date": "2026-11-30",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "OMEGA BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/jakku-omega-battles\n\nRequires: Nightsister or Jawa characters - 3 minimum",
-      "url": "https://swgohevents.com/event/jakku-omega-battles",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "6c78f1f95b94dd1bb5d7c74a64bb1ed0",
-      "title": "Stardust Transmission - Journey Guide Fleet Mastery",
-      "start_date": "2026-11-30",
-      "end_date": "2026-11-30",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "JOURNEY GUIDE FLEET MASTERY",
-      "reward": "",
-      "description": "https://swgohevents.com/event/profundity\n\nUnlocks at 4 stars\n\nEvent requires you to complete 4 tiers with 4, 5, 6, 7 star ships. Once you complete the 4 tiers you unlock the Profundity at 4 stars. This also unlocks a bonus tier that rewards 10 ship blueprints that is replayable every time the event returns. The bonus event can be refreshed 19 times for 999 crystals each time. Packs will be available after meeting the character requirements at 1250 crystals for 10 blueprints (with no limit on purchases).\n\nThe event is expected to run 1 time per month but may change its frequency in the future\n\nCost to Star\n\nBelow is the cost to star Profundity during one event. If you are grinding Profundity over several events then this won't be relevant. This assumes you will refresh the event as many times as needed before buying packs.\n\n4 star - 0 crystals\n5 star - 5,994 crystals\n6 star - 13,986 crystals\n7 star - 25,231 crystals\n\nRequirements to View and Begin the Event\nThese requirements are necessary before you can even attempt to do the event.\nAdmiral Raddus Relic 9\nCassian Andor Relic 8\nDash Rendar Relic 7\nMon Mothma Relic 5\nBistan Relic 5\nJyn Erso Relic 5\nHera Syndulla Relic 5\n\n\nTier 1\nRewards: 10 Profundity Shards\nPlayable once\n\nOutrider (4-stars)\nCassian's U-wing (4-stars)\nBistan's U-wing (4-stars)\nWedge Antilles' X-wing (4-stars)\nBiggs Darklighter's X-wing (4-stars)\nRebel Y-wing (4-stars)\nGhost (4-stars)\n\n\nTier 2\nRewards: 10 Profundity Shards\nPlayable once\n\nOutrider (5-stars)\nCassian's U-wing (5-stars)\nBistan's U-wing (5-stars)\nWedge Antilles' X-wing (5-stars)\nBiggs Darklighter's X-wing (5-stars)\nRebel Y-wing (5-stars)\nGhost (5-stars)\n\n\nTier 3\nRewards: 20 Profundity Shards\nPlayable once\n\nOutrider (6-stars)\nCassian's U-wing (6-stars)\nBistan's U-wing (6-stars)\nWedge Antilles' X-wing (6-stars)\nBiggs Darklighter's X-wing (6-stars)\nRebel Y-wing (6-stars)\nGhost (6-stars)\n\n\nTier 4\nRewards: 40 Profundity Shards\nPlayable once\n\nOutrider (7-stars)\nCassian's U-wing (7-stars)\nBistan's U-wing (7-stars)\nWedge Antilles' X-wing (7-stars)\nBiggs Darklighter's X-wing (7-stars)\nRebel Y-wing (7-stars)\nGhost (7-stars)\n\n\nBonus Tier\nRewards: 10 Profundity Shards\nPlayable for free once per event. Replayable 19 times at 999 crystals each. \n\nProfundity (4-stars)\nOutrider\nCassian's U-wing\nBistan's U-wing\nWedge Antilles' X-wing\nBiggs Darklighter's X-wing\nRebel Y-wing\nGhost",
-      "url": "https://swgohevents.com/event/profundity",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "513bff0e11634d68611947bfd96628d7",
-      "title": "Training Droid Smuggling - Resource Event",
-      "start_date": "2026-12-01",
-      "end_date": "2026-12-01",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "RESOURCE EVENT",
-      "reward": "",
-      "description": "https://swgohevents.com/event/training-droid-smuggling",
-      "url": "https://swgohevents.com/event/training-droid-smuggling",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "b236f1c24217e591c014defa2abd182b",
+      "uid": "177a8f31a306bd5391c12def7eb6d05a",
       "title": "Places of Power - Assault Battles",
       "start_date": "2026-12-02",
       "end_date": "2026-12-02",
@@ -61,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "3bec1422911dcdb2d3d9632de47f074e",
+      "uid": "2aab3c8fa20a557fdd41c463a463f544",
       "title": "Smuggler's Run II - Resource Event",
       "start_date": "2026-12-02",
       "end_date": "2026-12-02",
@@ -75,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "09be2b495cf10b5324e049fd31353ddb",
+      "uid": "7c8230dc0009e506b81a51647f2c26a5",
       "title": "Credit Heist - Resource Event",
       "start_date": "2026-12-03",
       "end_date": "2026-12-03",
@@ -89,7 +47,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "809a8f885178414ca6ed6109eaa41170",
+      "uid": "c15398fbef6a1725a299997f900ca28c",
+      "title": "Jakku Omega Battle - Omega Battles",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "OMEGA BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/jakku-omega-battles\n\nRequires: Nightsister or Jawa characters - 3 minimum",
+      "url": "https://swgohevents.com/event/jakku-omega-battles",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "6054a55fc0172d0b312aa61af3a3ea3d",
       "title": "Smuggler's Run III - Resource Event",
       "start_date": "2026-12-04",
       "end_date": "2026-12-04",
@@ -103,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "f4bfcb62147a39180f07836ddc7d8a44",
+      "uid": "f7a9ca8540ae12826b18762ecaf75ff0",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2026-12-07",
       "end_date": "2026-12-07",
@@ -117,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "2f3fdc80f41c351e94556f147b8cb101",
+      "uid": "e19ea5165556b3fb24952daa801207f6",
       "title": "Secrets and Shadows - Assault Battles",
       "start_date": "2026-12-09",
       "end_date": "2026-12-09",
@@ -128,6 +100,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/secrets-shadows\n\nRequires: Phoenix or Nightsisters\n\nLevel 75+ recommended.",
       "url": "https://swgohevents.com/event/secrets-shadows",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "86892d183127bb54ae0e5552b37469b3",
+      "title": "Endor Escalation - Heroic Battle",
+      "start_date": "2026-12-10",
+      "end_date": "2026-12-10",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "HEROIC BATTLE",
+      "reward": "",
+      "description": "https://swgohevents.com/event/endor-escalation\n\nRequires: Ewoks",
+      "url": "https://swgohevents.com/event/endor-escalation",
       "status": "CONFIRMED"
     }
   ]
