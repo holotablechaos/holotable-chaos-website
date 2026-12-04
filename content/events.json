@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-03T12:42:33Z",
+  "last_successful_refresh": "2026-12-04T19:14:11Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "2b038e445e5422755387348aae43c9d3",
-      "title": "Credit Heist - Resource Event",
-      "start_date": "2026-12-03",
-      "end_date": "2026-12-03",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "RESOURCE EVENT",
-      "reward": "",
-      "description": "https://swgohevents.com/event/credit-heist\n\nOccurs roughly every 10-16 days, however, there is no official cadence.\n\nRequires Scoundrels",
-      "url": "https://swgohevents.com/event/credit-heist",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "261d8bed697f1608ef368474da82d9fb",
+      "uid": "73f9290cb00c26e9dcfdc4f005267e86",
       "title": "Jakku Omega Battle - Omega Battles",
       "start_date": "2026-12-04",
       "end_date": "2026-12-04",
@@ -33,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "0ff99b92bc50c0573d46955b1f3d12dd",
+      "uid": "5b4deac6206b8d876852fcff787264bc",
       "title": "Smuggler's Run III - Resource Event",
       "start_date": "2026-12-04",
       "end_date": "2026-12-04",
@@ -47,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "c8c4da503468af6e72583027515befdb",
+      "uid": "b6d0868b6dd204947a61f3d1f5003931",
       "title": "Contraband Cargo - Resource Event",
       "start_date": "2026-12-06",
       "end_date": "2026-12-06",
@@ -61,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "cfa9e8e8a90fefd4a42b9797bb40f5b5",
+      "uid": "6a44bc34b345e79965c82f0c7e3a04fc",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2026-12-07",
       "end_date": "2026-12-07",
@@ -75,7 +61,49 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "0aec473f4fd2d00402675993282c8fbc",
+      "uid": "45ae907a9d8d038d89f15f34bb29b3c6",
+      "title": "Smuggler's Run - Resource Event",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-07",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/smugglers-run",
+      "url": "https://swgohevents.com/event/smugglers-run",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "8aeea44afa17d065a21d0bb4bda2120b",
+      "title": "Ground War - Assault Battles",
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-08",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "ASSAULT BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/ground-war\n\nRequires Jedi, Ewoks, or Ugnaught",
+      "url": "https://swgohevents.com/event/ground-war",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "8c9f8c93030d034dcee070c48e21fd80",
+      "title": "Training Droid Smuggling - Resource Event",
+      "start_date": "2026-12-08",
+      "end_date": "2026-12-08",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/training-droid-smuggling",
+      "url": "https://swgohevents.com/event/training-droid-smuggling",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "1c09f517bad1be22a3f75b6e8358054b",
       "title": "Secrets and Shadows - Assault Battles",
       "start_date": "2026-12-09",
       "end_date": "2026-12-09",
@@ -89,7 +117,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "155da1f2bbe853bf961e7794dd6abbc2",
+      "uid": "64479345a96f9b73e70faf960dbd13cd",
       "title": "Endor Escalation - Heroic Battle",
       "start_date": "2026-12-10",
       "end_date": "2026-12-10",
@@ -103,7 +131,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "2f6dbf1968adbaec8e1dc5bf6caf2c00",
+      "uid": "badcc9f4ccd620750eb33930023af35c",
       "title": "Imperial Fleet Omega Battle - Omega Battles",
       "start_date": "2026-12-11",
       "end_date": "2026-12-11",
@@ -114,6 +142,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/imperial-fleet-omega-battles\n\nRequires: Resistance & Clone Characters",
       "url": "https://swgohevents.com/event/imperial-fleet-omega-battles",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "856ac1e6601fcdec78ddd323be8daf1c",
+      "title": "Forest Moon - Assault Battles",
+      "start_date": "2026-12-12",
+      "end_date": "2026-12-12",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "ASSAULT BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/forest-moon\n\nRequires Empire or Droids",
+      "url": "https://swgohevents.com/event/forest-moon",
       "status": "CONFIRMED"
     }
   ]
