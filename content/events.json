@@ -1,39 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-04T19:14:11Z",
+  "last_successful_refresh": "2026-12-05T18:49:51Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "73f9290cb00c26e9dcfdc4f005267e86",
-      "title": "Jakku Omega Battle - Omega Battles",
-      "start_date": "2026-12-04",
-      "end_date": "2026-12-04",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "OMEGA BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/jakku-omega-battles\n\nRequires: Nightsister or Jawa characters - 3 minimum",
-      "url": "https://swgohevents.com/event/jakku-omega-battles",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "5b4deac6206b8d876852fcff787264bc",
-      "title": "Smuggler's Run III - Resource Event",
-      "start_date": "2026-12-04",
-      "end_date": "2026-12-04",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "RESOURCE EVENT",
-      "reward": "",
-      "description": "https://swgohevents.com/event/smugglers-run-iii",
-      "url": "https://swgohevents.com/event/smugglers-run-iii",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "b6d0868b6dd204947a61f3d1f5003931",
+      "uid": "4f5bb26f3ff57714d95787d288f4b038",
       "title": "Contraband Cargo - Resource Event",
       "start_date": "2026-12-06",
       "end_date": "2026-12-06",
@@ -47,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "6a44bc34b345e79965c82f0c7e3a04fc",
+      "uid": "07e93895ccf281b70741c0d0d0258d0b",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2026-12-07",
       "end_date": "2026-12-07",
@@ -61,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "45ae907a9d8d038d89f15f34bb29b3c6",
+      "uid": "a48c9faf06aac28f3fd3d3926d57e07b",
       "title": "Smuggler's Run - Resource Event",
       "start_date": "2026-12-07",
       "end_date": "2026-12-07",
@@ -75,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "8aeea44afa17d065a21d0bb4bda2120b",
+      "uid": "330754cb976e59847c851f4dbb3cf23f",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-08",
       "end_date": "2026-12-08",
@@ -89,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "8c9f8c93030d034dcee070c48e21fd80",
+      "uid": "979129e18a9ce266ff25f871e942f7b4",
       "title": "Training Droid Smuggling - Resource Event",
       "start_date": "2026-12-08",
       "end_date": "2026-12-08",
@@ -103,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "1c09f517bad1be22a3f75b6e8358054b",
+      "uid": "873376119b42aa21f644ac52e5d2f528",
       "title": "Secrets and Shadows - Assault Battles",
       "start_date": "2026-12-09",
       "end_date": "2026-12-09",
@@ -117,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "64479345a96f9b73e70faf960dbd13cd",
+      "uid": "d1c824c89a1392e0de3069327d168315",
       "title": "Endor Escalation - Heroic Battle",
       "start_date": "2026-12-10",
       "end_date": "2026-12-10",
@@ -131,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "badcc9f4ccd620750eb33930023af35c",
+      "uid": "84f38cee0622e12991f6f7102397ae74",
       "title": "Imperial Fleet Omega Battle - Omega Battles",
       "start_date": "2026-12-11",
       "end_date": "2026-12-11",
@@ -145,7 +117,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "856ac1e6601fcdec78ddd323be8daf1c",
+      "uid": "4c0d47eeb9b6eaaef713ba7692891605",
       "title": "Forest Moon - Assault Battles",
       "start_date": "2026-12-12",
       "end_date": "2026-12-12",
@@ -156,6 +128,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/forest-moon\n\nRequires Empire or Droids",
       "url": "https://swgohevents.com/event/forest-moon",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "8d14b7d9294f6b973a9f42e2be13d1a4",
+      "title": "Coruscant Omega Battle - Omega Battles",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-14",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "OMEGA BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/ewok-empire\n\nRequires: Ewok & Empire",
+      "url": "https://swgohevents.com/event/ewok-empire",
       "status": "CONFIRMED"
     }
   ]
