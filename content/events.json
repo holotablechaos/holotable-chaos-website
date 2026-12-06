@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-05T18:49:51Z",
+  "last_successful_refresh": "2026-12-06T18:46:32Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "4f5bb26f3ff57714d95787d288f4b038",
+      "uid": "83b12401698bee0162f117acf808f0c1",
       "title": "Contraband Cargo - Resource Event",
       "start_date": "2026-12-06",
       "end_date": "2026-12-06",
@@ -19,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "07e93895ccf281b70741c0d0d0258d0b",
+      "uid": "db4d49e0d3f052086acb26bc69b5ba3b",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2026-12-07",
       "end_date": "2026-12-07",
@@ -33,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "a48c9faf06aac28f3fd3d3926d57e07b",
+      "uid": "8efe5f3d0581b7cc95e6a02dd85a3c2e",
       "title": "Smuggler's Run - Resource Event",
       "start_date": "2026-12-07",
       "end_date": "2026-12-07",
@@ -47,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "330754cb976e59847c851f4dbb3cf23f",
+      "uid": "fa7d1fc886bd907f176b6110be88ab4d",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-08",
       "end_date": "2026-12-08",
@@ -61,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "979129e18a9ce266ff25f871e942f7b4",
+      "uid": "b1beb40082dfaa8e17a33f25e8a5f511",
       "title": "Training Droid Smuggling - Resource Event",
       "start_date": "2026-12-08",
       "end_date": "2026-12-08",
@@ -75,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "873376119b42aa21f644ac52e5d2f528",
+      "uid": "b209075aa6920f9c192f4072c0edb9c9",
       "title": "Secrets and Shadows - Assault Battles",
       "start_date": "2026-12-09",
       "end_date": "2026-12-09",
@@ -89,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "d1c824c89a1392e0de3069327d168315",
+      "uid": "03bcddc1b7046ee45fb5707cbf0f7983",
       "title": "Endor Escalation - Heroic Battle",
       "start_date": "2026-12-10",
       "end_date": "2026-12-10",
@@ -103,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "84f38cee0622e12991f6f7102397ae74",
+      "uid": "b3759b6c930edbbe372633a4207e00a0",
       "title": "Imperial Fleet Omega Battle - Omega Battles",
       "start_date": "2026-12-11",
       "end_date": "2026-12-11",
@@ -117,7 +117,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "4c0d47eeb9b6eaaef713ba7692891605",
+      "uid": "b3d37344f0a7e061b944a19cd0565126",
       "title": "Forest Moon - Assault Battles",
       "start_date": "2026-12-12",
       "end_date": "2026-12-12",
@@ -131,7 +131,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "8d14b7d9294f6b973a9f42e2be13d1a4",
+      "uid": "ee44edd0502f291912225a51d69546a6",
       "title": "Coruscant Omega Battle - Omega Battles",
       "start_date": "2026-12-14",
       "end_date": "2026-12-14",
@@ -142,6 +142,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/ewok-empire\n\nRequires: Ewok & Empire",
       "url": "https://swgohevents.com/event/ewok-empire",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "f5efe9a0694fa66925782c3219016c9d",
+      "title": "Discarded Doctrine - Journey Guide Fleet Mastery",
+      "start_date": "2026-12-15",
+      "end_date": "2026-12-15",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "JOURNEY GUIDE FLEET MASTERY",
+      "reward": "",
+      "description": "https://swgohevents.com/event/executor\n\nUnlocks at 4 stars\n\nEvent requires you to complete 4 tiers with 4, 5, 6, 7 star ships. Once you complete the 4 tiers you unlock the Executor at 4 stars. This also unlocks a bonus tier that rewards 10 ship blueprints that is replayable every time the event returns. The bonus event can be refreshed 19 times for 999 crystals each time. Packs will be available after meeting the character requirements at 1250 crystals for 10 blueprints (with no limit on purchases).\n\nThe event is expected to run 1 time per month but may change its frequency in the future\n\nCost to Star\n\nBelow is the cost to star Executor during one event. If you are grinding Executor over several events then this won't be relevant. This assumes you will refresh the event as many times as needed before buying packs.\n\n4 star - 0 crystals\n5 star - 5,994 crystals\n6 star - 13,986 crystals\n7 star - 25,231 crystals\n\nRequirements to View and Begin the Event\nThese requirements are necessary before you can even attempt to do the event.\nDarth Vader Relic 7\nAdmiral Piett Relic 8\nBoba Fett Relic 8\nTIE Fighter Pilot Relic 5\nBossk Relic 5\nIG88 Relic 5\nDengar Relic 5\n\n\nTier 1\nRewards: 10 Executor Shards\nPlayable once\n\nRazor Crest (5-stars)\nSlave I (4-stars)\nIG-2000 (4-stars)\nHound's Tooth (4-stars)\nTIE Advanced (4-stars)\nTIE Bomber (4-stars)\nImperial TIE Fighter (4-stars)\n\n\nTier 2\nRewards: 10 Executor Shards\nPlayable once\n\nRazor Crest (5-stars)\nSlave I (5-stars)\nIG-2000 (5-stars)\nHound's Tooth (5-stars)\nTIE Advanced (5-stars)\nTIE Bomber (5-stars)\nImperial TIE Fighter (5-stars)\n\n\nTier 3\nRewards: 20 Executor Shards\nPlayable once\n\nRazor Crest (6-stars)\nSlave I (6-stars)\nIG-2000 (6-stars)\nHound's Tooth (6-stars)\nTIE Advanced (6-stars)\nTIE Bomber (6-stars)\nImperial TIE Fighter (6-stars)\n\n\nTier 4\nRewards: 40 Executor Shards\nPlayable once\n\nRazor Crest (7-stars)\nSlave I (7-stars)\nIG-2000 (7-stars)\nHound's Tooth (7-stars)\nTIE Advanced (7-stars)\nTIE Bomber (7-stars)\nImperial TIE Fighter (7-stars)\n\n\nBonus Tier\nRewards: 10 Executor Shards\nPlayable for free once per event. Replayable 19 times at 999 crystals each. \n\nExecutor (4-stars)\nRazor Crest\nSlave I\nIG-2000\nHound's Tooth\nTIE Advanced\nTIE Bomber\nImperial TIE Fighter",
+      "url": "https://swgohevents.com/event/executor",
       "status": "CONFIRMED"
     }
   ]
