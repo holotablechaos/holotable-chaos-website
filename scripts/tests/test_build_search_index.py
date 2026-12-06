@@ -37,18 +37,19 @@ class SearchIndexTests(unittest.TestCase):
     def test_every_episode_page_is_indexed_newest_first(self):
         episodes = self.of("episode")
         self.assertEqual(len(episodes), len(list((ROOT / "podcast" / "episodes").glob("episode-*.html"))))
-        self.assertTrue(episodes[0]["title"].startswith("Episode 23: "))
-        self.assertEqual(episodes[0]["url"], "podcast/episodes/episode-23.html")
+        newest = max(int(p.stem.split("-")[1]) for p in (ROOT / "podcast" / "episodes").glob("episode-*.html"))
+        self.assertTrue(episodes[0]["title"].startswith(f"Episode {newest}: "))
+        self.assertEqual(episodes[0]["url"], f"podcast/episodes/episode-{newest}")
         self.assertTrue(all(e["text"] for e in episodes))
 
     def test_questions_and_resources_are_indexed(self):
         self.assertTrue(self.of("qotw"))
-        self.assertTrue(all(q["url"].startswith("community/question-of-the-week.html#") for q in self.of("qotw")))
+        self.assertTrue(all(q["url"].startswith("community/question-of-the-week#") for q in self.of("qotw")))
         resources = self.of("resource")
         self.assertGreaterEqual(len(resources), 5)
         darksaber = next(r for r in resources if r["title"] == "DarkSaber")
         self.assertEqual(darksaber["link"], "https://darksaber.win/")
-        self.assertTrue(darksaber["url"].startswith("resources/index.html#"))
+        self.assertTrue(darksaber["url"].startswith("resources/#"))
         self.assertIn("Grand Arena", darksaber["text"])
 
     def test_one_word_finds_episodes_and_resources_at_once(self):

@@ -46,7 +46,7 @@
   async function signOut() {
     await client.auth.signOut();
     announceHeader(null);
-    window.location.replace(A.returnUrl());
+    window.location.replace(window.location.pathname);  // this page, without ?signout or a hash
   }
   $("sign-out").addEventListener("click", signOut);
 
@@ -352,7 +352,7 @@
     }
     await client.auth.signOut({ scope: "local" });
     announceHeader(null);
-    window.location.replace(A.returnUrl());
+    window.location.replace(window.location.pathname);  // this page, without ?signout or a hash
   });
 
   // ---------- activity (filled in by later features when present) ----------
@@ -483,7 +483,7 @@
   async function start() {
     const signedIn = await load();
     if (!signedIn && returnedError) setMessage($("sign-in-error"), returnedError);
-    if (params.has("code") || params.has("error")) window.history.replaceState(null, "", A.returnUrl());
+    if (params.has("code") || params.has("error")) window.history.replaceState(null, "", window.location.pathname);
   }
   client.auth.onAuthStateChange((event) => {
     if (event === "SIGNED_IN" || event === "USER_UPDATED") setTimeout(load, 0);

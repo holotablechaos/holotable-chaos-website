@@ -71,7 +71,7 @@
         const list = (data && Array.isArray(data.comments)) ? data.comments : [];
         groups.comment = list.map((c) => ({
           title: `${A.displayName(c.author)} on episode ${c.episode}`, text: c.body, person: c.author,
-          href: new URL(`podcast/episodes/episode-${c.episode}.html?comment=${encodeURIComponent(c.id)}#comments`, ROOT).href,
+          href: new URL(`podcast/episodes/episode-${c.episode}?comment=${encodeURIComponent(c.id)}#comments`, ROOT).href,
         }));
         more.comment = Boolean(data && data.has_more);
       }).catch(() => { groups.comment = []; }));
@@ -80,7 +80,7 @@
       tasks.push(rpc("member_directory", { p_search: q, p_limit: limit }).then((data) => {
         const list = (data && Array.isArray(data.members)) ? data.members : [];
         groups.person = list.map((m) => ({ title: A.displayName(m), person: m, text: m.in_game_name ? `In-game: ${m.in_game_name}` : "",
-          href: new URL(`members/profile.html?id=${encodeURIComponent(m.id)}`, ROOT).href }));
+          href: new URL(`members/profile?id=${encodeURIComponent(m.id)}`, ROOT).href }));
         more.person = Boolean(data && data.has_more);
       }).catch(() => { groups.person = []; }));
     }
@@ -111,7 +111,7 @@
       return;
     }
     A.fill(target, ...sections, opts.seeAll ? el("p", { className: "search-see-all" }, [
-      el("a", { className: "card-link", href: new URL(`search/index.html?q=${encodeURIComponent(q)}`, ROOT).href, text: "See all results" })]) : null);
+      el("a", { className: "card-link", href: new URL(`search/?q=${encodeURIComponent(q)}`, ROOT).href, text: "See all results" })]) : null);
   }
 
   window.HCSearch = { search, renderResults, ROOT };
@@ -125,7 +125,7 @@
   const input = el("input", { type: "search", id: "site-search-input", autocomplete: "off", maxlength: "60", placeholder: "Episodes, units, resources…" });
   const results = el("div", { className: "site-search-results", id: "site-search-results", "aria-live": "polite" });
   const panel = el("div", { className: "site-search-panel", id: "site-search-panel", role: "search", "aria-label": "Site search", hidden: true }, [
-    el("form", { className: "site-search-form", action: new URL("search/index.html", ROOT).href, method: "get" }, [
+    el("form", { className: "site-search-form", action: new URL("search/", ROOT).href, method: "get" }, [
       el("label", { for: "site-search-input", className: "site-search-label", text: "Search" }), input]),
     results,
   ]);

@@ -7,7 +7,7 @@
 
   window.addEventListener("hc-admin-ready", () => {
     const { rpc, el, A } = window.HCAdmin;
-    const episodeLink = (item) => el("a", { className: "card-link", href: `../podcast/episodes/episode-${item.episode}.html#comments`,
+    const episodeLink = (item) => el("a", { className: "card-link", href: `../podcast/episodes/episode-${item.episode}#comments`,
       text: `Episode ${item.episode}${item.parent_id ? " · reply" : ""}` });
 
     function commentBlock(item) {

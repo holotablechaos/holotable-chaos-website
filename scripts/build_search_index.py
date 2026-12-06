@@ -100,7 +100,7 @@ def build(site: Path) -> dict:
         parser = _EpisodePage()
         parser.feed(page.read_text(encoding="utf-8"))
         items.append({"type": "episode", "title": f"Episode {number}: {_clean(parser.title)}", "text": _clean(parser.description),
-                      "url": f"podcast/episodes/episode-{number}.html"})
+                      "url": f"podcast/episodes/episode-{number}"})
     qotw = site / "community" / "qotw.json"
     if qotw.exists():
         feed = json.loads(qotw.read_text(encoding="utf-8"))
@@ -110,7 +110,7 @@ def build(site: Path) -> dict:
                 continue
             anchor = "current-question-title" if question.get("episode") == current else "qotw-archive-title"
             items.append({"type": "qotw", "title": f"QotW #{question.get('episode')}: {_clean(question['text'])}",
-                          "text": _clean(question.get("episode_title") or ""), "url": f"community/question-of-the-week.html#{anchor}"})
+                          "text": _clean(question.get("episode_title") or ""), "url": f"community/question-of-the-week#{anchor}"})
     resources = site / "resources" / "index.html"
     if resources.exists():
         parser = _ResourcesPage()
@@ -118,7 +118,7 @@ def build(site: Path) -> dict:
         for card in parser.cards:
             items.append({"type": "resource", "title": _clean(card["title"]),
                           "text": " · ".join(x for x in (_clean(card["kicker"]), _clean(card["description"])) if x),
-                          "url": f"resources/index.html#{card['group_id']}", "link": card["link"], "group": _clean(card["group"])})
+                          "url": f"resources/#{card['group_id']}", "link": card["link"], "group": _clean(card["group"])})
     return {"schema": 1, "items": items}
 
 

@@ -71,7 +71,7 @@ class BuzzsproutSyncTests(unittest.TestCase):
         self.assertTrue((self.pages / "episode-19.html").exists())
         rendered_index = self.index.read_text(encoding="utf-8")
         self.assertLess(rendered_index.index("EPISODE 19"), rendered_index.index("EPISODE 18"))
-        self.assertIn('href="episodes/episode-18.html"', rendered_index)
+        self.assertIn('href="episodes/episode-18"', rendered_index)
         before_repeat = self.archive.read_bytes()
         index_before_repeat = self.index.read_bytes()
         repeated = self.run_fixture("buzzsprout-sample.xml")
@@ -88,7 +88,7 @@ class BuzzsproutSyncTests(unittest.TestCase):
         archive = json.loads(self.archive.read_text(encoding="utf-8"))
         numbers = {entry["episode_number"] for entry in archive["episodes"]}
         self.assertEqual(numbers, set(range(1, 20)))
-        self.assertIn('href="episodes/episode-18.html"', self.index.read_text(encoding="utf-8"))
+        self.assertIn('href="episodes/episode-18"', self.index.read_text(encoding="utf-8"))
 
     def test_malformed_feed_and_network_failure_leave_outputs_unchanged(self):
         bad_feed = self.work / "bad.xml"
@@ -117,17 +117,17 @@ class BuzzsproutSyncTests(unittest.TestCase):
         ep18 = (self.pages / "episode-18.html").read_text(encoding="utf-8")
         ep17 = (self.pages / "episode-17.html").read_text(encoding="utf-8")
         ep1 = (self.pages / "episode-1.html").read_text(encoding="utf-8")
-        self.assertIn('href="episode-18.html">Older episode →', ep19)
+        self.assertIn('href="episode-18">Older episode →', ep19)
         self.assertNotIn("Newer episode", ep19)
         self.assertLess(ep19.index("</article>"), ep19.index('class="episode-notes"'))
         self.assertIn("Listen to the", ep19)
         self.assertIn("fleet plans", ep18)
         self.assertIn('src="https://www.buzzsprout.com/2606659/episodes/18000018-a-sample-new-holotable.mp3"', ep18)
-        self.assertIn('href="episode-19.html">← Newer episode', ep18)
-        self.assertIn('href="episode-17.html">Older episode →', ep18)
-        self.assertIn('href="episode-18.html">← Newer episode', ep17)
-        self.assertIn('href="episode-16.html">Older episode →', ep17)
-        self.assertIn('href="episode-2.html">← Newer episode', ep1)
+        self.assertIn('href="episode-19">← Newer episode', ep18)
+        self.assertIn('href="episode-17">Older episode →', ep18)
+        self.assertIn('href="episode-18">← Newer episode', ep17)
+        self.assertIn('href="episode-16">Older episode →', ep17)
+        self.assertIn('href="episode-2">← Newer episode', ep1)
         self.assertNotIn("Older episode", ep1)
         self.assertIn("Droid Destruction", ep17)
         self.assertEqual(ep17.count("Droid Destruction"), ep17_before.count("Droid Destruction"))
@@ -140,15 +140,15 @@ class BuzzsproutSyncTests(unittest.TestCase):
         ep20 = (self.pages / "episode-20.html").read_text(encoding="utf-8")
         ep19 = (self.pages / "episode-19.html").read_text(encoding="utf-8")
         ep18 = (self.pages / "episode-18.html").read_text(encoding="utf-8")
-        self.assertIn('href="episode-19.html">Older episode →', ep20)
+        self.assertIn('href="episode-19">Older episode →', ep20)
         self.assertNotIn("Newer episode", ep20)
         self.assertLess(ep20.index("</article>"), ep20.index('class="episode-notes"'))
         self.assertIn('src="https://example.test/20.mp3"', ep20)
         self.assertIn("Listen to the latest Holotable Chaos episode.", ep20)
-        self.assertIn('href="episode-20.html">← Newer episode', ep19)
-        self.assertIn('href="episode-18.html">Older episode →', ep19)
-        self.assertIn('href="episode-19.html">← Newer episode', ep18)
-        self.assertIn('href="episode-17.html">Older episode →', ep18)
+        self.assertIn('href="episode-20">← Newer episode', ep19)
+        self.assertIn('href="episode-18">Older episode →', ep19)
+        self.assertIn('href="episode-19">← Newer episode', ep18)
+        self.assertIn('href="episode-17">Older episode →', ep18)
 
     def test_existing_imported_page_is_repaired_without_losing_audio_or_description(self):
         archive = json.loads(self.archive.read_text(encoding="utf-8"))
@@ -163,7 +163,7 @@ class BuzzsproutSyncTests(unittest.TestCase):
         self.pages.mkdir(parents=True)
         old_page = '''<html><body><main>
           <section class="page-intro"><h1>Episode 18</h1><p>Hand-maintained full description.</p>
-            <p><a href="../index.html">Back to all episodes</a></p></section>
+            <p><a href="../">Back to all episodes</a></p></section>
           <section class="page-content"><article class="episode-card"><audio controls>
             <source src="https://audio.example.test/episode-18.mp3" type="audio/mpeg" /></audio></article></section>
           </main></body></html>'''
@@ -173,8 +173,8 @@ class BuzzsproutSyncTests(unittest.TestCase):
         self.assertLess(repaired.index("</article>"), repaired.index('class="episode-notes"'))
         self.assertIn("Hand-maintained full description.", repaired)
         self.assertIn('src="https://audio.example.test/episode-18.mp3"', repaired)
-        self.assertIn('href="episode-19.html">← Newer episode', repaired)
-        self.assertIn('href="episode-17.html">Older episode →', repaired)
+        self.assertIn('href="episode-19">← Newer episode', repaired)
+        self.assertIn('href="episode-17">Older episode →', repaired)
         self.assertIn("Back to all episodes", repaired)
 
     def test_unwanted_about_episode_15_is_excluded_narrowly_and_permanently(self):
@@ -254,9 +254,9 @@ class BuzzsproutSyncTests(unittest.TestCase):
             {"episode_number": 42}, {"episode_number": 9}, {"episode_number": 15},
         ]
         middle = syncer._episode_navigation(episodes[1], episodes)
-        self.assertIn('href="episode-42.html">← Newer episode', middle)
-        self.assertIn('href="episode-15.html">Older episode →', middle)
-        self.assertNotIn('episode-10.html', middle)
+        self.assertIn('href="episode-42">← Newer episode', middle)
+        self.assertIn('href="episode-15">Older episode →', middle)
+        self.assertNotIn('episode-10"', middle)
 
     def test_episode_generator_removes_only_the_standard_promotional_footer(self):
         page = syncer._episode_page({
@@ -276,7 +276,7 @@ class BuzzsproutSyncTests(unittest.TestCase):
         path.write_text(f'''<html><body><main>
           <section class="page-content"><article class="episode-card"><audio controls><source src="https://example.test/18.mp3" /></audio></article>
           <section class="episode-notes"><p>Manually maintained description. {PROMO_COPY}</p></section>
-          <nav class="episode-navigation" aria-label="Episode navigation"><a href="episode-19.html">← Newer episode</a><a href="episode-17.html">Older episode →</a></nav></section>
+          <nav class="episode-navigation" aria-label="Episode navigation"><a href="episode-19">← Newer episode</a><a href="episode-17">Older episode →</a></nav></section>
           </main></body></html>''', encoding="utf-8")
         episodes = [
             {"episode_number": 19, "source": "buzzsprout"},
@@ -287,8 +287,8 @@ class BuzzsproutSyncTests(unittest.TestCase):
         updated = path.read_text(encoding="utf-8")
         self.assertIn("Manually maintained description.", updated)
         self.assertNotIn("Want your roster reviewed", updated)
-        self.assertIn('href="episode-19.html"', updated)
-        self.assertIn('href="episode-17.html"', updated)
+        self.assertIn('href="episode-19"', updated)
+        self.assertIn('href="episode-17"', updated)
 
     def test_all_existing_episode_pages_are_free_of_the_promotional_footer(self):
         pages = sorted((PROJECT_ROOT / "podcast" / "episodes").glob("episode-*.html"))
@@ -417,7 +417,7 @@ class HomeLatestEpisodeTests(unittest.TestCase):
                 card = self.card()
                 self.assertIn("LATEST EPISODE / 41", card)
                 self.assertIn("Newest Fictional Show", card)
-                self.assertIn('href="podcast/episodes/episode-41.html"', card)
+                self.assertIn('href="podcast/episodes/episode-41"', card)
                 self.assertIn("Open episode 41", card)
                 self.assertNotIn("Seventh", card)
         self.assertIn("toolkit card stays", self.home.read_text(encoding="utf-8"))

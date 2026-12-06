@@ -267,10 +267,15 @@
     return root.__hcSupabaseClient;
   }
 
-  // Where sign-in providers send people back to: the current page, without query or hash.
+  // Where sign-in providers send people back to: the current page, without query or hash. It is always given in
+  // the file form used before clean addresses (/account/ → /account/index.html, /members/profile → .html), so the
+  // allowed return addresses in the sign-in settings stay exactly the same; clean-url.js then tidies the address.
   function returnUrl(location) {
     const loc = location || root.location;
-    return `${loc.origin}${loc.pathname}`;
+    let path = loc.pathname;
+    if (path.endsWith("/")) path += "index.html";
+    else if (!/\.[a-z0-9]+$/i.test(path.slice(path.lastIndexOf("/") + 1))) path += ".html";
+    return `${loc.origin}${path}`;
   }
 
   function el(tag, attributes, children) {

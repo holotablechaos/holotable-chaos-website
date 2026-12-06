@@ -362,7 +362,7 @@ def render_archive_cards(episodes: list[dict[str, Any]]) -> str:
         cards.append(
             f'<article class="episode-card" data-topics="{topic_attr}" data-search="{search_attr}"><span class="card-kicker">EPISODE {number}</span>'
             f'<h2>{title}</h2><p class="episode-description">{summary}</p>'
-            f'<a class="transcript-link" href="episodes/episode-{number}.html">Open episode <span aria-hidden="true">↗</span></a></article>'
+            f'<a class="transcript-link" href="episodes/episode-{number}">Open episode <span aria-hidden="true">↗</span></a></article>'
         )
     return "\n          ".join(cards)
 
@@ -418,7 +418,7 @@ def render_home_latest(episodes: list[dict[str, Any]]) -> str:
     episode = latest_episode(episodes)
     if episode is None:
         return ('<article class="latest-card"><span class="card-kicker">LATEST EPISODE</span><h3>Holotable Chaos</h3>'
-                f'<p>{html.escape(HOME_FALLBACK_SUMMARY)}</p><a class="card-link" href="podcast/index.html">Browse all episodes <span>↗</span></a></article>')
+                f'<p>{html.escape(HOME_FALLBACK_SUMMARY)}</p><a class="card-link" href="podcast/">Browse all episodes <span>↗</span></a></article>')
     number = int(episode["episode_number"])
     title = str(episode.get("title") or "").strip() or f"Episode {number}"
     description = _episode_display_description(episode.get("description") or "")
@@ -429,7 +429,7 @@ def render_home_latest(episodes: list[dict[str, Any]]) -> str:
     return (
         f'<article class="latest-card"><span class="card-kicker">LATEST EPISODE / {number}</span>'
         f'<h3>{html.escape(title)}</h3><p>{html.escape(summary)}</p>'
-        f'<a class="card-link" href="podcast/episodes/episode-{number}.html">Open episode {number} <span>↗</span></a></article>'
+        f'<a class="card-link" href="podcast/episodes/episode-{number}">Open episode {number} <span>↗</span></a></article>'
     )
 
 
@@ -492,19 +492,20 @@ def _episode_page(episode: dict[str, Any]) -> str:
     <meta name="description" content="{safe_description}" />
     <title>Episode {number} — {safe_title} — Holotable Chaos</title>
     <link rel="stylesheet" href="../../styles.css" />
+    <script src="../../assets/js/clean-url.js"></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="../../index.html" aria-label="Holotable Chaos home"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a>
-      <nav aria-label="Main navigation"><a href="../index.html">Podcast</a><a href="../../resources/index.html">SWGoH Resources</a><a href="../../community/index.html">Community</a><a href="../../about/index.html">About</a></nav>
-      <a class="discord-link" href="https://discord.gg/4HNxXZBkbf" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><div class="account-slot" data-admin-href="../../admin/index.html"><a class="account-link" href="../../account/index.html">Sign in</a></div>
+      <a class="brand" href="../../" aria-label="Holotable Chaos home"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a>
+      <nav aria-label="Main navigation"><a href="../">Podcast</a><a href="../../resources/">SWGoH Resources</a><a href="../../community/">Community</a><a href="../../about/">About</a></nav>
+      <a class="discord-link" href="https://discord.gg/4HNxXZBkbf" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><div class="account-slot" data-admin-href="../../admin/"><a class="account-link" href="../../account/">Sign in</a></div>
     </header>
     <main>
-      <section class="page-intro"><p class="eyebrow"><span></span> THE SHOW / EPISODE {number}</p><h1>{safe_title}</h1>{date_block}{episode_link_block}<p><a class="card-link" href="../index.html">← Back to all episodes</a></p></section>
+      <section class="page-intro"><p class="eyebrow"><span></span> THE SHOW / EPISODE {number}</p><h1>{safe_title}</h1>{date_block}{episode_link_block}<p><a class="card-link" href="../">← Back to all episodes</a></p></section>
       <section class="page-content" aria-label="Episode {number} player"><article class="episode-card"><span class="card-kicker">LISTEN TO THE EPISODE</span>{audio_block}</article>{description_block}{navigation_block}</section>
       <section class="page-content episode-comments" id="comments" aria-labelledby="comments-title" data-episode="{number}"><div class="comments-head"><h2 id="comments-title">Comments</h2><a class="card-link comments-jump" href="#comments-newest">Jump to newest <span aria-hidden="true">↓</span></a></div><div class="comments-body" id="comments-body"><!-- HC_COMMENTS_SNAPSHOT_START --><p class="empty-note">Turn on JavaScript to read the comments and join the conversation.</p><!-- HC_COMMENTS_SNAPSHOT_END --><span id="comments-newest"></span></div></section>
     </main>
-    <footer><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../../privacy/index.html">Privacy</a> · <a href="../../terms/index.html">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
+    <footer><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
     <script src="../playback-progress.js"></script>
     <script src="../../assets/js/supabase-config.js" defer></script><script src="../../assets/js/account-core.js" defer></script><script src="../../assets/js/site-header.js" defer></script><script src="../../assets/js/beta-notice.js" defer></script><script src="../listening.js" defer></script><script src="../../assets/js/edit-mode.js" defer></script><script src="../comments.js" defer></script>
   </body>
@@ -526,10 +527,10 @@ def _episode_navigation(episode: dict[str, Any], episodes: list[dict[str, Any]])
     links = []
     if newer:
         n = int(newer["episode_number"])
-        links.append(f'<a class="transcript-link" href="episode-{n}.html">← Newer episode</a>')
+        links.append(f'<a class="transcript-link" href="episode-{n}">← Newer episode</a>')
     if older:
         n = int(older["episode_number"])
-        links.append(f'<a class="transcript-link" href="episode-{n}.html">Older episode →</a>')
+        links.append(f'<a class="transcript-link" href="episode-{n}">Older episode →</a>')
     if not links:
         return ""
     return f'{EPISODE_NAV_START}<nav class="episode-navigation" aria-label="Episode navigation">{"".join(links)}</nav>{EPISODE_NAV_END}'
