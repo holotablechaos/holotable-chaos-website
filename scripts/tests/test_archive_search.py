@@ -47,7 +47,7 @@ class ArchiveSearchTests(unittest.TestCase):
         self.assertIn('data-topics="roster-farming updates community"', episode18)
         self.assertIn("fleet plans", episode18)
         self.assertIn("community questions", episode18)
-        self.assertIn('href="episodes/episode-18.html"', episode18)
+        self.assertIn('href="episodes/episode-18"', episode18)
 
     def test_standard_rss_contact_footer_does_not_tag_every_episode_as_community(self):
         topics = syncer._episode_topics(

@@ -235,7 +235,7 @@ def _episode_link(question_or_number: Question | int, title: str | None = None, 
         number, title = question_or_number.episode, question_or_number.episode_title
     else:
         number = question_or_number
-    href = f"{prefix}podcast/episodes/episode-{number}.html"
+    href = f"{prefix}podcast/episodes/episode-{number}"
     return f'Episode {number} · <a href="{href}">{html.escape(title or "")}</a>'
 
 
@@ -256,7 +256,7 @@ def render_home_card(current: Question | None) -> str:
         '<div class="community-card-heading"><span class="card-kicker">QUESTION OF THE WEEK</span>'
         f'<span class="qotw-status">{state}</span></div>'
         f'<h3>{html.escape(label)}</h3><p>{html.escape(_excerpt(preview))}</p>'
-        '<a class="card-link" href="community/question-of-the-week.html">Answer the question or browse the archive <span>↗</span></a>'
+        '<a class="card-link" href="community/question-of-the-week">Answer the question or browse the archive <span>↗</span></a>'
         '</article>'
     )
 
@@ -270,7 +270,7 @@ def render_community_card(current: Question | None) -> str:
         '<div class="community-card-heading"><span class="card-kicker">LISTENER QUESTION</span>'
         f'<span class="qotw-status">{state}</span></div>'
         f'<h2>Question of the Week</h2><p class="qotw-preview"><strong>{html.escape(label)}</strong><br />{html.escape(_excerpt(preview))}</p>'
-        '<a class="card-link" href="question-of-the-week.html">Answer the question or browse the archive <span>↗</span></a>'
+        '<a class="card-link" href="question-of-the-week">Answer the question or browse the archive <span>↗</span></a>'
         '</article>'
     )
 
@@ -332,12 +332,13 @@ def render_page(state: QotwState) -> str:
     <meta name="description" content="Read the current Holotable Chaos Question of the Week and browse past questions." />
     <title>Question of the Week — Holotable Chaos</title>
     <link rel="stylesheet" href="../styles.css" />
+    <script src="../assets/js/clean-url.js"></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="../index.html" aria-label="Holotable Chaos home"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a>
-      <nav aria-label="Main navigation"><a href="../podcast/index.html">Podcast</a><a href="../resources/index.html">SWGoH Resources</a><a href="index.html">Community</a><a href="../about/index.html">About</a></nav>
-      <a class="discord-link" href="https://discord.gg/4HNxXZBkbf" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><div class="account-slot" data-admin-href="../admin/index.html"><a class="account-link" href="../account/index.html">Sign in</a></div>
+      <a class="brand" href="../" aria-label="Holotable Chaos home"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a>
+      <nav aria-label="Main navigation"><a href="../podcast/">Podcast</a><a href="../resources/">SWGoH Resources</a><a href="./">Community</a><a href="../about/">About</a></nav>
+      <a class="discord-link" href="https://discord.gg/4HNxXZBkbf" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><div class="account-slot" data-admin-href="../admin/"><a class="account-link" href="../account/">Sign in</a></div>
     </header>
     <main>
       <section class="page-intro"><p class="eyebrow"><span></span> THE COMMUNITY / LISTENER QUESTION</p><h1>Question of the <em>week.</em></h1><p>Every episode ends with a new question for listeners. Answer this week’s question below, or browse the questions from past episodes.</p></section>
@@ -346,7 +347,7 @@ def render_page(state: QotwState) -> str:
         <section class="qotw-archive" aria-labelledby="qotw-archive-title"><div class="section-heading"><div><p class="eyebrow">FROM THE ARCHIVE</p><h2 id="qotw-archive-title">Past <em>questions.</em></h2></div><p>Newest first. Past questions are closed to new answers through the website.</p></div><div class="qotw-archive-list">{render_archive(state.archive)}</div>{render_without_question(state.without_question)}</section>
       </section>
     </main>
-    <footer><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../privacy/index.html">Privacy</a> · <a href="../terms/index.html">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
+    <footer><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
     <script src="../assets/js/supabase-config.js" defer></script><script src="../assets/js/account-core.js" defer></script><script src="../assets/js/site-header.js" defer></script><script src="../assets/js/beta-notice.js" defer></script>
     <script src="../assets/js/edit-mode.js" defer></script><script src="qotw.js" defer></script>
   </body>

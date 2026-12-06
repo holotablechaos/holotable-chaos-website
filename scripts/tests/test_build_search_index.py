@@ -39,17 +39,17 @@ class SearchIndexTests(unittest.TestCase):
         self.assertEqual(len(episodes), len(list((ROOT / "podcast" / "episodes").glob("episode-*.html"))))
         newest = max(int(p.stem.split("-")[1]) for p in (ROOT / "podcast" / "episodes").glob("episode-*.html"))
         self.assertTrue(episodes[0]["title"].startswith(f"Episode {newest}: "))
-        self.assertEqual(episodes[0]["url"], f"podcast/episodes/episode-{newest}.html")
+        self.assertEqual(episodes[0]["url"], f"podcast/episodes/episode-{newest}")
         self.assertTrue(all(e["text"] for e in episodes))
 
     def test_questions_and_resources_are_indexed(self):
         self.assertTrue(self.of("qotw"))
-        self.assertTrue(all(q["url"].startswith("community/question-of-the-week.html#") for q in self.of("qotw")))
+        self.assertTrue(all(q["url"].startswith("community/question-of-the-week#") for q in self.of("qotw")))
         resources = self.of("resource")
         self.assertGreaterEqual(len(resources), 5)
         darksaber = next(r for r in resources if r["title"] == "DarkSaber")
         self.assertEqual(darksaber["link"], "https://darksaber.win/")
-        self.assertTrue(darksaber["url"].startswith("resources/index.html#"))
+        self.assertTrue(darksaber["url"].startswith("resources/#"))
         self.assertIn("Grand Arena", darksaber["text"])
 
     def test_one_word_finds_episodes_and_resources_at_once(self):
@@ -89,11 +89,12 @@ class SearchIndexTests(unittest.TestCase):
         tabs = {"Profile": "profile", "Privacy": "privacy", "Sign-in": "sign-in-methods", "Alerts": "alerts",
                 "Activity": "activity", "Listening": "listening", "Your data": "your-data"}
         for name, tab in tabs.items():
-            self.assertEqual(pages[f"Account: {name}"], f"account/index.html#{tab}")
+            self.assertEqual(pages[f"Account: {name}"], f"account/#{tab}")
             self.assertIn(f'id="{tab}"', (ROOT / "account" / "index.html").read_text(encoding="utf-8"))
         for page in self.of("page"):
             self.assertTrue(page["text"] and page["keywords"])
-            target = ROOT / page["url"].split("#")[0]
+            path = page["url"].split("#")[0]
+            target = ROOT / (path + "index.html" if path.endswith("/") else path)  # clean address: folder -> index.html
             self.assertTrue(target.is_file(), page["url"])
 
     def test_people_find_the_account_tabs_by_the_words_they_type(self):

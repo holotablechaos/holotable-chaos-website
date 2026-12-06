@@ -57,6 +57,7 @@ ASSETS = (
     "admin/members.js",
     "roster-review/form.js",
     "roster-review/account.js",
+    "assets/js/clean-url.js",
     "assets/js/supabase-config.js",
     "assets/js/account-core.js",
     "assets/js/site-header.js",

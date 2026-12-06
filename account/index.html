@@ -8,12 +8,13 @@
     <meta name="robots" content="noindex" />
     <title>Your Account — Holotable Chaos</title>
     <link rel="stylesheet" href="../styles.css" />
+    <script src="../assets/js/clean-url.js"></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="../index.html" aria-label="Holotable Chaos home"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a>
-      <nav aria-label="Main navigation"><a href="../podcast/index.html">Podcast</a><a href="../resources/index.html">SWGoH Resources</a><a href="../community/index.html">Community</a><a href="../about/index.html">About</a></nav>
-      <a class="discord-link" href="https://discord.gg/4HNxXZBkbf" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><div class="account-slot" data-admin-href="../admin/index.html"><a class="account-link" href="index.html" aria-current="page">Sign in</a></div>
+      <a class="brand" href="../" aria-label="Holotable Chaos home"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a>
+      <nav aria-label="Main navigation"><a href="../podcast/">Podcast</a><a href="../resources/">SWGoH Resources</a><a href="../community/">Community</a><a href="../about/">About</a></nav>
+      <a class="discord-link" href="https://discord.gg/4HNxXZBkbf" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><div class="account-slot" data-admin-href="../admin/"><a class="account-link" href="./" aria-current="page">Sign in</a></div>
     </header>
     <main>
       <section class="page-intro account-intro"><p class="eyebrow"><span></span> YOUR HOLOTABLE</p><h1>Your <em>account.</em></h1><p id="account-intro-text">Optional, free, and built for listeners: answer the Question of the Week on the site, track your roster review, and pick the alerts you want.</p></section>
@@ -37,7 +38,7 @@
               <button type="button" class="button button-outline provider-button" data-sign-in="google"><svg class="provider-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3ZM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22ZM6.4 14a6 6 0 0 1 0-3.9V7.4H3.1a10 10 0 0 0 0 9.1L6.4 14ZM12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 5.9 12 5.9Z"/></svg>Continue with Google</button>
             </div>
             <p class="account-error" id="sign-in-error" role="alert" hidden></p>
-            <p class="form-footnote">You must be 13 or older to create an account. By signing in you agree to the <a class="card-link" href="../terms/index.html">Terms</a> and the <a class="card-link" href="../privacy/index.html">Privacy notice</a>.</p>
+            <p class="form-footnote">You must be 13 or older to create an account. By signing in you agree to the <a class="card-link" href="../terms/">Terms</a> and the <a class="card-link" href="../privacy/">Privacy notice</a>.</p>
           </article>
           <article class="panel">
             <span class="card-kicker">WHAT YOU GET</span>
@@ -63,7 +64,7 @@
             <p class="profile-header-meta"><span id="account-member-since"></span><span id="account-email"></span></p>
             <p class="account-error" id="account-ban" role="status" hidden></p>
             <div class="account-actions">
-              <a class="button button-outline" id="admin-link" href="../admin/index.html" hidden>Admin dashboard</a>
+              <a class="button button-outline" id="admin-link" href="../admin/" hidden>Admin dashboard</a>
               <button type="button" class="button button-outline" id="sign-out">Sign out</button>
             </div>
           </article>
@@ -162,7 +163,7 @@
           <article class="panel account-tabpanel" id="privacy" role="tabpanel" aria-labelledby="account-tab-privacy" hidden>
             <span class="card-kicker">PRIVACY</span>
             <h2>Who sees what</h2>
-            <p class="panel-lead">You're in the member list with your display name and picture only, unless you switch it off; everything else is off unless you choose otherwise. Your choices take effect straight away. <a class="card-link" href="../members/index.html">See the member list</a></p>
+            <p class="panel-lead">You're in the member list with your display name and picture only, unless you switch it off; everything else is off unless you choose otherwise. Your choices take effect straight away. <a class="card-link" href="../members/">See the member list</a></p>
             <div class="edit-view" id="privacy-view">
               <ul class="detail-list alert-summary" id="privacy-summary"><li class="empty-note">Loading…</li></ul>
               <div class="form-actions">
@@ -228,9 +229,9 @@
             <span class="card-kicker">ACTIVITY</span>
             <h2>Your activity</h2>
             <div class="activity-grid">
-              <section aria-labelledby="activity-qotw-title"><h3 id="activity-qotw-title">Question of the Week</h3><div id="activity-qotw"><p class="empty-note">No answers yet. <a class="card-link" href="../community/question-of-the-week.html">Answer this week's question <span aria-hidden="true">↗</span></a></p></div></section>
-              <section aria-labelledby="activity-roster-title"><h3 id="activity-roster-title">Roster review</h3><div id="activity-roster"><p class="empty-note">No request yet. <a class="card-link" href="../roster-review/index.html">Apply for a roster review <span aria-hidden="true">↗</span></a></p></div></section>
-              <section aria-labelledby="activity-feedback-title"><h3 id="activity-feedback-title">Questions &amp; feedback</h3><div id="activity-feedback"><p class="empty-note">No messages yet. <a class="card-link" href="../community/index.html#general-questions-feedback">Send a question or feedback <span aria-hidden="true">↗</span></a></p></div></section>
+              <section aria-labelledby="activity-qotw-title"><h3 id="activity-qotw-title">Question of the Week</h3><div id="activity-qotw"><p class="empty-note">No answers yet. <a class="card-link" href="../community/question-of-the-week">Answer this week's question <span aria-hidden="true">↗</span></a></p></div></section>
+              <section aria-labelledby="activity-roster-title"><h3 id="activity-roster-title">Roster review</h3><div id="activity-roster"><p class="empty-note">No request yet. <a class="card-link" href="../roster-review/">Apply for a roster review <span aria-hidden="true">↗</span></a></p></div></section>
+              <section aria-labelledby="activity-feedback-title"><h3 id="activity-feedback-title">Questions &amp; feedback</h3><div id="activity-feedback"><p class="empty-note">No messages yet. <a class="card-link" href="../community/#general-questions-feedback">Send a question or feedback <span aria-hidden="true">↗</span></a></p></div></section>
             </div>
             <section class="account-subsection" aria-labelledby="activity-badges-title"><h3 id="activity-badges-title">Badges</h3><div id="activity-badges"><p class="empty-note">Loading…</p></div></section>
             <section class="account-subsection" aria-labelledby="activity-milestones-title"><h3 id="activity-milestones-title">Milestones</h3><p class="field-help">Only you can see these.</p><div id="activity-milestones"><p class="empty-note">Loading…</p></div></section>
@@ -267,7 +268,7 @@
         </div>
       </section>
     </main>
-    <footer><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../privacy/index.html">Privacy</a> · <a href="../terms/index.html">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
+    <footer><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
     <script src="../assets/js/supabase-config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
     <script src="../assets/js/account-core.js"></script>

@@ -31,7 +31,7 @@
   };
   const episodeFromCard = (card) => {
     const link = card.querySelector('a[href*="episode-"]');
-    const match = link && (link.getAttribute("href") || "").match(/episode-(\d+)\.html/);
+    const match = link && (link.getAttribute("href") || "").match(/episode-(\d+)(?:\.html)?(?:[?#]|$)/);
     return match ? Number(match[1]) : null;
   };
   const players = Array.from(document.querySelectorAll("audio.episode-audio"))

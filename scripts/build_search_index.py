@@ -95,41 +95,41 @@ class _ResourcesPage(HTMLParser):
 # The "Pages" group: the main pages and every account tab, with words people would type. Fixed text only,
 # never anything about a person. Account links work signed out too (they lead to the sign-in screen).
 PAGES: tuple[dict, ...] = (
-    {"title": "Podcast", "url": "podcast/index.html", "text": "Every Holotable Chaos episode, with a topic filter.",
+    {"title": "Podcast", "url": "podcast/", "text": "Every Holotable Chaos episode, with a topic filter.",
      "keywords": "episodes archive listen show audio"},
-    {"title": "Resources", "url": "resources/index.html", "text": "Community tools and the upcoming SWGoH events calendar.",
+    {"title": "Resources", "url": "resources/", "text": "Community tools and the upcoming SWGoH events calendar.",
      "keywords": "tools guides calculators events calendar links"},
-    {"title": "Community", "url": "community/index.html", "text": "Community segments: Question of the Week, leaderboards, topic voting and feedback.",
+    {"title": "Community", "url": "community/", "text": "Community segments: Question of the Week, leaderboards, topic voting and feedback.",
      "keywords": "segments qotw contact feedback questions suggestions"},
-    {"title": "Roster review", "url": "roster-review/index.html", "text": "Apply to have your SWGoH roster reviewed on the show.",
+    {"title": "Roster review", "url": "roster-review/", "text": "Apply to have your SWGoH roster reviewed on the show.",
      "keywords": "apply application roster review ally code"},
-    {"title": "About", "url": "about/index.html", "text": "Who makes Holotable Chaos and what the show is about.",
+    {"title": "About", "url": "about/", "text": "Who makes Holotable Chaos and what the show is about.",
      "keywords": "hosts crew about the show who"},
-    {"title": "Members", "url": "members/index.html", "text": "The member list: listeners who chose to be listed.",
+    {"title": "Members", "url": "members/", "text": "The member list: listeners who chose to be listed.",
      "keywords": "member list directory listeners people profiles"},
-    {"title": "Leaderboards", "url": "community/index.html#leaderboards", "text": "Who has commented and answered the most.",
+    {"title": "Leaderboards", "url": "community/#leaderboards", "text": "Who has commented and answered the most.",
      "keywords": "leaderboard rankings top listeners scores"},
-    {"title": "Topic voting", "url": "community/index.html#topic-voting", "text": "Suggest and vote on topics for future episodes.",
+    {"title": "Topic voting", "url": "community/#topic-voting", "text": "Suggest and vote on topics for future episodes.",
      "keywords": "topics vote voting suggest ideas future episodes"},
-    {"title": "Privacy policy", "url": "privacy/index.html", "text": "What the site stores and how it is used.",
+    {"title": "Privacy policy", "url": "privacy/", "text": "What the site stores and how it is used.",
      "keywords": "privacy policy data cookies gdpr personal information"},
-    {"title": "Terms", "url": "terms/index.html", "text": "The terms of use for the site.",
+    {"title": "Terms", "url": "terms/", "text": "The terms of use for the site.",
      "keywords": "terms of use rules conditions"},
-    {"title": "Search", "url": "search/index.html", "text": "Search episodes, resources, questions, comments and pages.",
+    {"title": "Search", "url": "search/", "text": "Search episodes, resources, questions, comments and pages.",
      "keywords": "search find"},
-    {"title": "Account: Profile", "url": "account/index.html#profile", "text": "Your display name, avatar, in-game name, ally code and bio.",
+    {"title": "Account: Profile", "url": "account/#profile", "text": "Your display name, avatar, in-game name, ally code and bio.",
      "keywords": "profile display name avatar picture in-game name ally code swgoh.gg bio about you account settings"},
-    {"title": "Account: Privacy", "url": "account/index.html#privacy", "text": "Choose whether you appear in the member list and who sees your profile and badges.",
+    {"title": "Account: Privacy", "url": "account/#privacy", "text": "Choose whether you appear in the member list and who sees your profile and badges.",
      "keywords": "privacy member list listed who sees my profile visibility badges hide"},
-    {"title": "Account: Sign-in", "url": "account/index.html#sign-in-methods", "text": "Connect Discord or Google and sync your Discord role.",
+    {"title": "Account: Sign-in", "url": "account/#sign-in-methods", "text": "Connect Discord or Google and sync your Discord role.",
      "keywords": "sign-in sign in login discord google connect link accounts sync my role"},
-    {"title": "Account: Alerts", "url": "account/index.html#alerts", "text": "Choose which Discord notifications you get.",
+    {"title": "Account: Alerts", "url": "account/#alerts", "text": "Choose which Discord notifications you get.",
      "keywords": "alerts notifications new episodes digest discord ping notify"},
-    {"title": "Account: Activity", "url": "account/index.html#activity", "text": "Your badges, milestones, streak, history and roster review status.",
+    {"title": "Account: Activity", "url": "account/#activity", "text": "Your badges, milestones, streak, history and roster review status.",
      "keywords": "activity badges milestones streak history roster review status achievements"},
-    {"title": "Account: Listening", "url": "account/index.html#listening", "text": "Your favorites, listen later list, listened episodes and listening history.",
+    {"title": "Account: Listening", "url": "account/#listening", "text": "Your favorites, listen later list, listened episodes and listening history.",
      "keywords": "listening favorites favourites listen later listened history episodes progress"},
-    {"title": "Account: Your data", "url": "account/index.html#your-data", "text": "Download your data or delete your account.",
+    {"title": "Account: Your data", "url": "account/#your-data", "text": "Download your data or delete your account.",
      "keywords": "your data download export delete account remove close"},
 )
 
@@ -143,7 +143,7 @@ def build(site: Path) -> dict:
         parser = _EpisodePage()
         parser.feed(page.read_text(encoding="utf-8"))
         items.append({"type": "episode", "title": f"Episode {number}: {_clean(parser.title)}", "text": _clean(parser.description),
-                      "url": f"podcast/episodes/episode-{number}.html"})
+                      "url": f"podcast/episodes/episode-{number}"})
     qotw = site / "community" / "qotw.json"
     if qotw.exists():
         feed = json.loads(qotw.read_text(encoding="utf-8"))
@@ -153,7 +153,7 @@ def build(site: Path) -> dict:
                 continue
             anchor = "current-question-title" if question.get("episode") == current else "qotw-archive-title"
             items.append({"type": "qotw", "title": f"QotW #{question.get('episode')}: {_clean(question['text'])}",
-                          "text": _clean(question.get("episode_title") or ""), "url": f"community/question-of-the-week.html#{anchor}"})
+                          "text": _clean(question.get("episode_title") or ""), "url": f"community/question-of-the-week#{anchor}"})
     resources = site / "resources" / "index.html"
     if resources.exists():
         parser = _ResourcesPage()
@@ -161,7 +161,7 @@ def build(site: Path) -> dict:
         for card in parser.cards:
             items.append({"type": "resource", "title": _clean(card["title"]),
                           "text": " · ".join(x for x in (_clean(card["kicker"]), _clean(card["description"])) if x),
-                          "url": f"resources/index.html#{card['group_id']}", "link": card["link"], "group": _clean(card["group"])})
+                          "url": f"resources/#{card['group_id']}", "link": card["link"], "group": _clean(card["group"])})
     for page in PAGES:
         items.append({"type": "page", "title": page["title"], "text": page["text"], "url": page["url"], "keywords": page["keywords"]})
     return {"schema": 1, "items": items}

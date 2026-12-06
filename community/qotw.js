@@ -12,7 +12,7 @@
   const currentEpisode = answerSlot ? Number(answerSlot.dataset.episode) : null;
   const archiveSlots = Array.from(document.querySelectorAll(".qotw-answers-slot"));
   const archiveList = document.querySelector(".qotw-archive-list");
-  const accountHref = "../account/index.html";
+  const accountHref = "../account/";
 
   function signedOutView() {
     if (answerSlot) {

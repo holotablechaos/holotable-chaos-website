@@ -86,7 +86,7 @@
       const members = Array.isArray(data && data.members) ? data.members : [];
       if (members.length) cursor = members[members.length - 1];
       const items = members.map((m) => el("li", { className: "member-item" }, [
-        el("a", { className: "member-link", href: `profile.html?id=${encodeURIComponent(m.id)}`, "aria-label": `${A.displayName(m)}'s profile` },
+        el("a", { className: "member-link", href: `profile?id=${encodeURIComponent(m.id)}`, "aria-label": `${A.displayName(m)}'s profile` },
           [A.personChip(m, { detail: m.in_game_name ? `In-game: ${m.in_game_name}` : null })]),
       ]));
       if (append) list.append(...items);
@@ -107,7 +107,7 @@
     });
     more.addEventListener("click", () => load(true));
     A.fill(app, form, el("p", { className: "field-help" }, ["Everyone is listed with their display name and picture unless they opt out. Choose what others see on ",
-      el("a", { className: "card-link", href: "../account/index.html#privacy", text: "your account's Privacy tab" }), "."]), status, list,
+      el("a", { className: "card-link", href: "../account/#privacy", text: "your account's Privacy tab" }), "."]), status, list,
       el("div", { className: "form-actions" }, [more]));
     await load(false);
   }
