@@ -1,6 +1,6 @@
 // Site search: an icon-only button in the header that opens a small search bar with grouped results
-// (episodes, resources, Question of the Week, comments and, for signed-in listeners only, people).
-// Episodes, resources and questions come from search-index.json, built at deploy time and fetched only
+// (episodes, resources, Question of the Week, comments, for signed-in listeners only people, and then pages).
+// Episodes, resources, questions and pages (the site's pages and account tabs) come from search-index.json, built at deploy time and fetched only
 // when search is first opened. Comments come from search_comments() (visible comments only, current
 // text). People come from member_directory() (listed members only; signed-in only; rate limited).
 // Escape or a click outside closes it and returns focus to the button. /search/ shows everything.
@@ -14,7 +14,8 @@
   const config = window.HC_SUPABASE_CONFIG;
   const configured = A.isConfigured(config);
   const signedIn = configured && Boolean(A.storedSession(config));
-  const GROUPS = [["episode", "Episodes"], ["resource", "Resources"], ["qotw", "Question of the Week"], ["comment", "Comments"], ["person", "People"]];
+  const GROUPS = [["episode", "Episodes"], ["resource", "Resources"], ["qotw", "Question of the Week"], ["comment", "Comments"], ["person", "People"], ["page", "Pages"]];
+  const PAGE_LIMIT = 5;  // the Pages group stays short, below the content groups
 
   let indexPromise = null;
   const loadIndex = () => {
@@ -47,7 +48,7 @@
     const terms = words(query);
     return items.map((item) => {
       const title = (item.title || "").toLowerCase();
-      const all = `${title} ${(item.text || "").toLowerCase()} ${(item.group || "").toLowerCase()}`;
+      const all = `${title} ${(item.text || "").toLowerCase()} ${(item.group || "").toLowerCase()} ${(item.keywords || "").toLowerCase()}`;
       if (!terms.every((t) => all.includes(t))) return null;
       return { item, score: terms.filter((t) => title.includes(t)).length };
     }).filter(Boolean).sort((a, b) => b.score - a.score).map((x) => x.item);
@@ -60,10 +61,11 @@
     const more = {};
     if (q.length < 2) return { groups, more };
     const items = await loadIndex();
-    for (const type of ["episode", "resource", "qotw"]) {
+    for (const type of ["episode", "resource", "qotw", "page"]) {
       const found = matchStatic(items.filter((i) => i.type === type), q);
-      groups[type] = found.slice(0, limit).map((i) => ({ title: i.title, text: i.text, href: new URL(i.url, ROOT).href, link: i.link || null }));
-      more[type] = found.length > limit;
+      const max = type === "page" ? Math.min(limit, PAGE_LIMIT) : limit;
+      groups[type] = found.slice(0, max).map((i) => ({ title: i.title, text: i.text, href: new URL(i.url, ROOT).href, link: i.link || null }));
+      more[type] = found.length > max;
     }
     const tasks = [];
     if (configured && q.length >= 3 && q.length <= 60) {
@@ -103,7 +105,7 @@
     ]));
     const q = query.trim();
     if (q.length < 2) {
-      A.fill(target, el("p", { className: "field-help", text: "Type at least 2 letters to search episodes, resources, questions and comments." }));
+      A.fill(target, el("p", { className: "field-help", text: "Type at least 2 letters to search episodes, resources, questions, comments and pages." }));
       return;
     }
     if (!sections.length) {

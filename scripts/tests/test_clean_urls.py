@@ -61,6 +61,15 @@ class CleanLinkTests(unittest.TestCase):
         self.assertIn("podcast/episodes/episode-${c.episode}?comment=${encodeURIComponent(c.id)}#comments", search)
         self.assertIn("members/profile?id=", search)
 
+    def test_search_index_links_are_clean(self):
+        import build_search_index
+        items = build_search_index.build(ROOT)["items"]
+        self.assertTrue(any(i["type"] == "page" for i in items))
+        self.assertEqual([i["url"] for i in items if OLD_FORM.search(i["url"])], [])
+        pages = {i["title"]: i["url"] for i in items if i["type"] == "page"}
+        self.assertEqual(pages["Account: Activity"], "account/#activity")
+        self.assertEqual(pages["Podcast"], "podcast/")
+
     def test_generated_templates_use_clean_links(self):
         episode = {"episode_number": 42, "title": "A fictional episode", "description": "Fictional notes.", "published_at": "2026-12-01T05:00:00Z",
                    "audio_url": "https://example.test/42.mp3"}
