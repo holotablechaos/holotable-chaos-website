@@ -1,7 +1,8 @@
 // Header account control on every page.
 // Without JavaScript, or for signed-out visitors, the plain "Sign in" link in the HTML stays as is
 // and no avatar is loaded. When a sign-in session is stored in this browser, the link becomes an
-// avatar-and-name button that opens a small menu: Profile, Admin dashboard (admins only), Sign out.
+// avatar-and-name button that opens a small menu: Profile, Activity, Listening, Admin
+// dashboard (admins only), Sign out.
 // It reads the stored session directly, so pages don't load the Supabase library or call the server.
 // Site search (assets/js/site-search.js) is loaded from here, so every page with the header gets it,
 // including the generated episode and Question of the Week pages, without changing their templates.
@@ -43,6 +44,8 @@
         A.el("span", { className: "account-menu-caret", "aria-hidden": "true", text: "▾" })]);
     const items = [
       A.el("a", { role: "menuitem", href: accountHref, text: "Profile" }),
+      A.el("a", { role: "menuitem", href: `${accountHref}#activity`, text: "Activity" }),
+      A.el("a", { role: "menuitem", href: `${accountHref}#listening`, text: "Listening" }),
       card.role ? A.el("a", { role: "menuitem", href: adminHref, text: "Admin dashboard" }) : null,
       A.el("a", { role: "menuitem", href: `${accountHref}?signout=1`, text: "Sign out" }),
     ].filter(Boolean);
@@ -53,6 +56,9 @@
 
     const open = (focusIndex) => {
       menu.hidden = false;
+      // When the account control wraps to the left of a narrow header, open the menu rightwards so it stays on screen.
+      menu.classList.remove("account-menu-start");
+      if (menu.getBoundingClientRect().left < 0) menu.classList.add("account-menu-start");
       button.setAttribute("aria-expanded", "true");
       if (typeof focusIndex === "number") items[(focusIndex + items.length) % items.length].focus();
     };
@@ -76,6 +82,8 @@
       else if (event.key === "Escape") { event.preventDefault(); close(true); }
       else if (event.key === "Tab") close(false);
     });
+    // On the account page the tab links only change the hash, so close the menu rather than leave it open.
+    menu.addEventListener("click", (event) => { if (event.target.closest("a")) close(true); });
     closeCurrent = close;
   }
 
