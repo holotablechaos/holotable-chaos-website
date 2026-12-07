@@ -53,15 +53,81 @@ window.HCBadges = async function (client, state) {
     : el("p", { className: "empty-note", text: "No milestones yet. Your first listen, comment, answer and roster request will show here." }));
 
   // ---------- Profile: the switch and its preview ----------
+  // ---------- Featured badge: what shows beside my name ----------
+  let featuredChoice = typeof data.featured_choice === "string" ? data.featured_choice : "default";
+  const featurable = earned.filter((b) => !b.always_public);
+  const byKey = new Map(featurable.map((b) => [b.key, b]));
+  const featuredFor = (choice) => choice === "none" ? null : (byKey.get(choice) || featurable[0] || null);
+  // Beside a name: the featured badge (when the switch is on), then the always-public achievement once earned.
+  const besideName = (choice, on) => [on ? featuredFor(choice) : null, ...earned.filter((b) => b.always_public)].filter(Boolean);
+  const publish = () => { state.shownBadges = besideName(featuredChoice, true); };  // used by the Privacy tab preview
+  publish();
+
   const preview = () => {
-    const shown = showBadges ? earned.slice(0, 3) : earned.filter((b) => b.always_public);
+    const shown = besideName(featuredChoice, showBadges);
     A.fill($("badges-preview"), A.personChip({ ...state.card, badges: shown }, { size: 36 }));
     const always = earned.find((b) => b.always_public);
     $("badges-setting-text").textContent = showBadges
-      ? "On: other listeners see your top badges next to your name."
+      ? "On: other listeners see your featured badge next to your name."
       : `Off: only the show's admins see your badges.${always ? ` Your ${always.name} badge stays visible: it is always public.` : ""}`;
   };
   preview();
+
+  const form = $("featured-form");
+  const summary = () => {
+    const shown = featuredFor(featuredChoice);
+    $("featured-summary").textContent = !featurable.length ? "You haven't earned a badge you can feature yet."
+      : featuredChoice === "none" ? "No featured badge: none of your badges shows beside your name."
+      : featuredChoice === "default" ? `Your top badge (the default): ${shown ? shown.name : "none yet"}.`
+      : `Featured: ${shown.name}.`;
+  };
+  summary();
+  const picked = () => { const r = form && form.querySelector('input[name="featured"]:checked'); return r ? r.value : featuredChoice; };
+  const formPreview = () => {
+    A.fill($("featured-preview"), A.personChip({ ...state.card, badges: besideName(picked(), showBadges) }, { size: 36 }));
+    $("featured-unsaved").hidden = picked() === featuredChoice;
+    const always = earned.find((b) => b.always_public);
+    $("featured-switch-note").textContent = showBadges ? ""
+      : `Show my badges is off, so only the show's admins see your featured badge.${always ? " Your special achievement is still shown: it is always public." : ""}`;
+  };
+  const option = (value, title, detail) => el("label", { className: "featured-option" }, [
+    el("input", { type: "radio", name: "featured", value, checked: value === featuredChoice }),
+    el("span", { className: "featured-option-text" }, [el("strong", { text: title }), detail ? el("span", { className: "field-help", text: detail }) : null]),
+  ]);
+  if (form && !form.dataset.ready) {
+    form.dataset.ready = "1";
+    $("featured-edit").disabled = state.banned || !featurable.length;
+    form.addEventListener("change", formPreview);
+    window.HCEdit.create({
+      name: "featured badge", view: $("featured-view"), form,
+      editButton: $("featured-edit"), cancelButton: $("featured-cancel"), announcer: $("featured-announce"),
+      onOpen() {
+        A.fill($("featured-options"),
+          option("default", "Use my top badge (default)", featurable[0] ? `Currently ${featurable[0].name}.` : null),
+          ...featurable.map((b) => option(b.key, b.name, b.description)),
+          option("none", "No featured badge", "No badge beside your name."));
+        $("featured-status").textContent = "";
+        formPreview();
+      },
+      isDirty: () => picked() !== featuredChoice,
+      async onSave() {
+        const choice = picked();
+        $("featured-save").disabled = true;
+        const { error: saveError } = await client.rpc("set_featured_badge", { p_choice: choice });
+        $("featured-save").disabled = false;
+        if (saveError) {
+          $("featured-status").textContent = A.friendlyError(saveError);
+          $("featured-status").dataset.kind = "error";
+          return false;
+        }
+        featuredChoice = choice;
+        publish(); summary(); preview();
+        $("featured-status").textContent = "Saved. Your featured badge is updated.";
+        $("featured-status").dataset.kind = "success";
+        return true;
+      },
+    });
+  }
   const checkbox = $("show-badges");
   if (checkbox && $("badges-form") && !$("badges-form").dataset.ready) {
     $("badges-form").dataset.ready = "1";

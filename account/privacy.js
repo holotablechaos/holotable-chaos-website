@@ -69,7 +69,7 @@ window.HCPrivacy = async function (client, state) {
       ? (values.show_ally_code && profile.ally_code ? "This is your profile as other members see it. Your ally code is shown only to other listed members." : "This is your profile as other members see it.")
       : "You're not listed, so other members can't find or open your profile. Your name, picture and badges still show next to your comments and answers.";
     A.fill($("privacy-preview"), values.listed && window.HCMemberProfile ? window.HCMemberProfile.render({ ...person, name: listName() })
-      : A.personChip({ ...person, badges: person.badges.slice(0, 3) }));
+      : A.personChip({ ...person, badges: values.show_badges ? (state.shownBadges || []) : person.badges }));
   }
   function summary() {
     A.fill($("privacy-summary"), ...SWITCHES.map((s) => el("li", {}, [el("span", { text: s.label }),
