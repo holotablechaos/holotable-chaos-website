@@ -40,13 +40,13 @@
     const signedIn = Boolean(data && data.signed_in);
     if (!topics.length) {
       A.fill(body, el("p", { className: "empty-note", text: "No topics yet. Check back soon." }),
-        signedIn ? null : el("p", { className: "field-help" }, [el("a", { className: "card-link", href: "../account/index.html", text: "Sign in" }), " to vote when topics appear."]));
+        signedIn ? null : el("p", { className: "field-help" }, [el("a", { className: "card-link", href: "../account/", text: "Sign in" }), " to vote when topics appear."]));
       return;
     }
     const left = Number(data.votes_left) || 0;
     A.fill(body,
       signedIn ? el("p", { className: "field-help topic-votes-left", text: `You have ${left} vote${left === 1 ? "" : "s"} left (up to 3 at a time).` })
-        : el("p", { className: "field-help" }, [el("a", { className: "card-link", href: "../account/index.html", text: "Sign in" }), " to see the vote counts and vote."]),
+        : el("p", { className: "field-help" }, [el("a", { className: "card-link", href: "../account/", text: "Sign in" }), " to see the vote counts and vote."]),
       el("ul", { className: "topic-list" }, topics.map((topic) => {
         const closed = topic.status === "closed";
         const votes = Number(topic.votes) || 0;

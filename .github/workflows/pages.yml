@@ -73,6 +73,8 @@ jobs:
         run: python3 scripts/build_episode_index.py _site
       - name: Build the static search index (episodes, questions, resources)
         run: python3 scripts/build_search_index.py _site
+      - name: Add canonical links (clean addresses) to the indexable pages
+        run: python3 scripts/add_canonical_links.py _site
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

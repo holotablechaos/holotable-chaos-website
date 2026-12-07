@@ -13,8 +13,8 @@ window.HCActivity = async function (client, state) {
     if (latest) {
       A.fill(roster, el("p", {}, [el("span", { className: "status-pill", text: LABELS[latest.status] }), ` · sent ${A.formatDate(latest.created_at)} `,
         latest.status === "aired" && latest.aired_episode
-          ? el("a", { className: "card-link", href: `../podcast/episodes/episode-${latest.aired_episode}.html`, text: `Listen to episode ${latest.aired_episode}` })
-          : el("a", { className: "card-link", href: "../roster-review/index.html", text: "View your request" })]));
+          ? el("a", { className: "card-link", href: `../podcast/episodes/episode-${latest.aired_episode}`, text: `Listen to episode ${latest.aired_episode}` })
+          : el("a", { className: "card-link", href: "../roster-review/", text: "View your request" })]));
     }
   }
   const feedback = document.getElementById("activity-feedback");
@@ -26,7 +26,7 @@ window.HCActivity = async function (client, state) {
     if (latest && LABELS[latest.status]) {
       A.fill(feedback, el("p", {}, [el("span", { className: "status-pill", text: LABELS[latest.status] }),
         ` · ${latest.message_type} · sent ${A.formatDate(latest.created_at)} `,
-        el("a", { className: "card-link", href: "../community/index.html#general-questions-feedback", text: "View your message" })]));
+        el("a", { className: "card-link", href: "../community/#general-questions-feedback", text: "View your message" })]));
     }
   }
   const target = document.getElementById("activity-qotw");
@@ -39,6 +39,6 @@ window.HCActivity = async function (client, state) {
       stats.badge ? el("span", { className: "account-badge", text: `${stats.badge} badge` }) : null]),
     el("ul", { className: "account-list" }, (answers || []).slice(0, 3).map((a) => el("li", {}, [
       el("strong", { text: `QotW #${a.episode}${a.open ? " (open)" : ""}: ` }), a.body.length > 120 ? `${a.body.slice(0, 117)}…` : a.body]))),
-    el("p", {}, [el("a", { className: "card-link", href: "../community/question-of-the-week.html", text: "All your answers" })]),
+    el("p", {}, [el("a", { className: "card-link", href: "../community/question-of-the-week", text: "All your answers" })]),
   );
 };

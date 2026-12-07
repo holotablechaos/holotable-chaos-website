@@ -37,18 +37,19 @@ class SearchIndexTests(unittest.TestCase):
     def test_every_episode_page_is_indexed_newest_first(self):
         episodes = self.of("episode")
         self.assertEqual(len(episodes), len(list((ROOT / "podcast" / "episodes").glob("episode-*.html"))))
-        self.assertTrue(episodes[0]["title"].startswith("Episode 23: "))
-        self.assertEqual(episodes[0]["url"], "podcast/episodes/episode-23.html")
+        newest = max(int(p.stem.split("-")[1]) for p in (ROOT / "podcast" / "episodes").glob("episode-*.html"))
+        self.assertTrue(episodes[0]["title"].startswith(f"Episode {newest}: "))
+        self.assertEqual(episodes[0]["url"], f"podcast/episodes/episode-{newest}")
         self.assertTrue(all(e["text"] for e in episodes))
 
     def test_questions_and_resources_are_indexed(self):
         self.assertTrue(self.of("qotw"))
-        self.assertTrue(all(q["url"].startswith("community/question-of-the-week.html#") for q in self.of("qotw")))
+        self.assertTrue(all(q["url"].startswith("community/question-of-the-week#") for q in self.of("qotw")))
         resources = self.of("resource")
         self.assertGreaterEqual(len(resources), 5)
         darksaber = next(r for r in resources if r["title"] == "DarkSaber")
         self.assertEqual(darksaber["link"], "https://darksaber.win/")
-        self.assertTrue(darksaber["url"].startswith("resources/index.html#"))
+        self.assertTrue(darksaber["url"].startswith("resources/#"))
         self.assertIn("Grand Arena", darksaber["text"])
 
     def test_one_word_finds_episodes_and_resources_at_once(self):
@@ -60,13 +61,57 @@ class SearchIndexTests(unittest.TestCase):
         for private in ('"ally_code"', '"author"', '"body"', '"bio"', "@example", '"email"', '"in_game_name"'):
             self.assertNotIn(private, text)
         self.assertNotRegex(text, r"\bundefined\b|: null")
-        self.assertEqual(set(i["type"] for i in self.index["items"]), {"episode", "qotw", "resource"})
+        self.assertEqual(set(i["type"] for i in self.index["items"]), {"episode", "qotw", "resource", "page"})
 
     def test_main_writes_the_file_and_reruns_are_identical(self):
         self.assertEqual(bsi.main([str(self.site)]), 0)
         first = (self.site / "search-index.json").read_text()
         bsi.main([str(self.site)])
         self.assertEqual(first, (self.site / "search-index.json").read_text())
+
+    # ---------- the Pages group ----------
+    def find(self, query, kind="page"):
+        """Mirrors matchStatic() in assets/js/site-search.js: every word must appear; title matches rank first."""
+        terms = query.lower().split()
+        hits = []
+        for item in self.of(kind):
+            title = item["title"].lower()
+            text = " ".join([title, item.get("text", ""), item.get("group", ""), item.get("keywords", "")]).lower()
+            if all(t in text for t in terms):
+                hits.append((-sum(t in title for t in terms), len(hits), item["title"]))
+        return [title for _, _, title in sorted(hits)]
+
+    def test_pages_cover_the_main_pages_and_every_account_tab(self):
+        pages = {p["title"]: p["url"] for p in self.of("page")}
+        for title in ("Podcast", "Resources", "Community", "Roster review", "About", "Members", "Leaderboards", "Topic voting",
+                      "Privacy policy", "Terms", "Search"):
+            self.assertIn(title, pages)
+        tabs = {"Profile": "profile", "Privacy": "privacy", "Sign-in": "sign-in-methods", "Alerts": "alerts",
+                "Activity": "activity", "Listening": "listening", "Your data": "your-data"}
+        for name, tab in tabs.items():
+            self.assertEqual(pages[f"Account: {name}"], f"account/#{tab}")
+            self.assertIn(f'id="{tab}"', (ROOT / "account" / "index.html").read_text(encoding="utf-8"))
+        for page in self.of("page"):
+            self.assertTrue(page["text"] and page["keywords"])
+            path = page["url"].split("#")[0]
+            target = ROOT / (path + "index.html" if path.endswith("/") else path)  # clean address: folder -> index.html
+            self.assertTrue(target.is_file(), page["url"])
+
+    def test_people_find_the_account_tabs_by_the_words_they_type(self):
+        self.assertIn("Account: Activity", self.find("badges"))
+        self.assertIn("Account: Activity", self.find("milestones"))
+        self.assertIn("Account: Listening", self.find("favorites"))
+        self.assertEqual(self.find("delete account"), ["Account: Your data"])
+        self.assertIn("Account: Sign-in", self.find("sync my role"))
+        self.assertIn("Account: Alerts", self.find("notifications"))
+        self.assertIn("Account: Privacy", self.find("who sees my profile"))
+
+    def test_pages_hold_no_personal_data(self):
+        pages = json.dumps(self.of("page"))
+        self.assertNotRegex(pages, r"@|\bundefined\b|\bnull\b|members/profile\.html|\?id=|https?://")
+        for page in self.of("page"):
+            self.assertEqual(set(page), {"type", "title", "text", "url", "keywords"})
+        self.assertEqual(len(self.of("page")), len(bsi.PAGES))
 
 
 if __name__ == "__main__":

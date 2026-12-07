@@ -39,7 +39,7 @@
     }
     A.fill(results, el("ol", { className: "board-list", "aria-label": board.label }, entries.map((e) => el("li", { className: "board-row" }, [
       el("span", { className: "board-rank", text: `#${e.rank}${e.tied ? " (tied)" : ""}` }),
-      el("a", { className: "board-person", href: `../members/profile.html?id=${encodeURIComponent(e.member.id)}` }, [A.personChip(e.member)]),
+      el("a", { className: "board-person", href: `../members/profile?id=${encodeURIComponent(e.member.id)}` }, [A.personChip(e.member)]),
       el("span", { className: "board-score", text: board.unit(Number(e.score) || 0) }),
     ]))));
   }

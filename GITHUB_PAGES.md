@@ -2,6 +2,8 @@
 
 This site is static HTML, CSS, browser JavaScript, content files, and local MP3s. It has no package installation or framework build step. `index.html` is the homepage, and the site uses relative paths, so keep the current names and directory layout intact.
 
+Links use clean addresses: folders end in `/` (`podcast/`, never `podcast/index.html`) and other pages drop `.html` (`podcast/episodes/episode-23`); GitHub Pages serves both forms, so old addresses keep working. `assets/js/clean-url.js` (loaded first in every page's `<head>`) shows the clean form when someone arrives on an old `/index.html` address, keeping the query string and hash. The deploy adds canonical links to the indexable pages with `scripts/add_canonical_links.py`; the site address is its `SITE_URL` constant.
+
 ## Build the publishable folder locally
 
 From the project root, run:

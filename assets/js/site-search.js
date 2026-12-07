@@ -1,6 +1,6 @@
 // Site search: an icon-only button in the header that opens a small search bar with grouped results
-// (episodes, resources, Question of the Week, comments and, for signed-in listeners only, people).
-// Episodes, resources and questions come from search-index.json, built at deploy time and fetched only
+// (episodes, resources, Question of the Week, comments, for signed-in listeners only people, and then pages).
+// Episodes, resources, questions and pages (the site's pages and account tabs) come from search-index.json, built at deploy time and fetched only
 // when search is first opened. Comments come from search_comments() (visible comments only, current
 // text). People come from member_directory() (listed members only; signed-in only; rate limited).
 // Escape or a click outside closes it and returns focus to the button. /search/ shows everything.
@@ -14,7 +14,8 @@
   const config = window.HC_SUPABASE_CONFIG;
   const configured = A.isConfigured(config);
   const signedIn = configured && Boolean(A.storedSession(config));
-  const GROUPS = [["episode", "Episodes"], ["resource", "Resources"], ["qotw", "Question of the Week"], ["comment", "Comments"], ["person", "People"]];
+  const GROUPS = [["episode", "Episodes"], ["resource", "Resources"], ["qotw", "Question of the Week"], ["comment", "Comments"], ["person", "People"], ["page", "Pages"]];
+  const PAGE_LIMIT = 5;  // the Pages group stays short, below the content groups
 
   let indexPromise = null;
   const loadIndex = () => {
@@ -47,7 +48,7 @@
     const terms = words(query);
     return items.map((item) => {
       const title = (item.title || "").toLowerCase();
-      const all = `${title} ${(item.text || "").toLowerCase()} ${(item.group || "").toLowerCase()}`;
+      const all = `${title} ${(item.text || "").toLowerCase()} ${(item.group || "").toLowerCase()} ${(item.keywords || "").toLowerCase()}`;
       if (!terms.every((t) => all.includes(t))) return null;
       return { item, score: terms.filter((t) => title.includes(t)).length };
     }).filter(Boolean).sort((a, b) => b.score - a.score).map((x) => x.item);
@@ -60,10 +61,11 @@
     const more = {};
     if (q.length < 2) return { groups, more };
     const items = await loadIndex();
-    for (const type of ["episode", "resource", "qotw"]) {
+    for (const type of ["episode", "resource", "qotw", "page"]) {
       const found = matchStatic(items.filter((i) => i.type === type), q);
-      groups[type] = found.slice(0, limit).map((i) => ({ title: i.title, text: i.text, href: new URL(i.url, ROOT).href, link: i.link || null }));
-      more[type] = found.length > limit;
+      const max = type === "page" ? Math.min(limit, PAGE_LIMIT) : limit;
+      groups[type] = found.slice(0, max).map((i) => ({ title: i.title, text: i.text, href: new URL(i.url, ROOT).href, link: i.link || null }));
+      more[type] = found.length > max;
     }
     const tasks = [];
     if (configured && q.length >= 3 && q.length <= 60) {
@@ -71,7 +73,7 @@
         const list = (data && Array.isArray(data.comments)) ? data.comments : [];
         groups.comment = list.map((c) => ({
           title: `${A.displayName(c.author)} on episode ${c.episode}`, text: c.body, person: c.author,
-          href: new URL(`podcast/episodes/episode-${c.episode}.html?comment=${encodeURIComponent(c.id)}#comments`, ROOT).href,
+          href: new URL(`podcast/episodes/episode-${c.episode}?comment=${encodeURIComponent(c.id)}#comments`, ROOT).href,
         }));
         more.comment = Boolean(data && data.has_more);
       }).catch(() => { groups.comment = []; }));
@@ -80,7 +82,7 @@
       tasks.push(rpc("member_directory", { p_search: q, p_limit: limit }).then((data) => {
         const list = (data && Array.isArray(data.members)) ? data.members : [];
         groups.person = list.map((m) => ({ title: A.displayName(m), person: m, text: m.in_game_name ? `In-game: ${m.in_game_name}` : "",
-          href: new URL(`members/profile.html?id=${encodeURIComponent(m.id)}`, ROOT).href }));
+          href: new URL(`members/profile?id=${encodeURIComponent(m.id)}`, ROOT).href }));
         more.person = Boolean(data && data.has_more);
       }).catch(() => { groups.person = []; }));
     }
@@ -103,7 +105,7 @@
     ]));
     const q = query.trim();
     if (q.length < 2) {
-      A.fill(target, el("p", { className: "field-help", text: "Type at least 2 letters to search episodes, resources, questions and comments." }));
+      A.fill(target, el("p", { className: "field-help", text: "Type at least 2 letters to search episodes, resources, questions, comments and pages." }));
       return;
     }
     if (!sections.length) {
@@ -111,7 +113,7 @@
       return;
     }
     A.fill(target, ...sections, opts.seeAll ? el("p", { className: "search-see-all" }, [
-      el("a", { className: "card-link", href: new URL(`search/index.html?q=${encodeURIComponent(q)}`, ROOT).href, text: "See all results" })]) : null);
+      el("a", { className: "card-link", href: new URL(`search/?q=${encodeURIComponent(q)}`, ROOT).href, text: "See all results" })]) : null);
   }
 
   window.HCSearch = { search, renderResults, ROOT };
@@ -125,7 +127,7 @@
   const input = el("input", { type: "search", id: "site-search-input", autocomplete: "off", maxlength: "60", placeholder: "Episodes, units, resources…" });
   const results = el("div", { className: "site-search-results", id: "site-search-results", "aria-live": "polite" });
   const panel = el("div", { className: "site-search-panel", id: "site-search-panel", role: "search", "aria-label": "Site search", hidden: true }, [
-    el("form", { className: "site-search-form", action: new URL("search/index.html", ROOT).href, method: "get" }, [
+    el("form", { className: "site-search-form", action: new URL("search/", ROOT).href, method: "get" }, [
       el("label", { for: "site-search-input", className: "site-search-label", text: "Search" }), input]),
     results,
   ]);

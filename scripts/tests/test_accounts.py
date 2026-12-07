@@ -208,13 +208,13 @@ class AccountPageTests(unittest.TestCase):
             with self.subTest(page=path):
                 header = re.search(r'<header class="site-header">(.*?)</header>', page, re.S).group(1)
                 # Without JavaScript the header shows a plain "Sign in" link to the account page.
-                self.assertRegex(header, r'<div class="account-slot" data-admin-href="[./]*admin/index\.html"><a class="account-link" href="(?:[./]*account/)?index\.html"[^>]*>Sign in</a></div>')
+                self.assertRegex(header, r'<div class="account-slot" data-admin-href="[./]*admin/"><a class="account-link" href="(?:[./]*account/|\./)"[^>]*>Sign in</a></div>')
                 self.assertNotIn(">Account</a>", header)
                 self.assertEqual(page.count('assets/js/site-header.js"'), 1)
                 self.assertNotRegex(page, r'<img[^>]+(?:discordapp|googleusercontent)')  # no avatar in static HTML
                 footer = re.search(r"<footer>(.*?)</footer>", page, re.S).group(1)
-                self.assertRegex(footer, r'href="[./]*privacy/index\.html"')
-                self.assertRegex(footer, r'href="[./]*terms/index\.html"')
+                self.assertRegex(footer, r'href="(?:[./]*privacy/|\./)"')
+                self.assertRegex(footer, r'href="(?:[./]*terms/|\./)"')
 
     def test_generators_produce_the_same_header(self):
         for script in ("scripts/build_qotw.py", "scripts/sync_buzzsprout.py"):

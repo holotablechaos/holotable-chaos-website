@@ -22,7 +22,7 @@
     A.fill(panel, el("div", { className: "roster-form-card roster-account-card" }, [
       el("p", { className: "card-kicker", text: "APPLY WITH YOUR ACCOUNT" }),
       el("p", { className: "qotw-signin-note" }, ["Have a Holotable Chaos account? ",
-        el("a", { className: "card-link", href: "../account/index.html", text: "Sign in to apply on the site and follow your request" }),
+        el("a", { className: "card-link", href: "../account/", text: "Sign in to apply on the site and follow your request" }),
         ". Or use the email form below."]),
     ]));
   }
@@ -134,7 +134,7 @@
     const past = all.filter((r) => !open || r.id !== open.id);
     A.fill(history, ...(past.length ? [el("h3", { text: "Earlier requests" }), el("ul", { className: "account-list" }, past.map((r) => el("li", {}, [
       el("strong", { text: `${STATUS[r.status][0]} ` }), `· sent ${A.formatDate(r.created_at)} `,
-      r.status === "aired" && r.aired_episode ? el("a", { className: "card-link", href: `../podcast/episodes/episode-${r.aired_episode}.html`, text: `Listen to episode ${r.aired_episode}` }) : null,
+      r.status === "aired" && r.aired_episode ? el("a", { className: "card-link", href: `../podcast/episodes/episode-${r.aired_episode}`, text: `Listen to episode ${r.aired_episode}` }) : null,
     ])))] : []));
   }
 

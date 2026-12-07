@@ -28,7 +28,7 @@ window.HCListeningTab = async function (client, state) {
       const doc = new DOMParser().parseFromString(await response.text(), "text/html");
       doc.querySelectorAll(".episode-grid > .episode-card").forEach((card) => {
         const link = card.querySelector('a[href*="episode-"]');
-        const match = link && (link.getAttribute("href") || "").match(/episode-(\d+)\.html/);
+        const match = link && (link.getAttribute("href") || "").match(/episode-(\d+)(?:\.html)?(?:[?#]|$)/);
         const heading = card.querySelector("h2");
         if (match && heading && heading.textContent.trim()) titles.set(Number(match[1]), heading.textContent.trim());
       });
@@ -72,7 +72,7 @@ window.HCListeningTab = async function (client, state) {
       });
       return el("li", { className: "listening-item" }, [
         el("span", { className: "listening-item-text" }, [
-          el("a", { className: "card-link", href: `../podcast/episodes/episode-${row.episode}.html`,
+          el("a", { className: "card-link", href: `../podcast/episodes/episode-${row.episode}`,
             text: title ? `Episode ${row.episode}: ${title}` : `Episode ${row.episode}` }),
           el("span", { className: "person-chip-detail",
             text: `${DATE_LABEL[list]} ${A.formatDate(row.created_at)}${list === "listened" && row.auto ? " · marked automatically" : ""}` }),

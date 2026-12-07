@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the static search index (search-index.json) into the staged site (_site/).
 
-It covers public content only: episode titles and descriptions, Question of the Week questions and the
-Resources cards. Comments and people are searched live through database functions instead, and are
+It covers public content only: episode titles and descriptions, Question of the Week questions, the
+Resources cards and a fixed list of the site's pages and account tabs (PAGES: names, descriptions and
+keywords, never anything about a person). Comments and people are searched live through database functions instead, and are
 never written here. Runs in the Pages deploy after scripts/stage_pages.py and only writes into the
 staged folder, never the repository. The site loads the file only when search is first opened.
 """
@@ -91,6 +92,48 @@ class _ResourcesPage(HTMLParser):
             self._card[self._field] += data
 
 
+# The "Pages" group: the main pages and every account tab, with words people would type. Fixed text only,
+# never anything about a person. Account links work signed out too (they lead to the sign-in screen).
+PAGES: tuple[dict, ...] = (
+    {"title": "Podcast", "url": "podcast/", "text": "Every Holotable Chaos episode, with a topic filter.",
+     "keywords": "episodes archive listen show audio"},
+    {"title": "Resources", "url": "resources/", "text": "Community tools and the upcoming SWGoH events calendar.",
+     "keywords": "tools guides calculators events calendar links"},
+    {"title": "Community", "url": "community/", "text": "Community segments: Question of the Week, leaderboards, topic voting and feedback.",
+     "keywords": "segments qotw contact feedback questions suggestions"},
+    {"title": "Roster review", "url": "roster-review/", "text": "Apply to have your SWGoH roster reviewed on the show.",
+     "keywords": "apply application roster review ally code"},
+    {"title": "About", "url": "about/", "text": "Who makes Holotable Chaos and what the show is about.",
+     "keywords": "hosts crew about the show who"},
+    {"title": "Members", "url": "members/", "text": "The member list: listeners who chose to be listed.",
+     "keywords": "member list directory listeners people profiles"},
+    {"title": "Leaderboards", "url": "community/#leaderboards", "text": "Who has commented and answered the most.",
+     "keywords": "leaderboard rankings top listeners scores"},
+    {"title": "Topic voting", "url": "community/#topic-voting", "text": "Suggest and vote on topics for future episodes.",
+     "keywords": "topics vote voting suggest ideas future episodes"},
+    {"title": "Privacy policy", "url": "privacy/", "text": "What the site stores and how it is used.",
+     "keywords": "privacy policy data cookies gdpr personal information"},
+    {"title": "Terms", "url": "terms/", "text": "The terms of use for the site.",
+     "keywords": "terms of use rules conditions"},
+    {"title": "Search", "url": "search/", "text": "Search episodes, resources, questions, comments and pages.",
+     "keywords": "search find"},
+    {"title": "Account: Profile", "url": "account/#profile", "text": "Your display name, avatar, in-game name, ally code and bio.",
+     "keywords": "profile display name avatar picture in-game name ally code swgoh.gg bio about you account settings"},
+    {"title": "Account: Privacy", "url": "account/#privacy", "text": "Choose whether you appear in the member list and who sees your profile and badges.",
+     "keywords": "privacy member list listed who sees my profile visibility badges hide"},
+    {"title": "Account: Sign-in", "url": "account/#sign-in-methods", "text": "Connect Discord or Google and sync your Discord role.",
+     "keywords": "sign-in sign in login discord google connect link accounts sync my role"},
+    {"title": "Account: Alerts", "url": "account/#alerts", "text": "Choose which Discord notifications you get.",
+     "keywords": "alerts notifications new episodes digest discord ping notify"},
+    {"title": "Account: Activity", "url": "account/#activity", "text": "Your badges, milestones, streak, history and roster review status.",
+     "keywords": "activity badges milestones streak history roster review status achievements"},
+    {"title": "Account: Listening", "url": "account/#listening", "text": "Your favorites, listen later list, listened episodes and listening history.",
+     "keywords": "listening favorites favourites listen later listened history episodes progress"},
+    {"title": "Account: Your data", "url": "account/#your-data", "text": "Download your data or delete your account.",
+     "keywords": "your data download export delete account remove close"},
+)
+
+
 def build(site: Path) -> dict:
     items: list[dict] = []
     pages = sorted((site / "podcast" / "episodes").glob("episode-*.html"),
@@ -100,7 +143,7 @@ def build(site: Path) -> dict:
         parser = _EpisodePage()
         parser.feed(page.read_text(encoding="utf-8"))
         items.append({"type": "episode", "title": f"Episode {number}: {_clean(parser.title)}", "text": _clean(parser.description),
-                      "url": f"podcast/episodes/episode-{number}.html"})
+                      "url": f"podcast/episodes/episode-{number}"})
     qotw = site / "community" / "qotw.json"
     if qotw.exists():
         feed = json.loads(qotw.read_text(encoding="utf-8"))
@@ -110,7 +153,7 @@ def build(site: Path) -> dict:
                 continue
             anchor = "current-question-title" if question.get("episode") == current else "qotw-archive-title"
             items.append({"type": "qotw", "title": f"QotW #{question.get('episode')}: {_clean(question['text'])}",
-                          "text": _clean(question.get("episode_title") or ""), "url": f"community/question-of-the-week.html#{anchor}"})
+                          "text": _clean(question.get("episode_title") or ""), "url": f"community/question-of-the-week#{anchor}"})
     resources = site / "resources" / "index.html"
     if resources.exists():
         parser = _ResourcesPage()
@@ -118,7 +161,9 @@ def build(site: Path) -> dict:
         for card in parser.cards:
             items.append({"type": "resource", "title": _clean(card["title"]),
                           "text": " · ".join(x for x in (_clean(card["kicker"]), _clean(card["description"])) if x),
-                          "url": f"resources/index.html#{card['group_id']}", "link": card["link"], "group": _clean(card["group"])})
+                          "url": f"resources/#{card['group_id']}", "link": card["link"], "group": _clean(card["group"])})
+    for page in PAGES:
+        items.append({"type": "page", "title": page["title"], "text": page["text"], "url": page["url"], "keywords": page["keywords"]})
     return {"schema": 1, "items": items}
 
 
@@ -131,8 +176,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     index = build(args.site)
     (args.site / "search-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    counts = {t: sum(1 for i in index["items"] if i["type"] == t) for t in ("episode", "qotw", "resource")}
-    print(f"Search index written: {counts['episode']} episodes, {counts['qotw']} questions, {counts['resource']} resources.")
+    counts = {t: sum(1 for i in index["items"] if i["type"] == t) for t in ("episode", "qotw", "resource", "page")}
+    print(f"Search index written: {counts['episode']} episodes, {counts['qotw']} questions, {counts['resource']} resources, {counts['page']} pages.")
     return 0
 
 

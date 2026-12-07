@@ -288,7 +288,7 @@
   function renderComposer() {
     if (!me) {
       A.fill(composerHost, el("p", { className: "empty-note" }, [
-        el("a", { className: "card-link", href: "../../account/index.html", text: "Sign in" }), " to join the conversation."]));
+        el("a", { className: "card-link", href: "../../account/", text: "Sign in" }), " to join the conversation."]));
       return;
     }
     if (banned) {

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "current_episode": 23,
+  "current_episode": 24,
   "questions": [
     {
       "episode": 3,
@@ -127,6 +127,12 @@
       "episode_title": "Droid Destruction | Raid Reactions",
       "text": "What are your thoughts on Droid Destruction so far?",
       "published_at": "2026-11-24T01:00:00Z"
+    },
+    {
+      "episode": 24,
+      "episode_title": "A Day in the Life | How I Actually Play SWGoH",
+      "text": "What does your daily SWGoH routine look like, and what's the one thing you never skip?",
+      "published_at": "2026-11-30T05:00:00Z"
     }
   ]
 }

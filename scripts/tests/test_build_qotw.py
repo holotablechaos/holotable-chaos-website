@@ -222,7 +222,7 @@ class RenderingTests(unittest.TestCase):
         self.assertIn("If you don’t have an email app configured", page)
         self.assertIn("To: <strong>holotablechaos@gmail.com</strong>", page)
         self.assertIn('readonly aria-label="Copyable answer email"', page)
-        self.assertIn('href="../podcast/episodes/episode-18.html"', page)
+        self.assertIn('href="../podcast/episodes/episode-18"', page)
         self.assertIn("Asked Oct 12, 2026", page)
 
     def test_archive_has_no_submission_links(self):
@@ -264,10 +264,10 @@ class LiveContentTests(unittest.TestCase):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         community = (ROOT / "community" / "index.html").read_text(encoding="utf-8")
         self.assertIn("QOTW_HOME_START", home)
-        self.assertIn('href="community/question-of-the-week.html"', home)
+        self.assertIn('href="community/question-of-the-week"', home)
         self.assertIn("QOTW_COMMUNITY_START", community)
         self.assertIn('id="question-of-the-week"', community)
-        self.assertIn('href="question-of-the-week.html"', community)
+        self.assertIn('href="question-of-the-week"', community)
 
 
 if __name__ == "__main__":
