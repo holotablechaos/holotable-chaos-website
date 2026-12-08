@@ -64,6 +64,11 @@ a:focus-visible,.button:focus-visible,button:focus-visible{outline:2px solid var
 .community-status-note{margin:12px 0 0!important;padding-top:12px;border-top:1px solid var(--line);color:#8193a8!important;font-size:11px!important}
 .community-more-link{margin:17px 0 0;text-align:right}
 @media(max-width:760px){.community-grid,.community-page-grid{grid-template-columns:1fr;gap:12px}.community-page-grid{padding-top:24px}.community-card{padding:21px}.community-more-link{text-align:left}}
+/* Home: one wide latest-episode card, a two-card Take part row, and its two text links. */
+.latest-grid-single{grid-template-columns:minmax(0,1fr)}.latest-grid-single .latest-card{min-height:0}.latest-grid-single .latest-card p{max-width:680px}
+@media(min-width:761px){.community-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.community-more-link{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 14px}.community-more-sep{color:#5d6f84}
+@media(max-width:760px){.community-more-link{flex-direction:column;align-items:flex-start;gap:0;margin-top:10px}.community-more-sep{display:none}.community-more-link .card-link{display:inline-flex;align-items:center;min-height:44px}}
 
 
 /* Question of the Week */

@@ -381,7 +381,7 @@ class ShowFooterTests(unittest.TestCase):
 
 
 class HomeLatestEpisodeTests(unittest.TestCase):
-    """The home page "Start here" card always shows the newest episode. Fictional episodes only."""
+    """The home page "Latest episode" card always shows the newest episode. Fictional episodes only."""
 
     HOME = (
         '<div class="latest-grid">\n'

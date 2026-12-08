@@ -414,7 +414,7 @@ def latest_episode(episodes: list[dict[str, Any]]) -> dict[str, Any] | None:
 
 
 def render_home_latest(episodes: list[dict[str, Any]]) -> str:
-    """The home page "Start here" card for the newest episode (footer-free, never "None")."""
+    """The home page "Latest episode" card for the newest episode (footer-free, never "None")."""
     episode = latest_episode(episodes)
     if episode is None:
         return ('<article class="latest-card"><span class="card-kicker">LATEST EPISODE</span><h3>Holotable Chaos</h3>'
