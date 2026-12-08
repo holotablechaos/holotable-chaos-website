@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -403,9 +404,21 @@ class HomeLatestEpisodeTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def card(self):
+    def block(self):
         text = self.home.read_text(encoding="utf-8")
         return text[text.index(syncer.HOME_LATEST_START):text.index(syncer.HOME_LATEST_END)]
+
+    def card(self):
+        block = self.block()
+        return block[block.index('<article class="latest-card">'):block.index("</article>") + len("</article>")]
+
+    def tile(self):
+        block = self.block()
+        return block[block.index('<div class="recent-episodes">'):block.index("</ol></div>") + len("</ol></div>")] if "recent-episodes" in block else ""
+
+    @staticmethod
+    def label(number):
+        return f'LATEST EPISODE<span class="episode-number-tag"> / {number}</span>'
 
     def test_newest_episode_is_picked_whatever_the_order_in_the_file(self):
         episodes = [self.episode(7, "Seventh Fictional Show"), self.episode(41, "Newest Fictional Show"),
@@ -415,7 +428,7 @@ class HomeLatestEpisodeTests(unittest.TestCase):
                 self.home.write_text(self.HOME, encoding="utf-8")
                 syncer.update_home(ordering, self.home)
                 card = self.card()
-                self.assertIn("LATEST EPISODE / 41", card)
+                self.assertIn(self.label(41), card)
                 self.assertIn("Newest Fictional Show", card)
                 self.assertIn('href="podcast/episodes/episode-41"', card)
                 self.assertIn("Open episode 41", card)
@@ -444,10 +457,53 @@ class HomeLatestEpisodeTests(unittest.TestCase):
                 syncer.update_home([variant], self.home)
                 card = self.card()
                 self.assertNotRegex(card, r"(?i)\bnone\b|null|undefined|nan\b|<p></p>|<h3></h3>")
-                self.assertIn("LATEST EPISODE / 9", card)
+                self.assertIn(self.label(9), card)
                 self.assertRegex(card, r"<h3>[^<]+</h3><p>[^<]+</p>")
         syncer.update_home([], self.home)
-        self.assertNotRegex(self.card(), r"(?i)\bnone\b|null|undefined")
+        self.assertNotRegex(self.block(), r"(?i)\bnone\b|null|undefined")
+
+    def test_recent_tile_lists_the_three_episodes_before_the_latest(self):
+        episodes = [self.episode(n, f"Fictional Show {n}") for n in (3, 9, 5, 12, 7, 10)]
+        syncer.update_home(episodes, self.home)
+        tile = self.tile()
+        self.assertIn("RECENT EPISODES", tile)
+        self.assertEqual(re.findall(r'href="podcast/episodes/episode-(\d+)"', tile), ["10", "9", "7"])
+        self.assertNotIn("Fictional Show 12", tile)  # the latest is the card, not the tile
+        self.assertIn("Fictional Show 12", self.card())
+        for number in (10, 9, 7):
+            # the number stays in the link's text for screen readers, even where phones hide it visually
+            self.assertIn(f'<a href="podcast/episodes/episode-{number}" aria-label="Episode {number}: Fictional Show {number}">'
+                          f'<span class="recent-number" aria-hidden="true">{number}</span> '
+                          f'<span class="recent-title">Fictional Show {number}</span></a>', tile)
+        self.assertNotRegex(tile, r"<p>")  # no summaries
+
+    def test_recent_tile_with_few_episodes(self):
+        syncer.update_home([self.episode(2, "Fictional Two"), self.episode(1, "Fictional One")], self.home)
+        self.assertEqual(re.findall(r'href="podcast/episodes/episode-(\d+)"', self.tile()), ["1"])
+        syncer.update_home([self.episode(1, "Fictional One")], self.home)
+        self.assertEqual(self.tile(), "")
+        self.assertNotIn("recent-episodes", self.block())
+        syncer.update_home([], self.home)
+        self.assertEqual(self.tile(), "")
+
+    def test_recent_titles_are_escaped_and_never_blank(self):
+        syncer.update_home([self.episode(3), self.episode(2, title="Fictional <b>Two</b>"), self.episode(1, title=None)], self.home)
+        tile = self.tile()
+        self.assertIn("Fictional &lt;b&gt;Two&lt;/b&gt;", tile)
+        self.assertIn('aria-label="Episode 2: Fictional &lt;b&gt;Two&lt;/b&gt;"', tile)
+        self.assertIn('aria-label="Episode 1">', tile)
+        self.assertIn('<span class="recent-title">Episode 1</span>', tile)
+        self.assertNotRegex(tile, r"(?i)\bnone\b|null|undefined|<b>")
+
+    def test_a_new_episode_updates_both_the_card_and_the_tile(self):
+        episodes = [self.episode(n, f"Fictional Show {n}") for n in (1, 2, 3, 4)]
+        syncer.update_home(episodes, self.home)
+        self.assertIn(self.label(4), self.card())
+        self.assertEqual(re.findall(r'episode-(\d+)"', self.tile()), ["3", "2", "1"])
+        self.assertTrue(syncer.update_home(episodes + [self.episode(5, "Fictional Show 5")], self.home))
+        self.assertIn(self.label(5), self.card())
+        self.assertIn("Fictional Show 5", self.card())
+        self.assertEqual(re.findall(r'episode-(\d+)"', self.tile()), ["4", "3", "2"])
 
     def test_titles_and_descriptions_are_escaped(self):
         syncer.update_home([self.episode(2, title="Fictional <b>Show</b>", description="Ships & <script>x</script>")], self.home)
@@ -483,7 +539,7 @@ class HomeLatestEpisodeTests(unittest.TestCase):
         run()
         newest = max(int(e["episode_number"]) for e in json.loads(archive_path.read_text(encoding="utf-8"))["episodes"])
         self.assertGreater(newest, 17)
-        self.assertIn(f"LATEST EPISODE / {newest}", self.card())
+        self.assertIn(self.label(newest), self.card())
         before = self.home.read_bytes()
         repeat = run()
         self.assertEqual(repeat["added"], 0)
@@ -494,7 +550,7 @@ class HomeLatestEpisodeTests(unittest.TestCase):
         newest = syncer.latest_episode(archive["episodes"])
         home = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn(syncer.render_home_latest(archive["episodes"]), home)
-        self.assertIn(f"LATEST EPISODE / {int(newest['episode_number'])}", home)
+        self.assertIn(self.label(int(newest['episode_number'])), home)
 
 
 if __name__ == "__main__":

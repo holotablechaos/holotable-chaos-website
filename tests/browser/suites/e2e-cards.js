@@ -90,6 +90,16 @@ async function focusSequence(page, n) {
           check(fullPath(page.url()).startsWith(href), tag(`${width}px ${who}: clicking the ${sel} card (not its link) opens ${href}`));
           check(cursor === "pointer", tag(`${width}px ${who}: ${sel} has a pointer cursor`));
         }
+        // The "Recent episodes" tile beside it: each link opens its own episode.
+        await page.goto(BASE + "/index.html", { waitUntil: "networkidle" });
+        const recent = await page.$$eval(".recent-episodes .recent-list a", (links) => links.map((a) => a.getAttribute("href")));
+        check(recent.length === 3 && recent.every((h) => /^podcast\/episodes\/episode-\d+$/.test(h)), tag(`${width}px ${who}: Recent episodes lists 3 clean episode links (${recent.join(", ")})`));
+        for (let i = 0; i < recent.length; i += 1) {
+          await page.goto(BASE + "/index.html", { waitUntil: "networkidle" });
+          await Promise.all([page.waitForURL((u) => u.pathname === "/" + recent[i], { timeout: 5000 }).catch(() => {}),
+            page.locator(".recent-episodes .recent-list a").nth(i).click()]);
+          check(fullPath(page.url()).startsWith("/" + recent[i]), tag(`${width}px ${who}: Recent episodes link ${i + 1} opens /${recent[i]}`));
+        }
 
         // ---------- podcast: episode cards ----------
         await page.goto(BASE + "/podcast/index.html", { waitUntil: "networkidle" });

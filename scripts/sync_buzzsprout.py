@@ -413,8 +413,43 @@ def latest_episode(episodes: list[dict[str, Any]]) -> dict[str, Any] | None:
     return max(candidates, key=lambda episode: (int(episode["episode_number"]), str(episode.get("published_at") or "")))
 
 
+def recent_episodes(episodes: list[dict[str, Any]], count: int = 3) -> list[dict[str, Any]]:
+    """The episodes just before the newest one, newest first (same order as latest_episode)."""
+    candidates = [episode for episode in episodes if str(episode.get("episode_number") or "").strip().isdigit()]
+    ordered = sorted(candidates, key=lambda episode: (int(episode["episode_number"]), str(episode.get("published_at") or "")), reverse=True)
+    seen: set[int] = set()
+    unique = []
+    for episode in ordered:
+        number = int(episode["episode_number"])
+        if number not in seen:
+            seen.add(number)
+            unique.append(episode)
+    return unique[1:1 + count]
+
+
+def render_home_recent(episodes: list[dict[str, Any]]) -> str:
+    """The "Recent episodes" tile beside the latest card: number and title only, one link each.
+    Empty when there is no earlier episode. Each link's name is "Episode 24: Full title" (aria-label), so screen
+    readers get the number and the whole title even where phones hide the number and long titles are cut short."""
+    items = []
+    for episode in recent_episodes(episodes):
+        number = int(episode["episode_number"])
+        real_title = str(episode.get("title") or "").strip()
+        title = real_title or f"Episode {number}"
+        name = f"Episode {number}: {real_title}" if real_title else f"Episode {number}"
+        items.append(
+            f'<li><a href="podcast/episodes/episode-{number}" aria-label="{html.escape(name)}">'
+            f'<span class="recent-number" aria-hidden="true">{number}</span> <span class="recent-title">{html.escape(title)}</span></a></li>'
+        )
+    if not items:
+        return ""
+    return ('<div class="recent-episodes"><h3 class="card-kicker">RECENT EPISODES</h3>'
+            f'<ol class="recent-list">{"".join(items)}</ol></div>')
+
+
 def render_home_latest(episodes: list[dict[str, Any]]) -> str:
-    """The home page "Latest episode" card for the newest episode (footer-free, never "None")."""
+    """The home page "Latest episode" card for the newest episode (footer-free, never "None"), followed by the
+    "Recent episodes" tile. The "/ N" after LATEST EPISODE is its own span so phones can hide it visually."""
     episode = latest_episode(episodes)
     if episode is None:
         return ('<article class="latest-card"><span class="card-kicker">LATEST EPISODE</span><h3>Holotable Chaos</h3>'
@@ -426,11 +461,13 @@ def render_home_latest(episodes: list[dict[str, Any]]) -> str:
         summary = _clean_summary(description)
     else:
         summary = strip_show_footer(str(episode.get("summary") or "")) or HOME_FALLBACK_SUMMARY
-    return (
-        f'<article class="latest-card"><span class="card-kicker">LATEST EPISODE / {number}</span>'
+    card = (
+        f'<article class="latest-card"><span class="card-kicker">LATEST EPISODE<span class="episode-number-tag"> / {number}</span></span>'
         f'<h3>{html.escape(title)}</h3><p>{html.escape(summary)}</p>'
         f'<a class="card-link" href="podcast/episodes/episode-{number}">Open episode {number} <span>↗</span></a></article>'
     )
+    recent = render_home_recent(episodes)
+    return f"{card}\n          {recent}" if recent else card
 
 
 def validate_home(path: Path = HOME_INDEX) -> None:
