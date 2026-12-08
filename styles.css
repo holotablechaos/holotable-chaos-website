@@ -66,6 +66,20 @@ a:focus-visible,.button:focus-visible,button:focus-visible{outline:2px solid var
 @media(max-width:760px){.community-grid,.community-page-grid{grid-template-columns:1fr;gap:12px}.community-page-grid{padding-top:24px}.community-card{padding:21px}.community-more-link{text-align:left}}
 /* Home: one wide latest-episode card, a two-card Take part row, and its two text links. */
 .latest-grid-single{grid-template-columns:minmax(0,1fr)}.latest-grid-single .latest-card{min-height:0}.latest-grid-single .latest-card p{max-width:680px}
+/* Home: latest card about two thirds wide, "Recent episodes" tile beside it (stacked on phones).
+   Titles stop at two lines; the full title stays in the link's text for screen readers. */
+@media(min-width:761px){.latest-grid-single{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.latest-grid-single>.latest-card:only-child{grid-column:1/-1}}
+.recent-episodes{border:1px solid var(--line);background:#0a1726;padding:29px 24px 22px;display:flex;flex-direction:column;min-width:0}
+.recent-episodes h3.card-kicker{font:600 10px 'Barlow Condensed',sans-serif;letter-spacing:.16em;color:#8394a9;margin:0 0 8px}
+.recent-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.recent-list a{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;color:#d5dce7;font-size:13px;line-height:1.35}
+.recent-list li+li a{border-top:1px solid var(--line)}
+.recent-list a:hover .recent-title{color:var(--blue)}.recent-list a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.recent-number{flex:none;min-width:24px;font:600 15px 'Barlow Condensed',sans-serif;color:var(--blue)}
+.recent-title{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+/* Phones: no episode numbers on show. The "/ 25" after LATEST EPISODE is hidden visually but still read by screen
+   readers; the tile's numbers are already in each link's name (aria-label), so they're simply not displayed. */
+@media(max-width:760px){.episode-number-tag{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.recent-number{display:none}.recent-list a{gap:0}}
 @media(min-width:761px){.community-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .community-more-link{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 14px}.community-more-sep{color:#5d6f84}
 @media(max-width:760px){.community-more-link{flex-direction:column;align-items:flex-start;gap:0;margin-top:10px}.community-more-sep{display:none}.community-more-link .card-link{display:inline-flex;align-items:center;min-height:44px}}
