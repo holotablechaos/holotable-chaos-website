@@ -2,6 +2,21 @@
   "feed_url": "https://rss.buzzsprout.com/2606659.rss",
   "episodes": [
     {
+      "guid": "Buzzsprout-20238907",
+      "alternate_guids": [],
+      "episode_number": 25,
+      "title": "State of the Game | December 2026",
+      "description": "This week on Holotable Chaos, Jonny and Gavin are joined by Orangegreyman for a roundtable on the state of Star Wars: Galaxy of Heroes. We react to the Droid Destruction raid and debate whether Era Arena and Overcharge are improvements. We also look at whether the Era and Mini-Era cadence is sustainable and how new players and free-to-play accounts are doing. We close with our predictions for 2027. Question of the Week: What's one thing you'd change about SWGoH right now, and one thing you'd never want changed? Want your roster reviewed or have a Question of the Week answer? Send your ally code, questions, and stories to holotablechaos@gmail.com , check out the website for SWGoH resources and past episodes, or join the Holotable Chaos Discord.",
+      "summary": "This week on Holotable Chaos, Jonny and Gavin are joined by Orangegreyman for a roundtable on the state of Star Wars: Galaxy of Heroes. We react to the Droid Destruction raid and debate whether Era Arena…",
+      "published_at": "2026-12-07T22:00:00Z",
+      "audio_url": "https://www.buzzsprout.com/2606659/episodes/20238907-state-of-the-game-december-2026.mp3",
+      "audio_type": "audio/mpeg",
+      "duration": "3866",
+      "link": "",
+      "artwork_url": "https://storage.buzzsprout.com/waafiararxrykhvjca1shfxxni0k?.jpg",
+      "source": "buzzsprout"
+    },
+    {
       "guid": "Buzzsprout-20198433",
       "alternate_guids": [],
       "episode_number": 24,
