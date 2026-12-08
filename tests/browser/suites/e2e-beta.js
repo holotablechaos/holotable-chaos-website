@@ -44,7 +44,8 @@ const BETA_FILE = `${SP}/localsite/assets/js/beta-notice.js`;
       const fontSize = await notice.evaluate((n) => parseFloat(getComputedStyle(n).fontSize));
       check(fontSize >= 11, tag(`${width}px: notice text is at least 11px (${fontSize}px)`));
       const tagVisible = await page.isVisible(".beta-tag");
-      check(width <= 359 ? !tagVisible : tagVisible, tag(`${width}px: header Beta tag ${width <= 359 ? "hidden" : "shown"}`));
+      // With the small-screen menu the header has room for the tag at every width, 320px included.
+      check(tagVisible, tag(`${width}px: header Beta tag shown`));
       for (const path of ["/index.html", "/account/index.html", "/community/question-of-the-week.html", "/roster-review/index.html", "/terms/index.html", "/privacy/index.html", "/podcast/episodes/episode-23.html"]) {
         await page.goto(BASE + path, { waitUntil: "networkidle" });
         const o = await over(page);

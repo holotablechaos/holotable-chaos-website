@@ -146,6 +146,7 @@
   const open = () => {
     panel.hidden = false;
     button.setAttribute("aria-expanded", "true");
+    document.dispatchEvent(new CustomEvent("hc-header-open", { detail: "search" }));
     loadIndex();
     run();
     input.focus();
@@ -160,4 +161,6 @@
   input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 220); });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !panel.hidden) { event.preventDefault(); close(true); } });
   document.addEventListener("click", (event) => { if (!panel.hidden && !panel.contains(event.target) && !button.contains(event.target)) close(false); });
+  // The small-screen menu and the account menu close the search panel when they open (and vice versa).
+  document.addEventListener("hc-header-open", (event) => { if (event.detail !== "search") close(false); });
 })();

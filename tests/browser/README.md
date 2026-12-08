@@ -1,7 +1,7 @@
 # Browser suites (local only)
 
 End-to-end checks of the site in Chrome and WebKit (Playwright), at phone widths (320, 375 and 430px) and
-signed out and signed in. They run against a **local** copy of the site wired to the **local** Supabase stack
+signed out and signed in (`e2e-header-menu` also covers every header width from 1920 down to 320px). They run against a **local** copy of the site wired to the **local** Supabase stack
 in Docker, with fictional test accounts. They never touch the live site or the hosted database.
 
 ## Safety guards (keep them)
@@ -56,7 +56,7 @@ COMPARE_BASE=http://127.0.0.1:8003 bash tests/browser/run-all.sh cards urls
 | `ghpages_server.py` | A small local server that answers like GitHub Pages (`/x` → `x.html`, folders → `index.html`) |
 | `reset-users.sh` | Recreates the two fictional users and clears what earlier runs left behind (local database only) |
 | `seed-qotw.sh` | Loads `community/qotw.json` into the local database and adds one fictional answer |
-| `suites/e2e-*.js` | One suite per area: account tabs, admin, badges, featured badge, comments, listening, members, search, clean URLs, clickable cards, and so on |
+| `suites/e2e-*.js` | One suite per area: account tabs, admin, badges, featured badge, comments, header and small-screen menu, listening, members, search, clean URLs, clickable cards, and so on |
 
 A suite is a plain Node script: it prints `PASS`/`FAIL` lines and a summary, and exits non-zero if anything failed.
 

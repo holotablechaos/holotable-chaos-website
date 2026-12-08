@@ -6,6 +6,9 @@
 // It reads the stored session directly, so pages don't load the Supabase library or call the server.
 // Site search (assets/js/site-search.js) is loaded from here, so every page with the header gets it,
 // including the generated episode and Question of the Week pages, without changing their templates.
+// The small-screen menu (980px and below) is added here too, for the same reason.
+// The menu, the search panel and the account menu are one-at-a-time: opening one sends "hc-header-open"
+// with its name, and the others close.
 (() => {
   const me = document.currentScript;
   if (!me || !me.src || document.querySelector("script[data-site-search]")) return;
@@ -13,6 +16,76 @@
   script.src = new URL("site-search.js", me.src).href;
   script.dataset.siteSearch = "1";
   document.head.append(script);
+})();
+
+// ---------- small-screen menu ----------
+// At 980px and below the four section links and the Discord link move into a panel opened by a 44px
+// "Menu" button. The links stay in the HTML, visible and usable without JavaScript: the stylesheet hides
+// them only once this script has added the button and marked the header with "has-nav-toggle".
+(() => {
+  "use strict";
+  const header = document.querySelector(".site-header");
+  const nav = header && header.querySelector(":scope > nav");
+  if (!header || !nav || header.querySelector(".nav-toggle")) return;
+  const MENU_WIDTH = window.matchMedia("(max-width: 980px)");
+  const panelId = "site-nav-panel";
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "nav-toggle";
+  button.setAttribute("aria-label", "Menu");
+  button.setAttribute("aria-expanded", "false");
+  button.setAttribute("aria-controls", panelId);
+  const SVG = "http://www.w3.org/2000/svg";
+  const icon = document.createElementNS(SVG, "svg");
+  const lines = document.createElementNS(SVG, "path");
+  [["viewBox", "0 0 24 24"], ["width", "22"], ["height", "22"], ["aria-hidden", "true"], ["focusable", "false"]].forEach(([k, v]) => icon.setAttribute(k, v));
+  [["d", "M4 7h16M4 12h16M4 17h16"], ["stroke", "currentColor"], ["stroke-width", "2"], ["stroke-linecap", "round"], ["fill", "none"]].forEach(([k, v]) => lines.setAttribute(k, v));
+  icon.append(lines);
+  button.append(icon);
+
+  // The panel repeats the header's own links (same addresses, text and attributes).
+  const panel = document.createElement("nav");
+  panel.id = panelId;
+  panel.className = "site-nav-panel";
+  panel.setAttribute("aria-label", "Main navigation");
+  panel.hidden = true;
+  nav.querySelectorAll("a").forEach((link) => panel.append(link.cloneNode(true)));
+  const discord = header.querySelector(":scope > .discord-link");
+  if (discord) panel.append(discord.cloneNode(true));
+
+  // Right after the account control, so Tab goes from the button straight into the open panel.
+  const slot = header.querySelector(".account-slot");
+  if (slot) slot.after(button, panel); else header.append(button, panel);
+  header.classList.add("has-nav-toggle");
+
+  const isOpen = () => !panel.hidden;
+  const open = () => {
+    panel.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    document.dispatchEvent(new CustomEvent("hc-header-open", { detail: "menu" }));
+  };
+  const close = (returnFocus) => {
+    if (!isOpen()) return;
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    if (returnFocus) button.focus();
+  };
+  button.addEventListener("click", () => (isOpen() ? close(false) : open()));
+  panel.addEventListener("click", (event) => { if (event.target.closest("a")) close(false); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) { event.preventDefault(); close(true); }
+  });
+  document.addEventListener("click", (event) => {
+    if (isOpen() && !panel.contains(event.target) && !button.contains(event.target)) close(false);
+  });
+  // Tabbing past the last link (or back before the button) closes the menu.
+  panel.addEventListener("focusout", (event) => {
+    if (isOpen() && event.relatedTarget && !panel.contains(event.relatedTarget) && event.relatedTarget !== button) close(false);
+  });
+  document.addEventListener("hc-header-open", (event) => { if (event.detail !== "menu") close(false); });
+  const onWidth = () => { if (!MENU_WIDTH.matches) close(false); };
+  if (MENU_WIDTH.addEventListener) MENU_WIDTH.addEventListener("change", onWidth); else MENU_WIDTH.addListener(onWidth);
 })();
 
 (() => {
@@ -24,6 +97,7 @@
   if (!link) return;
   let closeCurrent = () => {};
   document.addEventListener("click", (event) => { if (!slot.contains(event.target)) closeCurrent(false); });
+  document.addEventListener("hc-header-open", (event) => { if (event.detail !== "account") closeCurrent(false); });
 
   function render() {
     closeCurrent = () => {};
@@ -60,6 +134,7 @@
       menu.classList.remove("account-menu-start");
       if (menu.getBoundingClientRect().left < 0) menu.classList.add("account-menu-start");
       button.setAttribute("aria-expanded", "true");
+      document.dispatchEvent(new CustomEvent("hc-header-open", { detail: "account" }));
       if (typeof focusIndex === "number") items[(focusIndex + items.length) % items.length].focus();
     };
     const close = (returnFocus) => {

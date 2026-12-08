@@ -42,6 +42,15 @@ async function signIn(page, base) {
 }
 const here = (page) => { const u = new URL(page.url()); return u.pathname + u.search + u.hash; };
 
+// A header section link. On phones (980px and below) the links are in the small-screen menu, so open it first.
+async function clickNav(page, name) {
+  if (await page.isVisible(".nav-toggle")) {
+    await page.click(".nav-toggle");
+    return page.click(`#site-nav-panel a:has-text("${name}")`);
+  }
+  return page.click(`header nav a:has-text("${name}")`);
+}
+
 (async () => {
   for (const base of [BASE, MAIN].filter(Boolean)) {
     const config = await (await fetch(`${base}/assets/js/supabase-config.js`)).text();
@@ -92,14 +101,14 @@ const here = (page) => { const u = new URL(page.url()); return u.pathname + u.se
       await page.goto(BASE + "/podcast/episodes/episode-23", { waitUntil: "networkidle" });
       await Promise.all([page.waitForURL(`${BASE}/`), page.click("header .brand")]);
       check(here(page) === "/", tag(`${who}: the logo goes to /`));
-      await Promise.all([page.waitForURL(`${BASE}/community/`), page.click('header nav a:has-text("Community")')]);
+      await Promise.all([page.waitForURL(`${BASE}/community/`), clickNav(page, "Community")]);
       check(here(page) === "/community/", tag(`${who}: nav Community goes to /community/`));
       await Promise.all([page.waitForURL(`${BASE}/privacy/`), page.click('footer a:has-text("Privacy")')]);
       check(here(page) === "/privacy/", tag(`${who}: footer Privacy goes to /privacy/`));
       await page.goto(BASE + "/podcast/", { waitUntil: "networkidle" });
       await Promise.all([page.waitForURL(/episode-\d+$/), page.click(".episode-grid .episode-card .transcript-link >> nth=0")]);
       check(/^\/podcast\/episodes\/episode-\d+$/.test(here(page)) && (await page.textContent("h1")).length > 3, tag(`${who}: an episode opens at its extensionless address`));
-      await Promise.all([page.waitForURL(`${BASE}/podcast/`), page.click('header nav a:has-text("Podcast")')]);
+      await Promise.all([page.waitForURL(`${BASE}/podcast/`), clickNav(page, "Podcast")]);
       check(here(page) === "/podcast/", tag(`${who}: Podcast from an extensionless episode page goes to /podcast/`));
 
       // ---------- query and hash survive the cleanup ----------
