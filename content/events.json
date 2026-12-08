@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-08T00:48:10Z",
+  "last_successful_refresh": "2026-12-08T21:58:25Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "b856109b436668c92f5acd3b4af39fe4",
+      "uid": "c886cf13774a4c437d49e52bdc3924ea",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-08",
       "end_date": "2026-12-08",
@@ -19,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "55811688deed89ae7a5bc8bd8402e15b",
+      "uid": "7b0e9add831fdcc6eda9dc7b07a53848",
       "title": "Training Droid Smuggling - Resource Event",
       "start_date": "2026-12-08",
       "end_date": "2026-12-08",
@@ -33,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "a5f246ea34486daaea7ff22ace29591b",
+      "uid": "457e123a398f5940a4e452357c745d1d",
       "title": "Secrets and Shadows - Assault Battles",
       "start_date": "2026-12-09",
       "end_date": "2026-12-09",
@@ -47,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "be4da26b1290f8d168a2144f5b5a8e7c",
+      "uid": "d65c99cc3d7314316e449a6c24870122",
       "title": "Endor Escalation - Heroic Battle",
       "start_date": "2026-12-10",
       "end_date": "2026-12-10",
@@ -61,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "a27197ebe05e0c76019f9c1f734f1303",
+      "uid": "201101b80f179c042a0435c4dfb0a09c",
       "title": "Imperial Fleet Omega Battle - Omega Battles",
       "start_date": "2026-12-11",
       "end_date": "2026-12-11",
@@ -75,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "ef3d56620ad1f3c36e7560e2798721a8",
+      "uid": "6d6e7c428cffff4800a06f63a450c7b0",
       "title": "Forest Moon - Assault Battles",
       "start_date": "2026-12-12",
       "end_date": "2026-12-12",
@@ -89,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "bed7a1656b61f6cbd544670c4f4fc323",
+      "uid": "c0d7a6fbc9f01b0eec7964625b28b623",
       "title": "Coruscant Omega Battle - Omega Battles",
       "start_date": "2026-12-14",
       "end_date": "2026-12-14",
@@ -103,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "29f10ff68dd16fd9a10e1e29082833d0",
+      "uid": "3bdb5f162c70d96cb0912b8f7faf13a6",
       "title": "Discarded Doctrine - Journey Guide Fleet Mastery",
       "start_date": "2026-12-15",
       "end_date": "2026-12-15",
@@ -114,6 +114,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/executor\n\nUnlocks at 4 stars\n\nEvent requires you to complete 4 tiers with 4, 5, 6, 7 star ships. Once you complete the 4 tiers you unlock the Executor at 4 stars. This also unlocks a bonus tier that rewards 10 ship blueprints that is replayable every time the event returns. The bonus event can be refreshed 19 times for 999 crystals each time. Packs will be available after meeting the character requirements at 1250 crystals for 10 blueprints (with no limit on purchases).\n\nThe event is expected to run 1 time per month but may change its frequency in the future\n\nCost to Star\n\nBelow is the cost to star Executor during one event. If you are grinding Executor over several events then this won't be relevant. This assumes you will refresh the event as many times as needed before buying packs.\n\n4 star - 0 crystals\n5 star - 5,994 crystals\n6 star - 13,986 crystals\n7 star - 25,231 crystals\n\nRequirements to View and Begin the Event\nThese requirements are necessary before you can even attempt to do the event.\nDarth Vader Relic 7\nAdmiral Piett Relic 8\nBoba Fett Relic 8\nTIE Fighter Pilot Relic 5\nBossk Relic 5\nIG88 Relic 5\nDengar Relic 5\n\n\nTier 1\nRewards: 10 Executor Shards\nPlayable once\n\nRazor Crest (5-stars)\nSlave I (4-stars)\nIG-2000 (4-stars)\nHound's Tooth (4-stars)\nTIE Advanced (4-stars)\nTIE Bomber (4-stars)\nImperial TIE Fighter (4-stars)\n\n\nTier 2\nRewards: 10 Executor Shards\nPlayable once\n\nRazor Crest (5-stars)\nSlave I (5-stars)\nIG-2000 (5-stars)\nHound's Tooth (5-stars)\nTIE Advanced (5-stars)\nTIE Bomber (5-stars)\nImperial TIE Fighter (5-stars)\n\n\nTier 3\nRewards: 20 Executor Shards\nPlayable once\n\nRazor Crest (6-stars)\nSlave I (6-stars)\nIG-2000 (6-stars)\nHound's Tooth (6-stars)\nTIE Advanced (6-stars)\nTIE Bomber (6-stars)\nImperial TIE Fighter (6-stars)\n\n\nTier 4\nRewards: 40 Executor Shards\nPlayable once\n\nRazor Crest (7-stars)\nSlave I (7-stars)\nIG-2000 (7-stars)\nHound's Tooth (7-stars)\nTIE Advanced (7-stars)\nTIE Bomber (7-stars)\nImperial TIE Fighter (7-stars)\n\n\nBonus Tier\nRewards: 10 Executor Shards\nPlayable for free once per event. Replayable 19 times at 999 crystals each. \n\nExecutor (4-stars)\nRazor Crest\nSlave I\nIG-2000\nHound's Tooth\nTIE Advanced\nTIE Bomber\nImperial TIE Fighter",
       "url": "https://swgohevents.com/event/executor",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "a104374cc8f3f8f29ef7b108ac891bfe",
+      "title": "Defense of Dathomir - Heroic Battle",
+      "start_date": "2026-12-17",
+      "end_date": "2026-12-17",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "HEROIC BATTLE",
+      "reward": "",
+      "description": "https://swgohevents.com/event/defense-dathormir",
+      "url": "https://swgohevents.com/event/defense-dathormir",
       "status": "CONFIRMED"
     }
   ]
