@@ -186,6 +186,13 @@ footer .brand{min-height:44px}
 /* Selects: same height in every browser (WebKit's native menulist ignores padding and min-height). */
 .form-field select,.episode-filter-field select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2360c9ff' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 #about-holotable-chaos{display:grid;gap:18px}
+/* About page: visible text links, host names, and 44px-tall list links. */
+.about-page a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.about-page a:hover{text-decoration-thickness:2px}.about-page a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.about-page h3{font:600 22px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:22px 0 6px}.about-page h2+h3{margin-top:14px}
+.about-list{margin:10px 0 16px;padding-left:20px;max-width:640px;color:#aab8c9;font-size:13px;line-height:1.6}.about-list li{margin:0 0 14px}
+/* The links stay inline (so wrapped lines keep even spacing); vertical padding makes each one a 44px-tall target. */
+.about-list a{display:inline;padding:14px 0;line-height:18px}
+
 /* ---------- Accounts: header control, avatars, person chips (Phase 2) ---------- */
 .account-slot{position:relative;display:flex;align-items:center;margin-left:14px}
 .account-link{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap}
