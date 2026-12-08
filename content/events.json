@@ -1,39 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-07T23:53:01Z",
+  "last_successful_refresh": "2026-12-08T00:48:10Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "80eec39434ee9d9f4ec73e764350e7c3",
-      "title": "Bespin Omega Battle - Omega Battles",
-      "start_date": "2026-12-07",
-      "end_date": "2026-12-07",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "OMEGA BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/bespin-omega-battles\n\nRequires: Rebels & Geonosian",
-      "url": "https://swgohevents.com/event/bespin-omega-battles",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "153301e4912e5ef0dbc17227eb00b81b",
-      "title": "Smuggler's Run - Resource Event",
-      "start_date": "2026-12-07",
-      "end_date": "2026-12-07",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "RESOURCE EVENT",
-      "reward": "",
-      "description": "https://swgohevents.com/event/smugglers-run",
-      "url": "https://swgohevents.com/event/smugglers-run",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "44c95d42f6cfbbf9a022f32142d38213",
+      "uid": "b856109b436668c92f5acd3b4af39fe4",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-08",
       "end_date": "2026-12-08",
@@ -47,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "8bc785c8ea679396fe60a0dcf2d5cfe6",
+      "uid": "55811688deed89ae7a5bc8bd8402e15b",
       "title": "Training Droid Smuggling - Resource Event",
       "start_date": "2026-12-08",
       "end_date": "2026-12-08",
@@ -61,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "7c7dfa308afa955b33cd6874fa916ac0",
+      "uid": "a5f246ea34486daaea7ff22ace29591b",
       "title": "Secrets and Shadows - Assault Battles",
       "start_date": "2026-12-09",
       "end_date": "2026-12-09",
@@ -75,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "cdea35189774d43016b725c759cf799e",
+      "uid": "be4da26b1290f8d168a2144f5b5a8e7c",
       "title": "Endor Escalation - Heroic Battle",
       "start_date": "2026-12-10",
       "end_date": "2026-12-10",
@@ -89,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "c85bc885f842dddaadb0cb91ec6facb9",
+      "uid": "a27197ebe05e0c76019f9c1f734f1303",
       "title": "Imperial Fleet Omega Battle - Omega Battles",
       "start_date": "2026-12-11",
       "end_date": "2026-12-11",
@@ -103,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "1c56cb691e259ef6c5b07e097dc64619",
+      "uid": "ef3d56620ad1f3c36e7560e2798721a8",
       "title": "Forest Moon - Assault Battles",
       "start_date": "2026-12-12",
       "end_date": "2026-12-12",
@@ -117,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "3f928d53544b94584031e64725612a8a",
+      "uid": "bed7a1656b61f6cbd544670c4f4fc323",
       "title": "Coruscant Omega Battle - Omega Battles",
       "start_date": "2026-12-14",
       "end_date": "2026-12-14",
@@ -131,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "e78ef40bdfe70c186d5b1c5cb6826fa2",
+      "uid": "29f10ff68dd16fd9a10e1e29082833d0",
       "title": "Discarded Doctrine - Journey Guide Fleet Mastery",
       "start_date": "2026-12-15",
       "end_date": "2026-12-15",
