@@ -53,7 +53,7 @@ class CleanLinkTests(unittest.TestCase):
     def test_scripts_build_clean_links(self):
         for path in sorted(ROOT.glob("**/*.js")):
             relative = path.relative_to(ROOT).as_posix()
-            if relative.startswith(("scripts/", "_site/", "node_modules/")):
+            if relative.startswith(("scripts/", "_site/", "node_modules/", "tests/")):  # tests/browser holds test code and its node_modules
                 continue
             with self.subTest(script=relative):
                 self.assertIsNone(JS_OLD_FORM.search(path.read_text(encoding="utf-8")))

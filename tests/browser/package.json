@@ -1,0 +1,11 @@
+{
+  "name": "holotable-chaos-browser-tests",
+  "private": true,
+  "description": "Local-only browser suites (Playwright, Chrome and WebKit). See README.md.",
+  "scripts": {
+    "test": "bash run-all.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.65.0"
+  }
+}
