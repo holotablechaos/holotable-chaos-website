@@ -63,11 +63,14 @@ async function typeQuery(page, q) {
       }
       await page.goto(BASE + "/index.html", { waitUntil: "networkidle" });
       const rowTop = await page.evaluate(() => {
+        // Phones: Discord lives in the menu, so the button sits on the one header row, before the account control and menu button.
         const b = document.querySelector(".site-search-button").getBoundingClientRect();
-        const d = document.querySelector(".discord-link").getBoundingClientRect();
-        return Math.abs(b.top + b.height / 2 - (d.top + d.height / 2)) < 12;
+        const a = document.querySelector(".account-slot").getBoundingClientRect();
+        const m = document.querySelector(".nav-toggle").getBoundingClientRect();
+        const mid = (r) => r.top + r.height / 2;
+        return Math.abs(mid(b) - mid(a)) < 12 && Math.abs(mid(b) - mid(m)) < 12 && b.right <= a.left && a.right <= m.left;
       });
-      check(rowTop, tag(`${width}px: the button sits on the top row, between Discord and the account control`));
+      check(rowTop, tag(`${width}px: the button sits on the header row, before the account control and menu button`));
       if (engine === "webkit") await page.screenshot({ path: `${SP}/results/screenshots/search-header-${width}.png`, clip: { x: 0, y: 0, width, height: 200 } });
       await ctx.close();
     }
