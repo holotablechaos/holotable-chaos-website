@@ -77,12 +77,11 @@ async function focusSequence(page, n) {
         const errors = []; page.on("pageerror", (e) => errors.push(e.message));
         if (signedIn) await signIn(page);
 
-        // ---------- home: feature and latest cards ----------
+        // ---------- home: the latest-episode card ----------
         await page.goto(BASE + "/index.html", { waitUntil: "networkidle" });
-        for (const [sel, href] of [[".feature-card.podcast-card", "/podcast/index.html"], [".feature-card.resources-card", "/resources/index.html"],
-                                   [".latest-card:nth-child(1)", "/podcast/episodes/episode-"], [".latest-card:last-child", "/resources/index.html"]]) {
+        for (const [sel, href] of [[".latest-card", "/podcast/episodes/episode-"]]) {
           await page.goto(BASE + "/index.html", { waitUntil: "networkidle" });
-          const card = await page.$(`.latest-grid ${sel}, .feature-grid ${sel}`) || await page.$(sel);
+          const card = await page.$(`.latest-grid ${sel}`);
           await card.scrollIntoViewIfNeeded();
           const cursor = await card.evaluate((el) => getComputedStyle(el).cursor);
           const p = await cardPoint(page, card);

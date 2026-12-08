@@ -96,3 +96,25 @@
     body.append(el("p", { className: "field-help", text: "Topics couldn't load right now. Refresh the page to try again." }));
   });
 })();
+
+// Arriving from a link to a section lower down (for example the home page's "Send the crew a question or
+// feedback", community/#general-questions-feedback): the topic list above loads after the page and the web
+// fonts settle, which pushes that section down mid-scroll. Keep the linked section at the top until the page
+// settles, and stop as soon as the visitor scrolls, taps, clicks or uses the keyboard.
+(() => {
+  "use strict";
+  let target = null;
+  try { target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { target = null; }
+  if (!target || !("ResizeObserver" in window)) return;
+  let done = false;
+  const observer = new ResizeObserver(() => { if (!done) target.scrollIntoView({ block: "start", behavior: "instant" }); });
+  const stop = () => {
+    if (done) return;
+    done = true;
+    observer.disconnect();
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) => removeEventListener(type, stop, true));
+  };
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) => addEventListener(type, stop, { capture: true, passive: true }));
+  observer.observe(document.body);
+  setTimeout(stop, 4000);
+})();
