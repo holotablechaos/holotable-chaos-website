@@ -1,53 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-08T21:58:25Z",
+  "last_successful_refresh": "2026-12-10T00:58:14Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "c886cf13774a4c437d49e52bdc3924ea",
-      "title": "Ground War - Assault Battles",
-      "start_date": "2026-12-08",
-      "end_date": "2026-12-08",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "ASSAULT BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/ground-war\n\nRequires Jedi, Ewoks, or Ugnaught",
-      "url": "https://swgohevents.com/event/ground-war",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "7b0e9add831fdcc6eda9dc7b07a53848",
-      "title": "Training Droid Smuggling - Resource Event",
-      "start_date": "2026-12-08",
-      "end_date": "2026-12-08",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "RESOURCE EVENT",
-      "reward": "",
-      "description": "https://swgohevents.com/event/training-droid-smuggling",
-      "url": "https://swgohevents.com/event/training-droid-smuggling",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "457e123a398f5940a4e452357c745d1d",
-      "title": "Secrets and Shadows - Assault Battles",
-      "start_date": "2026-12-09",
-      "end_date": "2026-12-09",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "ASSAULT BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/secrets-shadows\n\nRequires: Phoenix or Nightsisters\n\nLevel 75+ recommended.",
-      "url": "https://swgohevents.com/event/secrets-shadows",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "d65c99cc3d7314316e449a6c24870122",
+      "uid": "53f818a7f2ba57b4a3189bc7dc70b799",
       "title": "Endor Escalation - Heroic Battle",
       "start_date": "2026-12-10",
       "end_date": "2026-12-10",
@@ -61,7 +19,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "201101b80f179c042a0435c4dfb0a09c",
+      "uid": "829e460463172aef5c4b049dd4f42679",
+      "title": "Military Might - Assault Battles",
+      "start_date": "2026-12-10",
+      "end_date": "2026-12-10",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "ASSAULT BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/military-might\n\nRequires Rebels or Clones",
+      "url": "https://swgohevents.com/event/military-might",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "ea44a14c339de568269ae9dc2ba745d6",
       "title": "Imperial Fleet Omega Battle - Omega Battles",
       "start_date": "2026-12-11",
       "end_date": "2026-12-11",
@@ -75,7 +47,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "6d6e7c428cffff4800a06f63a450c7b0",
+      "uid": "f9e3bbcfc22fdd5d7fb983b1d571cb32",
+      "title": "Rebel Roundup - Assault Battles",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "ASSAULT BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/rebel-roundup\n\nRequires Bounty Hunters or Imperial Troopers",
+      "url": "https://swgohevents.com/event/rebel-roundup",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "ee0af4bd3ca8810f0207da8af18daaf0",
       "title": "Forest Moon - Assault Battles",
       "start_date": "2026-12-12",
       "end_date": "2026-12-12",
@@ -89,7 +75,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "c0d7a6fbc9f01b0eec7964625b28b623",
+      "uid": "ea1cc59a7791d3ae8ba1b6d0ae2325f6",
+      "title": "Contraband Cargo - Resource Event",
+      "start_date": "2026-12-13",
+      "end_date": "2026-12-13",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/contraband-cargo",
+      "url": "https://swgohevents.com/event/contraband-cargo",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "4d3f5f4add331a5ecd89e2f8d6efe207",
       "title": "Coruscant Omega Battle - Omega Battles",
       "start_date": "2026-12-14",
       "end_date": "2026-12-14",
@@ -103,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "3bdb5f162c70d96cb0912b8f7faf13a6",
+      "uid": "0cc27c2faf9e7803916e73de929cd891",
       "title": "Discarded Doctrine - Journey Guide Fleet Mastery",
       "start_date": "2026-12-15",
       "end_date": "2026-12-15",
@@ -117,7 +117,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "a104374cc8f3f8f29ef7b108ac891bfe",
+      "uid": "21f5516bdfc36309ff246ce6401c985e",
       "title": "Defense of Dathomir - Heroic Battle",
       "start_date": "2026-12-17",
       "end_date": "2026-12-17",
@@ -128,6 +128,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/defense-dathormir",
       "url": "https://swgohevents.com/event/defense-dathormir",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "66d4b8ba9fd5eb21e24e684bf1f7f606",
+      "title": "Hoth Omega Battle - Omega Battles",
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-18",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "OMEGA BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/hoth-omega-battles\n\nRequires: First Order & Scoundrels",
+      "url": "https://swgohevents.com/event/hoth-omega-battles",
       "status": "CONFIRMED"
     }
   ]
