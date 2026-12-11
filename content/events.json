@@ -1,39 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-10T00:58:14Z",
+  "last_successful_refresh": "2026-12-11T03:38:18Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "53f818a7f2ba57b4a3189bc7dc70b799",
-      "title": "Endor Escalation - Heroic Battle",
-      "start_date": "2026-12-10",
-      "end_date": "2026-12-10",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "HEROIC BATTLE",
-      "reward": "",
-      "description": "https://swgohevents.com/event/endor-escalation\n\nRequires: Ewoks",
-      "url": "https://swgohevents.com/event/endor-escalation",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "829e460463172aef5c4b049dd4f42679",
-      "title": "Military Might - Assault Battles",
-      "start_date": "2026-12-10",
-      "end_date": "2026-12-10",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "ASSAULT BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/military-might\n\nRequires Rebels or Clones",
-      "url": "https://swgohevents.com/event/military-might",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "ea44a14c339de568269ae9dc2ba745d6",
+      "uid": "91782e95639d466fe31e77c9fb0c141d",
       "title": "Imperial Fleet Omega Battle - Omega Battles",
       "start_date": "2026-12-11",
       "end_date": "2026-12-11",
@@ -47,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "f9e3bbcfc22fdd5d7fb983b1d571cb32",
+      "uid": "1b5d95a87467d1f8869185efcc5c8321",
       "title": "Rebel Roundup - Assault Battles",
       "start_date": "2026-12-11",
       "end_date": "2026-12-11",
@@ -61,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "ee0af4bd3ca8810f0207da8af18daaf0",
+      "uid": "0a75f1f89552fc14a44dfe4c977497e7",
       "title": "Forest Moon - Assault Battles",
       "start_date": "2026-12-12",
       "end_date": "2026-12-12",
@@ -75,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "ea1cc59a7791d3ae8ba1b6d0ae2325f6",
+      "uid": "37771ba9a98ea74d0da859a510c43f60",
       "title": "Contraband Cargo - Resource Event",
       "start_date": "2026-12-13",
       "end_date": "2026-12-13",
@@ -89,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "4d3f5f4add331a5ecd89e2f8d6efe207",
+      "uid": "b0480d738527135fc18cbb25cf28a4c2",
       "title": "Coruscant Omega Battle - Omega Battles",
       "start_date": "2026-12-14",
       "end_date": "2026-12-14",
@@ -103,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "0cc27c2faf9e7803916e73de929cd891",
+      "uid": "729728aba37a6263471553e92627d31b",
       "title": "Discarded Doctrine - Journey Guide Fleet Mastery",
       "start_date": "2026-12-15",
       "end_date": "2026-12-15",
@@ -117,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "21f5516bdfc36309ff246ce6401c985e",
+      "uid": "25b9b21f41860dbfd670748d2d28a5b1",
       "title": "Defense of Dathomir - Heroic Battle",
       "start_date": "2026-12-17",
       "end_date": "2026-12-17",
@@ -131,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "66d4b8ba9fd5eb21e24e684bf1f7f606",
+      "uid": "610edbf47e4d2a96b95d3b97389d006f",
       "title": "Hoth Omega Battle - Omega Battles",
       "start_date": "2026-12-18",
       "end_date": "2026-12-18",
