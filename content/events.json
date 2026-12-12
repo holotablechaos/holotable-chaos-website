@@ -1,39 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-11T03:38:18Z",
+  "last_successful_refresh": "2026-12-12T03:29:30Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "91782e95639d466fe31e77c9fb0c141d",
-      "title": "Imperial Fleet Omega Battle - Omega Battles",
-      "start_date": "2026-12-11",
-      "end_date": "2026-12-11",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "OMEGA BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/imperial-fleet-omega-battles\n\nRequires: Resistance & Clone Characters",
-      "url": "https://swgohevents.com/event/imperial-fleet-omega-battles",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "1b5d95a87467d1f8869185efcc5c8321",
-      "title": "Rebel Roundup - Assault Battles",
-      "start_date": "2026-12-11",
-      "end_date": "2026-12-11",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "ASSAULT BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/rebel-roundup\n\nRequires Bounty Hunters or Imperial Troopers",
-      "url": "https://swgohevents.com/event/rebel-roundup",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "0a75f1f89552fc14a44dfe4c977497e7",
+      "uid": "4b669d7f32b48db6382e3e5648a5f315",
       "title": "Forest Moon - Assault Battles",
       "start_date": "2026-12-12",
       "end_date": "2026-12-12",
@@ -47,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "37771ba9a98ea74d0da859a510c43f60",
+      "uid": "0184a42831d0a83814e990089e23edc5",
       "title": "Contraband Cargo - Resource Event",
       "start_date": "2026-12-13",
       "end_date": "2026-12-13",
@@ -61,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "b0480d738527135fc18cbb25cf28a4c2",
+      "uid": "46c71b250e64a7e7bea3955a7b2da8d5",
       "title": "Coruscant Omega Battle - Omega Battles",
       "start_date": "2026-12-14",
       "end_date": "2026-12-14",
@@ -75,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "729728aba37a6263471553e92627d31b",
+      "uid": "352f3cbaf006581700249b97a8e2db7d",
       "title": "Discarded Doctrine - Journey Guide Fleet Mastery",
       "start_date": "2026-12-15",
       "end_date": "2026-12-15",
@@ -89,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "25b9b21f41860dbfd670748d2d28a5b1",
+      "uid": "ff2dc059048997094242f23d4a06b63e",
       "title": "Defense of Dathomir - Heroic Battle",
       "start_date": "2026-12-17",
       "end_date": "2026-12-17",
@@ -103,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "610edbf47e4d2a96b95d3b97389d006f",
+      "uid": "2ae3776f3e3db219f3b937e5c97b6542",
       "title": "Hoth Omega Battle - Omega Battles",
       "start_date": "2026-12-18",
       "end_date": "2026-12-18",
@@ -114,6 +86,34 @@
       "reward": "",
       "description": "https://swgohevents.com/event/hoth-omega-battles\n\nRequires: First Order & Scoundrels",
       "url": "https://swgohevents.com/event/hoth-omega-battles",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "04c9cdff6b556a79e8cf823fe01d83d4",
+      "title": "Military Might - Assault Battles",
+      "start_date": "2026-12-19",
+      "end_date": "2026-12-19",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "ASSAULT BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/military-might\n\nRequires Rebels or Clones",
+      "url": "https://swgohevents.com/event/military-might",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "5f914d6ee28b0341ff54897dd3efce54",
+      "title": "Dark Sovereign - Journey Guide Fleet Mastery",
+      "start_date": "2026-12-20",
+      "end_date": "2026-12-20",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "JOURNEY GUIDE FLEET MASTERY",
+      "reward": "",
+      "description": "https://swgohevents.com/event/leviathan\n\nUnlocks at 4 stars\n\nEvent requires you to complete 4 tiers with 5, 6, 7 star ships. Once you complete the 4 tiers you unlock the Leviathan at 4 stars. This also unlocks a bonus tier that rewards 10 ship blueprints that is replayable every time the event returns. The bonus event can be refreshed 19 times for 999 crystals each time. Packs will be available after meeting the character requirements at 1250 crystals for 10 blueprints (with no limit on purchases).\n\nThe event is expected to run 1 time per month but may change its frequency in the future\n\nCost to Star\n\nBelow is the cost to star Leviathan during one event. If you are grinding Leviathan over several events then this won't be relevant. This assumes you will refresh the event as many times as needed before buying packs. The cost below includes 19 refreshes and 5 packs to hit 7 stars.\n\n4 star - 0 crystals\n5 star - 5,994 crystals\n6 star - 13,986 crystals\n7 star - 25,231 crystals\n\nRequirements to View and Begin the Event\nThese requirements are necessary before you can even attempt to do the event.\nDarth Revan (Relic 9)\nDarth Malak (Relic 9)\nSith Empire Trooper (Relic 7)\nSith Trooper (Relic 7)\nDarth Maul (Relic 7)\nHK-47 (Relic 7)\nBastila Shan (Relic 7)\nSith Assassin (Relic 5)\n50R-T (Relic 5)\nFury-class Interceptor (4-stars)\nMark VI Interceptor (4-stars)\nTIE Dagger (4-stars)\nB-28 Extinction-class Bomber (4-stars)\nScimitar (4-stars)\nSith Fighter (4-stars)\nEbon Hawk (4-stars)\n\n\nTier 1\nRewards: 10 Leviathan Shards\n- Battle against Grand Admiral Thrawn and the Chimaera\nPlayable once\n\nANY Capital Ship (4-Stars)\nFury-class Interceptor (4-stars)\nMark VI Interceptor (4-stars)\nTIE Dagger (4-stars)\nB-28 Extinction-class Bomber (4-stars)\nScimitar (4-stars)\nSith Fighter (4-stars)\nEbon Hawk (4-stars)\n\n\nTier 2\nRewards: 10 Leviathan Shards\n- Battle against Grand Moff Tarkin and the Executrix\nPlayable once\n\nANY Capital Ship (5-Stars)\nFury-class Interceptor (5-stars)\nMark VI Interceptor (5-stars)\nTIE Dagger (5-stars)\nB-28 Extinction-class Bomber (5-stars)\nScimitar (5-stars)\nSith Fighter (5-stars)\nEbon Hawk (5-stars)\n\n\nTier 3\nRewards: 20 Leviathan Shards\n- Battle against General Grievous and the Malevolence\nPlayable once\n\nANY Capital Ship (6-Stars)\nFury-class Interceptor (6-stars)\nMark VI Interceptor (6-stars)\nTIE Dagger (6-stars)\nB-28 Extinction-class Bomber (6-stars)\nScimitar (6-stars)\nSith Fighter (6-stars)\nEbon Hawk (6-stars)\n\n\nTier 4\nRewards: 40 Leviathan Shards\n- Battle against Admiral Piett and the Executor\nPlayable once\n\nFury-class Interceptor (7-stars)\nMark VI Interceptor (7-stars)\nTIE Dagger (7-stars)\nB-28 Extinction-class Bomber (7-stars)\nScimitar (7-stars)\nSith Fighter (7-stars)\nEbon Hawk (7-stars)\n\n\nBonus Tier\nRewards: 10 Leviathan Shards\n- Battle against Admiral Raddus and the Profundity\nPlayable for free once per event. Replayable 19 times at 999 crystals each. \n\nANY Capital Ship (7-Stars)\nFury-class Interceptor (7-Stars)\nMark VI Interceptor (7-Stars)\nTIE Dagger (7-Stars)\nB-28 Extinction-class Bomber (7-Stars)\nScimitar (7-Stars)\nSith Fighter (7-Stars)\nEbon Hawk (7-Stars)",
+      "url": "https://swgohevents.com/event/leviathan",
       "status": "CONFIRMED"
     }
   ]
