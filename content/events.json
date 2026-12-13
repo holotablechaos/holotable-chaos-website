@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-12T03:29:30Z",
+  "last_successful_refresh": "2026-12-13T02:06:09Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "4b669d7f32b48db6382e3e5648a5f315",
-      "title": "Forest Moon - Assault Battles",
-      "start_date": "2026-12-12",
-      "end_date": "2026-12-12",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "ASSAULT BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/forest-moon\n\nRequires Empire or Droids",
-      "url": "https://swgohevents.com/event/forest-moon",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "0184a42831d0a83814e990089e23edc5",
+      "uid": "a99fa3a21382b32ad236962377cdd220",
       "title": "Contraband Cargo - Resource Event",
       "start_date": "2026-12-13",
       "end_date": "2026-12-13",
@@ -33,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "46c71b250e64a7e7bea3955a7b2da8d5",
+      "uid": "d8eec84fb064122121995675be713d65",
       "title": "Coruscant Omega Battle - Omega Battles",
       "start_date": "2026-12-14",
       "end_date": "2026-12-14",
@@ -47,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "352f3cbaf006581700249b97a8e2db7d",
+      "uid": "86ab3f3a3486d0dfd1c5fa5f5e43114e",
       "title": "Discarded Doctrine - Journey Guide Fleet Mastery",
       "start_date": "2026-12-15",
       "end_date": "2026-12-15",
@@ -61,7 +47,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "ff2dc059048997094242f23d4a06b63e",
+      "uid": "240a2e7b921852fc45882f34de4801fd",
+      "title": "Smuggler's Run II - Resource Event",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-16",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/smugglers-run-ii",
+      "url": "https://swgohevents.com/event/smugglers-run-ii",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "478b5092985ef6de6cc8bb8e2be5bf04",
       "title": "Defense of Dathomir - Heroic Battle",
       "start_date": "2026-12-17",
       "end_date": "2026-12-17",
@@ -75,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "2ae3776f3e3db219f3b937e5c97b6542",
+      "uid": "e985fcef45424079ea320b0454e05e31",
       "title": "Hoth Omega Battle - Omega Battles",
       "start_date": "2026-12-18",
       "end_date": "2026-12-18",
@@ -89,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "04c9cdff6b556a79e8cf823fe01d83d4",
+      "uid": "c542c190a1de7c7ff48637b0415510df",
       "title": "Military Might - Assault Battles",
       "start_date": "2026-12-19",
       "end_date": "2026-12-19",
@@ -103,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "5f914d6ee28b0341ff54897dd3efce54",
+      "uid": "8ecb2d8a87a0f090dd04c96939e498c2",
       "title": "Dark Sovereign - Journey Guide Fleet Mastery",
       "start_date": "2026-12-20",
       "end_date": "2026-12-20",
@@ -114,6 +114,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/leviathan\n\nUnlocks at 4 stars\n\nEvent requires you to complete 4 tiers with 5, 6, 7 star ships. Once you complete the 4 tiers you unlock the Leviathan at 4 stars. This also unlocks a bonus tier that rewards 10 ship blueprints that is replayable every time the event returns. The bonus event can be refreshed 19 times for 999 crystals each time. Packs will be available after meeting the character requirements at 1250 crystals for 10 blueprints (with no limit on purchases).\n\nThe event is expected to run 1 time per month but may change its frequency in the future\n\nCost to Star\n\nBelow is the cost to star Leviathan during one event. If you are grinding Leviathan over several events then this won't be relevant. This assumes you will refresh the event as many times as needed before buying packs. The cost below includes 19 refreshes and 5 packs to hit 7 stars.\n\n4 star - 0 crystals\n5 star - 5,994 crystals\n6 star - 13,986 crystals\n7 star - 25,231 crystals\n\nRequirements to View and Begin the Event\nThese requirements are necessary before you can even attempt to do the event.\nDarth Revan (Relic 9)\nDarth Malak (Relic 9)\nSith Empire Trooper (Relic 7)\nSith Trooper (Relic 7)\nDarth Maul (Relic 7)\nHK-47 (Relic 7)\nBastila Shan (Relic 7)\nSith Assassin (Relic 5)\n50R-T (Relic 5)\nFury-class Interceptor (4-stars)\nMark VI Interceptor (4-stars)\nTIE Dagger (4-stars)\nB-28 Extinction-class Bomber (4-stars)\nScimitar (4-stars)\nSith Fighter (4-stars)\nEbon Hawk (4-stars)\n\n\nTier 1\nRewards: 10 Leviathan Shards\n- Battle against Grand Admiral Thrawn and the Chimaera\nPlayable once\n\nANY Capital Ship (4-Stars)\nFury-class Interceptor (4-stars)\nMark VI Interceptor (4-stars)\nTIE Dagger (4-stars)\nB-28 Extinction-class Bomber (4-stars)\nScimitar (4-stars)\nSith Fighter (4-stars)\nEbon Hawk (4-stars)\n\n\nTier 2\nRewards: 10 Leviathan Shards\n- Battle against Grand Moff Tarkin and the Executrix\nPlayable once\n\nANY Capital Ship (5-Stars)\nFury-class Interceptor (5-stars)\nMark VI Interceptor (5-stars)\nTIE Dagger (5-stars)\nB-28 Extinction-class Bomber (5-stars)\nScimitar (5-stars)\nSith Fighter (5-stars)\nEbon Hawk (5-stars)\n\n\nTier 3\nRewards: 20 Leviathan Shards\n- Battle against General Grievous and the Malevolence\nPlayable once\n\nANY Capital Ship (6-Stars)\nFury-class Interceptor (6-stars)\nMark VI Interceptor (6-stars)\nTIE Dagger (6-stars)\nB-28 Extinction-class Bomber (6-stars)\nScimitar (6-stars)\nSith Fighter (6-stars)\nEbon Hawk (6-stars)\n\n\nTier 4\nRewards: 40 Leviathan Shards\n- Battle against Admiral Piett and the Executor\nPlayable once\n\nFury-class Interceptor (7-stars)\nMark VI Interceptor (7-stars)\nTIE Dagger (7-stars)\nB-28 Extinction-class Bomber (7-stars)\nScimitar (7-stars)\nSith Fighter (7-stars)\nEbon Hawk (7-stars)\n\n\nBonus Tier\nRewards: 10 Leviathan Shards\n- Battle against Admiral Raddus and the Profundity\nPlayable for free once per event. Replayable 19 times at 999 crystals each. \n\nANY Capital Ship (7-Stars)\nFury-class Interceptor (7-Stars)\nMark VI Interceptor (7-Stars)\nTIE Dagger (7-Stars)\nB-28 Extinction-class Bomber (7-Stars)\nScimitar (7-Stars)\nSith Fighter (7-Stars)\nEbon Hawk (7-Stars)",
       "url": "https://swgohevents.com/event/leviathan",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "8e20f881ec17746dc4bade2c777eb1a6",
+      "title": "Dathomir Omega Battle - Omega Battles",
+      "start_date": "2026-12-21",
+      "end_date": "2026-12-21",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "OMEGA BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/dathomir-omega-battles\n\nRequires: Jedi & Tusken Characters",
+      "url": "https://swgohevents.com/event/dathomir-omega-battles",
       "status": "CONFIRMED"
     }
   ]
