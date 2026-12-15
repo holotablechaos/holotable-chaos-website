@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "current_episode": 25,
+  "current_episode": 26,
   "questions": [
     {
       "episode": 3,
@@ -139,6 +139,12 @@
       "episode_title": "State of the Game | December 2026",
       "text": "What's one thing you'd change about SWGoH right now, and one thing you'd never want changed?",
       "published_at": "2026-12-07T22:00:00Z"
+    },
+    {
+      "episode": 26,
+      "episode_title": "Two GL Lifters in One Year?! | Bib Fortuna Kit Breakdown",
+      "text": "What other teams deserve a Conquest lifter in the near future?",
+      "published_at": "2026-12-15T01:00:00Z"
     }
   ]
 }
