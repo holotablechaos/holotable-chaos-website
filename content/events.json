@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-15T02:44:27Z",
+  "last_successful_refresh": "2026-12-15T07:46:25Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "985d2174839c2c73aeff135d96a8326d",
+      "uid": "8c5b98aae52f93ba70322fa114669cae",
       "title": "Discarded Doctrine - Journey Guide Fleet Mastery",
       "start_date": "2026-12-15",
       "end_date": "2026-12-15",
@@ -19,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "e02e8d291e488944e108616d5ec763a0",
+      "uid": "9d3ca6a0ff2f81eeb60c99cc31782918",
       "title": "Smuggler's Run II - Resource Event",
       "start_date": "2026-12-16",
       "end_date": "2026-12-16",
@@ -33,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "e4ec09d0fb32aa2fbe9e68a67e7ed9a1",
+      "uid": "383c96b5bade88708792e995b361a12b",
       "title": "Defense of Dathomir - Heroic Battle",
       "start_date": "2026-12-17",
       "end_date": "2026-12-17",
@@ -47,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "a791c66fe746fe1e2915e72c08263a3a",
+      "uid": "a36126a6894f34f0f31aeabbdf7cfafe",
       "title": "Hoth Omega Battle - Omega Battles",
       "start_date": "2026-12-18",
       "end_date": "2026-12-18",
@@ -61,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "2896187462b9a29e79e0f48991781eec",
+      "uid": "4a78f620dd1537c6dc0f25c09bcbebb4",
       "title": "Smuggler's Run III - Resource Event",
       "start_date": "2026-12-18",
       "end_date": "2026-12-18",
@@ -75,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "bdd9e5396c613e83785b7812f28ba611",
+      "uid": "87ec9b03f40e463fa6f363eb306d7b18",
       "title": "Military Might - Assault Battles",
       "start_date": "2026-12-19",
       "end_date": "2026-12-19",
@@ -89,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "e1d840927a293db7801c4f823a2c9c55",
+      "uid": "a1611bb63991e901744f53a9cf563edb",
       "title": "Dark Sovereign - Journey Guide Fleet Mastery",
       "start_date": "2026-12-20",
       "end_date": "2026-12-20",
@@ -103,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "ea6d7a91f70fc8fb2b0698865141f4b2",
+      "uid": "6c99128121d148c7be3100f56195db7f",
       "title": "Dathomir Omega Battle - Omega Battles",
       "start_date": "2026-12-21",
       "end_date": "2026-12-21",
@@ -117,7 +117,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "b6e2692ff9c4b25eeee5158a5ba713cd",
+      "uid": "26e81cb96287d674433d3b6a9c389054",
       "title": "Rebel Roundup - Assault Battles",
       "start_date": "2026-12-23",
       "end_date": "2026-12-23",
