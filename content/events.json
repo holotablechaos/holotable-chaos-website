@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-16T04:47:03Z",
+  "last_successful_refresh": "2026-12-16T19:57:41Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "6d65f22b4a05d655783764cd4a225059",
+      "uid": "69728ea24166932c17120b0b3cf1324f",
       "title": "Smuggler's Run II - Resource Event",
       "start_date": "2026-12-16",
       "end_date": "2026-12-16",
@@ -19,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "82597d6162605d0a553f188823717daf",
+      "uid": "1969552bd7d3e623fdabae12ef479dfd",
       "title": "Defense of Dathomir - Heroic Battle",
       "start_date": "2026-12-17",
       "end_date": "2026-12-17",
@@ -33,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "367691fe37cd8f5322107517bc464f39",
+      "uid": "623ecc23f147aadec98e98544eefbbe7",
       "title": "Hoth Omega Battle - Omega Battles",
       "start_date": "2026-12-18",
       "end_date": "2026-12-18",
@@ -47,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "e54b7f42017f36f1725ab58f5650f56c",
+      "uid": "d47df91541e23c0d5f89479a320696f0",
       "title": "Smuggler's Run III - Resource Event",
       "start_date": "2026-12-18",
       "end_date": "2026-12-18",
@@ -61,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "e80d61ec685ab0940d464188c07af5d9",
+      "uid": "65444fb76580df6f29a9301577bb733b",
       "title": "Military Might - Assault Battles",
       "start_date": "2026-12-19",
       "end_date": "2026-12-19",
@@ -75,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "721b789505751b71a89e67cdb56c9b6e",
+      "uid": "e18fd2bc7e47684c148ff45084afd0e0",
       "title": "Dark Sovereign - Journey Guide Fleet Mastery",
       "start_date": "2026-12-20",
       "end_date": "2026-12-20",
@@ -89,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "0bf4ba8943fd52bfd789fb487ef8f96f",
+      "uid": "ffc2c7cb8195ac47fb192f667d98eecf",
       "title": "Dathomir Omega Battle - Omega Battles",
       "start_date": "2026-12-21",
       "end_date": "2026-12-21",
@@ -103,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "22bda8aabcfec6f0240e2e8344d74c20",
+      "uid": "3c4c582d1886a2e3a87748df0c19811b",
       "title": "Rebel Roundup - Assault Battles",
       "start_date": "2026-12-23",
       "end_date": "2026-12-23",
@@ -114,6 +114,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/rebel-roundup\n\nRequires Bounty Hunters or Imperial Troopers",
       "url": "https://swgohevents.com/event/rebel-roundup",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "2a67b91851d79a013c452da33552d674",
+      "title": "Ghosts of Dathomir - Heroic Battle",
+      "start_date": "2026-12-25",
+      "end_date": "2026-12-25",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "HEROIC BATTLE",
+      "reward": "",
+      "description": "https://swgohevents.com/event/ghosts-dathomir\n\nRequires: Any Characters. Level 20",
+      "url": "https://swgohevents.com/event/ghosts-dathomir",
       "status": "CONFIRMED"
     }
   ]
