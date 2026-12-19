@@ -1,39 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-18T16:22:44Z",
+  "last_successful_refresh": "2026-12-19T15:30:13Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "771b8c97d7ecf90c0fe98a464f95cf6b",
-      "title": "Hoth Omega Battle - Omega Battles",
-      "start_date": "2026-12-18",
-      "end_date": "2026-12-18",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "OMEGA BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/hoth-omega-battles\n\nRequires: First Order & Scoundrels",
-      "url": "https://swgohevents.com/event/hoth-omega-battles",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "94179ba6cc73429da71ca4e8caaa29f1",
-      "title": "Smuggler's Run III - Resource Event",
-      "start_date": "2026-12-18",
-      "end_date": "2026-12-18",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "RESOURCE EVENT",
-      "reward": "",
-      "description": "https://swgohevents.com/event/smugglers-run-iii",
-      "url": "https://swgohevents.com/event/smugglers-run-iii",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "c291695352a233628378b4bfa69caa41",
+      "uid": "d123cd5b6f94b3da02443152be022b8d",
       "title": "Military Might - Assault Battles",
       "start_date": "2026-12-19",
       "end_date": "2026-12-19",
@@ -47,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "e54a8bff6cce9f75ceb5d231611b3abe",
+      "uid": "a65f0ea3be7dace0a678c845a9d6afaa",
       "title": "Dark Sovereign - Journey Guide Fleet Mastery",
       "start_date": "2026-12-20",
       "end_date": "2026-12-20",
@@ -61,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "9bd5874ee4d365a0afd2d6a5584c3d8a",
+      "uid": "6511323379a22a42683b6b2c23f16ac3",
       "title": "Dathomir Omega Battle - Omega Battles",
       "start_date": "2026-12-21",
       "end_date": "2026-12-21",
@@ -75,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "fb87a5ee5593c781b27095fd1ab9394c",
+      "uid": "02ad92225955e591f01298e1ec8ff37d",
       "title": "Smuggler's Run - Resource Event",
       "start_date": "2026-12-21",
       "end_date": "2026-12-21",
@@ -89,7 +61,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "d7088b769fb308b7d7565a055b4c1fb2",
+      "uid": "b822d40bb8f4cdd20178cb8cc99a3b03",
+      "title": "Training Droid Smuggling - Resource Event",
+      "start_date": "2026-12-22",
+      "end_date": "2026-12-22",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/training-droid-smuggling",
+      "url": "https://swgohevents.com/event/training-droid-smuggling",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "fabd679015f05ee6f694c4f764761f1f",
       "title": "Rebel Roundup - Assault Battles",
       "start_date": "2026-12-23",
       "end_date": "2026-12-23",
@@ -103,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "addbf4da1ad9d8fd5301ea64ab7c1f63",
+      "uid": "7fc93acf424f9de53a64d43759533a68",
       "title": "Ghosts of Dathomir - Heroic Battle",
       "start_date": "2026-12-25",
       "end_date": "2026-12-25",
@@ -117,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "1e956887318d10a5e7f82677589dafe5",
+      "uid": "56ef7e5ec5de0615527677784016b4fd",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-26",
       "end_date": "2026-12-26",
@@ -128,6 +114,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/ground-war\n\nRequires Jedi, Ewoks, or Ugnaught",
       "url": "https://swgohevents.com/event/ground-war",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "75be490282c11af396c01f843310eb30",
+      "title": "Galactic Bounties I - Special Event",
+      "start_date": "2026-12-27",
+      "end_date": "2026-12-27",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "SPECIAL EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/galactic-bounties",
+      "url": "https://swgohevents.com/event/galactic-bounties",
       "status": "CONFIRMED"
     }
   ]
