@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-19T15:30:13Z",
+  "last_successful_refresh": "2026-12-20T15:43:24Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "d123cd5b6f94b3da02443152be022b8d",
-      "title": "Military Might - Assault Battles",
-      "start_date": "2026-12-19",
-      "end_date": "2026-12-19",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "ASSAULT BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/military-might\n\nRequires Rebels or Clones",
-      "url": "https://swgohevents.com/event/military-might",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "a65f0ea3be7dace0a678c845a9d6afaa",
+      "uid": "70a703b38cfb415ca9cea139ea947f2b",
       "title": "Dark Sovereign - Journey Guide Fleet Mastery",
       "start_date": "2026-12-20",
       "end_date": "2026-12-20",
@@ -33,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "6511323379a22a42683b6b2c23f16ac3",
+      "uid": "4e2b61849d36c49499811b48efe9258c",
       "title": "Dathomir Omega Battle - Omega Battles",
       "start_date": "2026-12-21",
       "end_date": "2026-12-21",
@@ -47,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "02ad92225955e591f01298e1ec8ff37d",
+      "uid": "15606b4506613bcb3de330fc58ef305d",
       "title": "Smuggler's Run - Resource Event",
       "start_date": "2026-12-21",
       "end_date": "2026-12-21",
@@ -61,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "b822d40bb8f4cdd20178cb8cc99a3b03",
+      "uid": "fcfeb17fa93ae73f761dc84ce25c0a42",
       "title": "Training Droid Smuggling - Resource Event",
       "start_date": "2026-12-22",
       "end_date": "2026-12-22",
@@ -75,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "fabd679015f05ee6f694c4f764761f1f",
+      "uid": "3dd7e29e5d80598e0bd7e3a3f9b7ef05",
       "title": "Rebel Roundup - Assault Battles",
       "start_date": "2026-12-23",
       "end_date": "2026-12-23",
@@ -89,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "7fc93acf424f9de53a64d43759533a68",
+      "uid": "6a8f0e6b0ffca749d4714f8c1714eb4c",
       "title": "Ghosts of Dathomir - Heroic Battle",
       "start_date": "2026-12-25",
       "end_date": "2026-12-25",
@@ -103,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "56ef7e5ec5de0615527677784016b4fd",
+      "uid": "5db43a6b736c53fde8eb15eaf1d2e130",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-26",
       "end_date": "2026-12-26",
@@ -117,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "75be490282c11af396c01f843310eb30",
+      "uid": "9e5cbacefca24173af66be04daeb13e2",
       "title": "Galactic Bounties I - Special Event",
       "start_date": "2026-12-27",
       "end_date": "2026-12-27",
@@ -128,6 +114,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/galactic-bounties",
       "url": "https://swgohevents.com/event/galactic-bounties",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "87250809641c1808d5aead5d592f2951",
+      "title": "Endor Omega Battle - Omega Battles",
+      "start_date": "2026-12-28",
+      "end_date": "2026-12-28",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "OMEGA BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/endor-omega-battles\n\nRequires: Sith & Droids",
+      "url": "https://swgohevents.com/event/endor-omega-battles",
       "status": "CONFIRMED"
     }
   ]
