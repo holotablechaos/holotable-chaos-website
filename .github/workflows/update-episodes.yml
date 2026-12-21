@@ -2,6 +2,10 @@ name: Update Podcast Episodes
 
 # Imports new Buzzsprout episodes, then rebuilds the Question of the Week from
 # their show notes. Both steps are no-ops when nothing new has been published.
+# A feed item the sync holds back (see scripts/README.md) does not stop the rest:
+# everything else is committed and deployed, then the last step fails and lists
+# each NEWLY held item, so the failure email names it. The archive remembers held
+# items, so later runs list them as "still held" and stay green.
 
 on:
   schedule:
@@ -25,13 +29,16 @@ jobs:
         with:
           ref: main
 
-      - name: Test the RSS importer and Question of the Week builder
+      - name: Test the RSS importer, its safeguards, the Question of the Week builder and comment dates
         run: |
           python3 -m unittest discover -s scripts/tests -p test_sync_buzzsprout.py -v
+          python3 -m unittest discover -s scripts/tests -p test_episode_safeguards.py -v
           python3 -m unittest discover -s scripts/tests -p test_build_qotw.py -v
+          python3 -m unittest discover -s scripts/tests -p test_render_comment_snapshots.py -v
 
       - name: Import new Buzzsprout episodes
-        run: python3 scripts/sync_buzzsprout.py
+        id: sync
+        run: python3 scripts/sync_buzzsprout.py --held-report "$RUNNER_TEMP/held-episodes.md"
 
       - name: Rotate the Question of the Week
         run: python3 scripts/build_qotw.py
@@ -62,3 +69,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      - name: Fail when feed items were newly held back
+        if: always() && steps.sync.outputs.held != '' && steps.sync.outputs.held != '0'
+        env:
+          HELD: ${{ steps.sync.outputs.held }}
+        run: |
+          {
+            echo "### Newly held feed items: $HELD"
+            echo
+            echo "Everything else in the feed was applied. These were not (title | guid | feed number | published | reason)."
+            echo "They are remembered, so later runs list them as still held and stay green."
+            echo
+            cat "$RUNNER_TEMP/held-episodes.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r line; do line="${line#- }"; echo "::error title=Held feed item::${line//%/%25}"; done < "$RUNNER_TEMP/held-episodes.md"
+          echo "$HELD feed item(s) were newly held back; see the run summary." >&2
+          exit 1

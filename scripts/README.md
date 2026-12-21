@@ -26,11 +26,17 @@ python -m unittest discover -s scripts/tests -v
 
 ## Archive protections
 
-- The JSON catalog is the permanent inventory. Items missing from a later RSS response are retained.
-- Existing episodes are seeded as manually maintained records. The importer uses RSS GUIDs and a title/episode match to associate feed metadata with them, and only fills fields that are blank.
-- Existing episode pages are never regenerated or overwritten. New episode pages use the same navigation, audio player, playback-progress script, and shared styles.
-- Repeated runs deduplicate by GUID. Existing pages outside the catalog cause a safe stop instead of being overwritten.
+- The JSON catalog is the permanent inventory. Items missing from a later RSS response are retained: a page or catalog entry is never deleted or rewritten because the feed lacks that episode.
+- **Matching.** A feed item is an existing episode when its GUID (or an `alternate_guids` entry) is known; or its title (without "Episode N:", case, "&"/"and" and punctuation) and number agree; or the feed gives a number the archive has and the titles are alike (a reupload that changes a separator or fixes a typo). The new GUID is then stored as an alternate GUID, so it matches by GUID from then on. The episode keeps its number and URL.
+- **Numbers.** A new episode must be newer than the newest archived one. If the feed numbers it (`<itunes:episode>`), that number must be the next one (newest + 1); any other number is held, never filed under a number of the sync's choosing. A new item with no feed number gets the next number. A number only mentioned in the title is not the feed's number.
+- **Held back.** An item that matches nothing and is not newer than the newest archived episode (almost always an old episode reuploaded under a changed title), and a new item whose feed number is not the next one (a gap, or a number another title has), are held. The rest of the feed still applies and is published; then the workflow's last step fails and lists each newly held item (title, guid, feed number, date, reason), so GitHub's failure email names it. The archive remembers each held item (`held_items`: guid and reason), so later runs list it under "still held" in the run summary and stay green. An item that is fixed (on Buzzsprout, or by adding its GUID to the right episode's `alternate_guids` in `content/episodes.json`) or leaves the feed is forgotten. The remembered feed size (`feed_state`) counts applied items only, so a held item leaving the feed is not a smaller feed.
+- **Titles.** A matched episode's title that changes beyond case, "&"/"and", punctuation or spaces keeps the stored title and is listed as a warning in the run summary. It never fails the run.
+- **Partial or reordered feeds.** The archive remembers the last feed it applied (`feed_state`). A feed with fewer episodes than that, or whose newest episode is older than the newest archived one, is refused with the reason in the run summary and nothing is changed. A feed that only grows, in any order, is fine. After a deliberate deletion on Buzzsprout run `python scripts/sync_buzzsprout.py --accept-smaller-feed`.
+- **Updates.** Empty fields are filled; a known publish time, length, audio source, link or artwork is never replaced, and an empty feed value never empties one. Every matched episode follows the feed's description and summary, and its page is rebuilt when they change (a hand-written page keeps its layout and local audio; its title, description and date follow the archive). A title follows the feed only when the two differ just in case, "&"/"and", punctuation or spaces; any other title change is held (the stored title stays) and listed in the run summary. An episode's number and URL never change.
+- **Question of the Week wording.** Once the site has published a question taken from show notes, new show notes never change it: `build_qotw.py` keeps the published text and lists the episode with the old and new wording. To change it on purpose, add a `content/qotw.json` entry.
+- **Dates** on episode pages are the calendar day in `America/New_York` from the tz database ("May 16, 2026" for a release at 03:00 UTC on May 17), never a fixed offset. The page's `datetime` attribute and the episode list the badges read keep the full UTC time.
 - Network, XML, archive, and marker validation happens before output changes; files are replaced atomically one at a time.
+- `scripts/build_qotw.py` also only moves forward: it refuses to open the question of an older episode than the one showing now (see "retired_episodes" in `content/qotw.json`, or `--allow-retreat`).
 
 The command is hosting independent. After the repository and hosting provider are chosen, a scheduled job can run this command and pass the resulting static-file changes through the selected site's normal review and publishing process. No schedule or deployment workflow is enabled in this project.
 
@@ -57,7 +63,7 @@ Then rebuild and check the result:
 python scripts/build_qotw.py
 ```
 
-The importer only fills in show notes the first time it sees an episode, so editing a description in Buzzsprout after the episode was imported won't reach the site. Use a `content/qotw.json` entry in that case.
+Imported episodes follow the feed's show notes, so editing a description in Buzzsprout reaches the site at the next sync. Use a `content/qotw.json` entry to fix a question's wording by hand.
 
 If the newest episode has no question, the site keeps showing the previous question, the build prints a warning, and the workflow adds that warning to its run summary. The deploy still runs. Episodes with no question on record are listed at the bottom of the archive.
 

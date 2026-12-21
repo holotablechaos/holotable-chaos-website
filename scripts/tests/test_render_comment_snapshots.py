@@ -100,6 +100,47 @@ class ApplyTests(unittest.TestCase):
         self.assertTrue(key.startswith("sb_publishable_"))
 
 
+class DateTests(unittest.TestCase):
+    """Comment dates are the Eastern calendar day, like the episode pages (the same cases as their tests)."""
+
+    def test_a_late_evening_eastern_comment_is_that_day(self):
+        self.assertEqual(rcs._when("2026-05-17T03:00:00Z"), "May 16, 2026")                # 23:00 EDT
+
+    def test_winter_evening_comment_shows_its_own_eastern_date(self):
+        self.assertEqual(rcs._when("2026-12-15T01:00:00Z"), "Dec 14, 2026")                # 20:00 EST
+        self.assertEqual(rcs._when("2026-11-24T01:00:00+00:00"), "Nov 23, 2026")
+
+    def test_summer_evening_comment_uses_daylight_time(self):
+        self.assertEqual(rcs._when("2026-07-14T01:00:00Z"), "Jul 13, 2026")                # 21:00 EDT
+        self.assertEqual(rcs._when("2026-07-14T03:59:59Z"), "Jul 13, 2026")                # 23:59:59 EDT
+        self.assertEqual(rcs._when("2026-07-14T04:00:00Z"), "Jul 14, 2026")                # 00:00:00 EDT
+
+    def test_the_november_1_2026_change_from_edt_to_est(self):
+        self.assertEqual(rcs._when("2026-11-01T03:59:59Z"), "Oct 31, 2026")                # 23:59:59 EDT
+        self.assertEqual(rcs._when("2026-11-01T04:00:00Z"), "Nov 1, 2026")                 # 00:00:00 EDT
+        self.assertEqual(rcs._when("2026-11-01T05:59:59Z"), "Nov 1, 2026")                 # 01:59:59 EDT
+        self.assertEqual(rcs._when("2026-11-01T06:00:00Z"), "Nov 1, 2026")                 # 01:00:00 EST
+        self.assertEqual(rcs._when("2026-11-02T04:59:59Z"), "Nov 1, 2026")                 # 23:59:59 EST
+        self.assertEqual(rcs._when("2026-11-02T05:00:00Z"), "Nov 2, 2026")                 # 00:00:00 EST
+
+    def test_just_after_midnight_eastern_shows_that_day(self):
+        self.assertEqual(rcs._when("2026-12-15T05:00:30Z"), "Dec 15, 2026")                # 00:00:30 EST
+        self.assertEqual(rcs._when("2026-12-15T04:59:59Z"), "Dec 14, 2026")                # 23:59:59 EST
+
+    def test_the_database_microsecond_format_is_read(self):
+        self.assertEqual(rcs._when("2026-12-06T05:22:30.884501+00:00"), "Dec 6, 2026")     # 00:22 EST
+
+    def test_missing_or_unreadable_times_show_no_date(self):
+        self.assertEqual(rcs._when(None), "")
+        self.assertEqual(rcs._when(""), "")
+        self.assertEqual(rcs._when("not a date"), "")
+
+    def test_the_datetime_attribute_keeps_the_stored_utc_time(self):
+        page = rcs.render_episode({"comments": [{**comment("1", "Late one"), "created_at": "2026-12-15T01:00:00+00:00"}]},
+                                  "2026-12-15T02:00:00+00:00")
+        self.assertIn('<time datetime="2026-12-15T01:00:00+00:00">Dec 14, 2026</time>', page)
+
+
 class EpisodePagesTests(unittest.TestCase):
     def test_every_episode_page_has_one_comments_block(self):
         root = Path(__file__).resolve().parents[2]

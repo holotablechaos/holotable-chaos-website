@@ -18,7 +18,8 @@ import tempfile
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import timezone
+from datetime import datetime, timezone
+from difflib import SequenceMatcher
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,8 @@ PODCAST_INDEX = ROOT / "podcast" / "index.html"
 EPISODES_DIR = ROOT / "podcast" / "episodes"
 HOME_INDEX = ROOT / "index.html"
 FEED_URL = "https://rss.buzzsprout.com/2606659.rss"
+DISPLAY_TIMEZONE = "America/New_York"  # episode dates are shown in Eastern time (EST or EDT, from the tz database)
+SIMILAR_TITLE = 0.85  # how alike two titles must be (after normalising) to be the same episode
 MANAGED_START = "<!-- BUZZSPROUT_IMPORTS_START -->"
 MANAGED_END = "<!-- BUZZSPROUT_IMPORTS_END -->"
 HOME_LATEST_START = "<!-- LATEST_EPISODE_HOME_START -->"
@@ -91,6 +94,12 @@ def parse_date(value: str) -> str | None:
         return None
 
 
+def feed_episode_number(item: ET.Element) -> int | None:
+    """The number the feed itself gives (<itunes:episode>), or None. A number in the title text is not one."""
+    number = child_text(item, "itunes:episode")
+    return int(number) if number.isdigit() and int(number) > 0 else None
+
+
 def episode_number(item: ET.Element, title: str) -> int | None:
     number = child_text(item, "itunes:episode")
     if number.isdigit() and int(number) > 0:
@@ -134,6 +143,7 @@ def parse_feed(xml_bytes: bytes) -> list[dict[str, Any]]:
             {
                 "guid": guid,
                 "episode_number": episode_number(item, title),
+                "feed_number": feed_episode_number(item),
                 "title": plain_text(title),
                 "description": plain_text(description),
                 "published_at": parse_date(child_text(item, "pubDate")),
@@ -225,29 +235,131 @@ def _is_unwanted_episode(episode: dict[str, Any]) -> bool:
     return bool(UNWANTED_TITLE_PREFIX.match(str(episode.get("title") or "")))
 
 
-def _find_match(episodes: list[dict[str, Any]], item: dict[str, Any]) -> dict[str, Any] | None:
+def title_key(value: str) -> str:
+    """A title with its "Episode N:" prefix, case, "&"/"and" and punctuation removed, for comparing titles."""
+    value = re.sub(r"^(?:episode|ep\.?)\s*\d+\s*[:—–-]?\s*", "", str(value or ""), flags=re.IGNORECASE)
+    value = value.replace("&", " and ")
+    return re.sub(r"[^a-z0-9]+", "", value.lower())
+
+
+def title_variant_key(value: str) -> str:
+    """A title with only case, "&"/"and", punctuation and spaces taken out. Two titles with the same key differ
+    only in those, so the feed's spelling may replace the stored one. (Unlike title_key, an "Episode N:" prefix
+    or any other wording counts as a real difference.)"""
+    return re.sub(r"[^a-z0-9]+", "", str(value or "").lower().replace("&", " and "))
+
+
+def _similar_titles(first: str, second: str) -> bool:
+    a, b = title_key(first), title_key(second)
+    return bool(a and b) and (a == b or SequenceMatcher(None, a, b).ratio() >= SIMILAR_TITLE)
+
+
+def _match_item(episodes: list[dict[str, Any]], item: dict[str, Any]) -> dict[str, Any] | None:
+    """The archived episode a feed item is, or None when it is a new episode.
+
+    1. Its guid (or an alternate guid) is already an episode's.
+    2. Same title and the same number (or the feed gave no number): however the guid changed.
+    3. The feed gives a number the archive already has, and the titles are alike (a reupload that writes
+       "&" for "and", changes a separator or fixes a typo): the same episode. Titles that are not alike are
+       NOT matched: the old episode keeps its number and title, and the item is treated as a new one.
+    A title alone, with a different number, is never a match.
+    """
     guid = item["guid"]
     number = item.get("episode_number")
-    def title_key(value: str) -> str:
-        value = re.sub(r"^(?:episode|ep\.?)\s*\d+\s*[:—–-]?\s*", "", value, flags=re.IGNORECASE)
-        return re.sub(r"[^a-z0-9]+", "", value.lower())
-
-    current_title_key = title_key(item["title"])
     for episode in episodes:
         if guid == episode.get("guid") or guid in episode.get("alternate_guids", []):
             return episode
-    # Pre-GUID catalog entries and feed records from a republished item can
-    # still be associated by matching number and title, never by number alone.
+    key = title_key(item["title"])
     for episode in episodes:
-        existing_title = title_key(episode.get("title", ""))
-        same_title = current_title_key and current_title_key == existing_title
-        same_number = number and episode.get("episode_number") == number
-        if same_title and (same_number or not number):
+        same_title = bool(key) and key == title_key(episode.get("title", ""))
+        if same_title and (not number or episode.get("episode_number") == number):
             return episode
+    if number:
+        same_number = next((e for e in episodes if e.get("episode_number") == number), None)
+        if same_number is not None and _similar_titles(item["title"], same_number.get("title", "")):
+            return same_number
     return None
 
 
-def merge_items(archive: dict[str, Any], feed_items: list[dict[str, Any]]) -> tuple[dict[str, Any], list[dict[str, Any]], int]:
+def _find_match(episodes: list[dict[str, Any]], item: dict[str, Any]) -> dict[str, Any] | None:
+    return _match_item(episodes, item)
+
+
+def newest_published(episodes: list[dict[str, Any]]) -> str | None:
+    dates = [str(e["published_at"]) for e in episodes if e.get("published_at")]
+    return max(dates) if dates else None
+
+
+def _refresh_from_feed(match: dict[str, Any], item: dict[str, Any], warnings: list[str] | None = None,
+                       held: list[dict[str, Any]] | None = None) -> int:
+    """Bring an archived episode up to date with the feed item it matched; returns how many fields changed.
+
+    Empty fields are filled, never the other way round: a value the feed leaves out never empties one we
+    have, and a known publish time, length, audio source, link or artwork is never replaced (badges and the
+    local MP3s depend on them). The description and its summary follow the feed for every matched episode,
+    so new show notes reach the site (and the page is rebuilt); an empty feed value changes nothing.
+    The title follows the feed only when the two differ just in case, "&"/"and", punctuation or spaces.
+    Any other title change is held: the stored title stays and the difference goes to `warnings`.
+    The episode's number and URL never change here.
+    """
+    changed = 0
+    guid = item["guid"]
+    if guid != match.get("guid") and guid not in match.setdefault("alternate_guids", []):
+        match["alternate_guids"].append(guid)
+        changed += 1
+    for field in ("published_at", "audio_url", "audio_type", "duration", "link", "artwork_url"):
+        if not match.get(field) and item.get(field):
+            match[field] = item[field]
+            changed += 1
+    description = item.get("description") or ""
+    if description and description != match.get("description"):
+        match["description"] = description
+        match["summary"] = _clean_summary(description)
+        changed += 1
+    title = item.get("title") or ""
+    if title and title != match.get("title"):
+        if title_variant_key(title) == title_variant_key(match.get("title", "")):
+            match["title"] = title
+            changed += 1
+        elif warnings is not None:
+            # Kept and reported in the run summary; not a held item, so it never fails the run.
+            warnings.append(
+                f"Title held for Episode {match.get('episode_number')}: the site keeps \"{match.get('title')}\"; the feed "
+                f"now says \"{title}\" ({guid}). Titles only follow the feed when they differ in case, \"&\"/\"and\", "
+                "punctuation or spaces. To use the new title, change it in content/episodes.json.")
+    return changed
+
+
+def _hold(held: list[dict[str, Any]] | None, warnings: list[str] | None, item: dict[str, Any], code: str, reason: str,
+          message: str) -> None:
+    """Record a feed item (or a change from it) that was NOT applied. Held items fail the workflow run at its end,
+    after the rest of the feed has been applied and published, so they are seen."""
+    record = {"title": item.get("title") or "", "guid": item.get("guid") or "", "number": item.get("feed_number"),
+              "published_at": item.get("published_at"), "code": code, "reason": reason}
+    if held is not None:
+        held.append(record)
+    if warnings is not None:
+        warnings.append(message)
+
+
+def describe_held(record: dict[str, Any]) -> str:
+    """One line for the run summary: title, guid, feed number, date (UTC and Eastern day) and reason."""
+    number = record.get("number")
+    published = record.get("published_at")
+    when = f"{published} (Eastern: {episode_display_date(published)})" if published else "no date"
+    return (f"\"{record.get('title')}\" | guid {record.get('guid')} | feed number {number if number else 'none'} | "
+            f"published {when} | {record.get('reason')}")
+
+
+def merge_items(archive: dict[str, Any], feed_items: list[dict[str, Any]],
+                warnings: list[str] | None = None,
+                held: list[dict[str, Any]] | None = None) -> tuple[dict[str, Any], list[dict[str, Any]], int]:
+    """Merge feed items into the permanent archive. Episodes are never removed because the feed lacks them.
+
+    Anything notable that is NOT applied is appended to `warnings` (the run summary shows it), and each held
+    item to `held` (the workflow ends with a failing step that lists them). Everything else still applies.
+    """
+    warnings = warnings if warnings is not None else []
     excluded_guids = {
         item["guid"] for item in feed_items if _is_unwanted_episode(item) and item.get("guid")
     }
@@ -259,16 +371,10 @@ def merge_items(archive: dict[str, Any], feed_items: list[dict[str, Any]]) -> tu
             or (episode.get("source") == "buzzsprout" and _is_unwanted_episode(episode))
         )
     ]
-    by_guid: dict[str, dict[str, Any]] = {}
-    for episode in episodes:
-        if episode.get("guid"):
-            by_guid[episode["guid"]] = episode
-        for alias in episode.get("alternate_guids", []):
-            by_guid[alias] = episode
-
     additions: list[dict[str, Any]] = []
     updated = 0
     max_number = max((int(entry.get("episode_number", 0)) for entry in episodes), default=0)
+    newest_known = newest_published(episodes)
     seen_in_feed: set[str] = set()
     ordered = sorted(
         feed_items,
@@ -281,20 +387,37 @@ def merge_items(archive: dict[str, Any], feed_items: list[dict[str, Any]]) -> tu
         if guid in seen_in_feed:
             continue
         seen_in_feed.add(guid)
-        match = _find_match(episodes, item)
+        match = _match_item(episodes, item)
         if match:
-            if guid != match.get("guid") and guid not in match.setdefault("alternate_guids", []):
-                match["alternate_guids"].append(guid)
-                updated += 1
-            for field in ("published_at", "description", "audio_url", "audio_type", "duration", "link", "artwork_url"):
-                if not match.get(field) and item.get(field):
-                    match[field] = item[field]
-                    updated += 1
+            updated += _refresh_from_feed(match, item, warnings, held)
             continue
 
-        # Existing episodes are reconciled by stable GUID above. New records continue
-        # the permanent archive's numbering rather than inheriting feed position or
-        # a stale RSS episode number after a correction.
+        # Not an episode we know. A genuinely new episode is newer than everything archived. One that is
+        # not newer (older, or published at the very same time) is almost always an old episode reuploaded under
+        # a changed title, and archiving it would make a duplicate that could take the "latest episode" slot.
+        published = item.get("published_at")
+        if published and newest_known and published <= newest_known:
+            _hold(held, warnings, item, "not-newer",
+                  f"not newer than the newest archived episode ({newest_known}) and matches no archived episode",
+                  f"Held back, not archived: the feed item \"{item['title']}\" ({guid}) matches no archived episode "
+                  f"and was published {published}, which is not after the newest archived episode ({newest_known}). If it is an "
+                  "old episode reuploaded with a changed title, add its guid to that episode's alternate_guids in "
+                  "content/episodes.json; if it really is a new episode, say so and it can be imported by hand.")
+            continue
+        # A new episode the feed numbers (<itunes:episode>) must be the next number. Any other number (one
+        # already taken by a different title, or a gap) is held, never filed under a number of our choosing.
+        # A number only mentioned in the title ("What We Learned from Episode 15") is not the feed's number.
+        claimed = item.get("feed_number")
+        if claimed and claimed != max_number + 1:
+            other = next((e for e in episodes if e.get("episode_number") == claimed), None)
+            why = (f"feed number {claimed} is already Episode {claimed} \"{other.get('title')}\" and the titles are not alike"
+                   if other else f"feed number {claimed} is not the next episode number ({max_number + 1})")
+            _hold(held, warnings, item, "number-taken" if other else "number-not-next", why,
+                  f"Held back, not archived: the feed item \"{item['title']}\" ({guid}): {why}. Fix the number on "
+                  "Buzzsprout, or add the episode to content/episodes.json by hand.")
+            continue
+
+        # The next number: the feed's own number (already checked to be max+1), or max+1 when it gives none.
         max_number += 1
         assigned_number = max_number
         new_episode = {
@@ -314,7 +437,6 @@ def merge_items(archive: dict[str, Any], feed_items: list[dict[str, Any]]) -> tu
         }
         episodes.append(new_episode)
         additions.append(new_episode)
-        by_guid[guid] = new_episode
 
     archive["episodes"] = sorted(
         episodes,
@@ -491,7 +613,38 @@ def update_home(episodes: list[dict[str, Any]], path: Path = HOME_INDEX) -> bool
     return True
 
 
-def _episode_page(episode: dict[str, Any]) -> str:
+def episode_display_date(published_at: str | None) -> str:
+    """The publish date as shown on an episode page: the calendar day in Eastern time ("May 16, 2026").
+
+    Uses the tz database ("America/New_York"), never a fixed offset: Eastern is UTC-4 in summer and UTC-5
+    in winter. A release at 03:00 UTC on May 17 is 23:00 on May 16 in New York, so it shows May 16. An
+    unreadable or missing time gives "" (no date is shown); a missing tz database is an error, not a guess.
+    """
+    if not published_at:
+        return ""
+    try:
+        moment = datetime.fromisoformat(str(published_at).replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        local = moment.astimezone(ZoneInfo(DISPLAY_TIMEZONE))
+    except Exception as exc:  # no tz database: do not show a date that could be a day off
+        raise FeedError(f"The time zone database is unavailable, so episode dates cannot be shown in {DISPLAY_TIMEZONE}: {exc}") from exc
+    return f"{local:%b} {local.day}, {local.year}"
+
+
+def render_date_block(published_at: str | None) -> str:
+    """The "Published <date>" line: Eastern day as text, the full UTC timestamp kept in datetime=."""
+    text = episode_display_date(published_at)
+    if not text:
+        return ""
+    return f'<p class="episode-date">Published <time datetime="{html.escape(str(published_at), quote=True)}">{html.escape(text)}</time></p>'
+
+
+def _episode_page(episode: dict[str, Any], episodes: list[dict[str, Any]] | None = None) -> str:
     number = int(episode["episode_number"])
     title = episode.get("title") or f"Episode {number}"
     description = _episode_display_description(episode.get("description")) or "Listen to the latest Holotable Chaos episode."
@@ -511,15 +664,14 @@ def _episode_page(episode: dict[str, Any]) -> str:
         if audio_url
         else '<p class="episode-description">The audio link is not available in the feed metadata.</p>'
     )
-    published = episode.get("published_at")
-    date_block = f'<p class="episode-date">Published <time datetime="{html.escape(published, quote=True)}">{html.escape(published[:10])}</time></p>' if published else ""
+    date_block = render_date_block(episode.get("published_at"))
     external_link = episode.get("link", "")
     episode_link_block = (
         f'<p><a class="card-link" href="{html.escape(external_link, quote=True)}" target="_blank" rel="noopener noreferrer">View episode on Buzzsprout <span aria-hidden="true">↗</span></a></p>'
         if external_link.startswith(("https://", "http://"))
         else ""
     )
-    navigation_block = _episode_navigation(episode, [episode])
+    navigation_block = _episode_navigation(episode, episodes if episodes is not None else [episode])
     return f'''<!doctype html>
 <html lang="en">
   <head>
@@ -665,6 +817,65 @@ def _move_description_below_player(document: str, number: int) -> tuple[str, boo
     return without_description[:article_end] + notes + without_description[article_end:], True
 
 
+def update_episode_dates(episodes: list[dict[str, Any]], episodes_dir: Path = EPISODES_DIR) -> int:
+    """Make every page's "Published" line match the archive: the Eastern day, the UTC time in datetime=.
+
+    Replaces an existing line (pages built before dates were Eastern showed the UTC day) or adds one under
+    the title (the hand-written pages had none). Episodes with no publish time are left as they are.
+    """
+    changed = 0
+    for episode in episodes:
+        block = render_date_block(episode.get("published_at"))
+        path = episodes_dir / f"episode-{int(episode['episode_number'])}.html"
+        if not block or not path.is_file():
+            continue
+        current = path.read_text(encoding="utf-8")
+        pattern = re.compile(r'<p class="episode-date">.*?</p>', re.DOTALL)
+        if pattern.search(current):
+            updated = pattern.sub(lambda _m: block, current, count=1)
+        else:
+            marker = re.search(r'(<section class="page-intro"[^>]*>.*?</h1>)', current, re.DOTALL)
+            if not marker:
+                continue
+            updated = current[:marker.end()] + block + current[marker.end():]
+        if updated != current:
+            _write_atomic(path, updated)
+            changed += 1
+    return changed
+
+
+def refresh_episode_pages(episodes: list[dict[str, Any]], episodes_dir: Path = EPISODES_DIR) -> int:
+    """Bring existing pages up to date with the archive after a feed refresh.
+
+    Pages of imported (buzzsprout) episodes are generator output, so they are rebuilt whole when the archive
+    changed (comments, navigation and dates keep their markers). Hand-written pages are never rebuilt: only
+    the title, the meta description and an existing "Episode description" section follow the archive.
+    """
+    changed = 0
+    for episode in episodes:
+        number = int(episode["episode_number"])
+        path = episodes_dir / f"episode-{number}.html"
+        if not path.is_file():
+            continue
+        current = path.read_text(encoding="utf-8")
+        if episode.get("source") == "buzzsprout":
+            updated = _episode_page(episode, episodes)
+        else:
+            updated = current
+            title = html.escape(episode.get("title") or f"Episode {number}")
+            description = _episode_display_description(episode.get("description"))
+            updated = re.sub(r"(<section class=\"page-intro\"[^>]*>.*?<h1>).*?(</h1>)", lambda m: m.group(1) + title + m.group(2), updated, count=1, flags=re.DOTALL)
+            updated = re.sub(r"<title>.*?</title>", lambda m: f"<title>Episode {number} — {title} — Holotable Chaos</title>", updated, count=1, flags=re.DOTALL)
+            if description:
+                updated = re.sub(r'(<meta name="description" content=").*?(" />)', lambda m: m.group(1) + html.escape(description, quote=True) + m.group(2), updated, count=1, flags=re.DOTALL)
+                updated = re.sub(r'(<section class="episode-notes"[^>]*><h2[^>]*>.*?</h2>).*?(</section>)',
+                                 lambda m: f"{m.group(1)}<p>{html.escape(description)}</p>{m.group(2)}", updated, count=1, flags=re.DOTALL)
+        if updated != current:
+            _write_atomic(path, updated)
+            changed += 1
+    return changed
+
+
 def add_pages(additions: list[dict[str, Any]], episodes_dir: Path = EPISODES_DIR) -> int:
     created = 0
     for episode in additions:
@@ -678,12 +889,68 @@ def add_pages(additions: list[dict[str, Any]], episodes_dir: Path = EPISODES_DIR
     return created
 
 
+def remembered_held(archive: dict[str, Any]) -> set[tuple[str, str]]:
+    """The (guid, reason) of each item held on an earlier run, from the archive's "held_items"."""
+    entries = archive.get("held_items")
+    if not isinstance(entries, list):
+        return set()
+    return {(str(e.get("guid")), str(e.get("reason"))) for e in entries if isinstance(e, dict) and e.get("guid")}
+
+
+def check_feed_is_safe(archive: dict[str, Any], feed_items: list[dict[str, Any]]) -> dict[str, Any]:
+    """Refuse a partial or reordered feed before anything is merged; returns the state to remember.
+
+    The feed must not list fewer episodes than the last feed this sync applied (a feed that lost episodes,
+    for example mid-reupload or a bad response), and its newest episode must not be older than the newest
+    archived one. A feed that only grows, in any order, passes. Pass accept_smaller_feed to override.
+    """
+    usable = [item for item in feed_items if not _is_unwanted_episode(item)]
+    count = len({item["guid"] for item in usable})
+    dates = [item["published_at"] for item in usable if item.get("published_at")]
+    newest_feed = max(dates) if dates else None
+    state = archive.get("feed_state") if isinstance(archive.get("feed_state"), dict) else {}
+    known = state.get("items")
+    if isinstance(known, int) and count < known:
+        raise FeedError(
+            f"The feed lists {count} episodes but the last feed applied listed {known}. Refusing to apply a feed that "
+            "lost episodes (a partial or failed response, or episodes deleted on Buzzsprout); nothing was changed. "
+            "Run the sync by hand with --accept-smaller-feed once the smaller feed is intended."
+        )
+    newest_archived = newest_published(archive["episodes"])
+    if newest_feed and newest_archived and newest_feed < newest_archived:
+        raise FeedError(
+            f"The newest episode in the feed was published {newest_feed}, which is older than the newest archived "
+            f"episode ({newest_archived}). Refusing to apply it (the newest episode may be missing from the feed); "
+            "nothing was changed. Run the sync by hand with --accept-smaller-feed once that is intended."
+        )
+    return {"items": count, "newest_published_at": newest_feed}
+
+
 def sync(url: str = FEED_URL, feed_file: Path | None = None, archive_path: Path = ARCHIVE_PATH,
          index_path: Path = PODCAST_INDEX, episodes_dir: Path = EPISODES_DIR, dry_run: bool = False,
-         home_path: Path | None = None) -> dict[str, int]:
+         home_path: Path | None = None, accept_smaller_feed: bool = False) -> dict[str, Any]:
     feed_items = parse_feed(read_feed(url, feed_file))  # Validate the complete feed before loading/writing outputs.
     archive = read_archive(archive_path)
-    merged, additions, updated = merge_items(archive, feed_items)
+    try:
+        feed_state = check_feed_is_safe(archive, feed_items)
+    except FeedError:
+        if not accept_smaller_feed:
+            raise
+        usable = [item for item in feed_items if not _is_unwanted_episode(item)]
+        dates = [item["published_at"] for item in usable if item.get("published_at")]
+        feed_state = {"items": len({item["guid"] for item in usable}), "newest_published_at": max(dates) if dates else None}
+    warnings: list[str] = []
+    held: list[dict[str, Any]] = []
+    remembered = remembered_held(archive)
+    merged, additions, updated = merge_items(archive, feed_items, warnings, held)
+    # Each held item is remembered (guid and reason) so it fails the run only once: the run it is first held.
+    # Later runs list it as "still held" and stay green. One that is fixed or leaves the feed is forgotten.
+    new_held = [record for record in held if (record["guid"], record["code"]) not in remembered]
+    still_held = [record for record in held if (record["guid"], record["code"]) in remembered]
+    if held:
+        merged["held_items"] = [{"guid": record["guid"], "reason": record["code"]} for record in held]
+    else:
+        merged.pop("held_items", None)
     validate_index(index_path)
     if home_path is not None:
         validate_home(home_path)
@@ -700,34 +967,90 @@ def sync(url: str = FEED_URL, feed_file: Path | None = None, archive_path: Path 
     ]
     if page_conflicts:
         raise FeedError(f"An episode page already exists outside the permanent archive: {page_conflicts}")
+    # The remembered feed size counts applied items only, so a held item that later leaves the feed (for
+    # example a stray reupload deleted on Buzzsprout) does not look like a feed that lost an episode.
+    held_guids = {record["guid"] for record in held}
+    feed_state = {**feed_state, "items": max(0, feed_state["items"] - len(held_guids))}
+    merged["feed_state"] = feed_state
     if not dry_run:
-        # Create pages only when absent; refresh navigation only, preserving all other hand-edited content.
+        # Pages are created only when absent. Imported pages are rebuilt when their episode changed; hand-written
+        # pages only follow the archive's title, description and date and the navigation. Nothing is ever deleted.
         for episode in merged["episodes"]:
             number = int(episode["episode_number"])
             path = episodes_dir / f"episode-{number}.html"
             if not path.exists() and episode.get("source") == "buzzsprout":
                 add_pages([episode], episodes_dir)
         update_episode_navigation(merged["episodes"], episodes_dir)
+        refresh_episode_pages(merged["episodes"], episodes_dir)
+        update_episode_dates(merged["episodes"], episodes_dir)
         update_index(merged["episodes"], index_path)
         if home_path is not None:
             update_home(merged["episodes"], home_path)
         save_archive(merged, archive_path)
-    return {"feed_items": len(feed_items), "added": len(additions), "metadata_filled": updated, "archived": len(merged["episodes"])}
+    return {"feed_items": len(feed_items), "added": len(additions), "metadata_filled": updated,
+            "archived": len(merged["episodes"]), "warnings": warnings, "held": held,
+            "new_held": new_held, "still_held": still_held}
 
 
-def main() -> int:
+def write_run_summary(*lines: str) -> None:
+    """Add lines to the GitHub Actions run summary when running there."""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    try:
+        with open(path, "a", encoding="utf-8") as summary:
+            summary.write("\n".join(lines) + "\n")
+    except OSError:
+        pass
+
+
+def report_held(held: list[dict[str, Any]], report_path: Path | None) -> None:
+    """Tell the workflow about NEWLY held items: `held=<count>` in GITHUB_OUTPUT, and one line per item in the
+    report file, which the workflow's last step prints before it fails. The file is always written (empty when none)."""
+    lines = [f"- {describe_held(record)}" for record in held]
+    if report_path is not None:
+        report_path.write_text("".join(f"{line}\n" for line in lines), encoding="utf-8")
+    output = os.environ.get("GITHUB_OUTPUT")
+    if output:
+        try:
+            with open(output, "a", encoding="utf-8") as handle:
+                handle.write(f"held={len(held)}\n")
+        except OSError:
+            pass
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Import new Buzzsprout episodes into the permanent Holotable Chaos archive.")
     parser.add_argument("--url", default=FEED_URL, help="RSS feed URL (defaults to the Holotable Chaos Buzzsprout feed).")
     parser.add_argument("--feed-file", type=Path, help="Read RSS from a local fixture instead of the network.")
     parser.add_argument("--dry-run", action="store_true", help="Parse and merge in memory without changing files.")
-    args = parser.parse_args()
+    parser.add_argument("--accept-smaller-feed", action="store_true",
+                        help="Apply a feed with fewer episodes, or an older newest episode, than the last one applied.")
+    parser.add_argument("--held-report", type=Path,
+                        help="Write one line per held feed item here (the workflow fails its last step when any are held).")
+    args = parser.parse_args(argv)
     try:
-        result = sync(args.url, args.feed_file, dry_run=args.dry_run, home_path=HOME_INDEX)
+        result = sync(args.url, args.feed_file, dry_run=args.dry_run, home_path=HOME_INDEX,
+                      accept_smaller_feed=args.accept_smaller_feed)
     except FeedError as exc:
         print(f"RSS sync stopped safely: {exc}", file=sys.stderr)
+        write_run_summary("### Episode sync stopped safely", f"{exc}", "Nothing was changed or published.")
         return 1
     action = "would add" if args.dry_run else "added"
     print(f"Feed items: {result['feed_items']}; {action}: {result['added']}; metadata fields filled: {result['metadata_filled']}; permanent archive entries: {result['archived']}.")
+    for warning in result["warnings"]:
+        print(f"WARNING: {warning}", file=sys.stderr)
+    if result["warnings"]:
+        write_run_summary("### Episode sync: items not applied", *[f"- {warning}" for warning in result["warnings"]])
+    # Held items do not stop the run: everything else is applied and published, and the workflow's last step
+    # fails afterwards so the failure email names them.
+    report_held(result["new_held"], args.held_report)
+    if result["new_held"]:
+        print(f"HELD: {len(result['new_held'])} feed item(s) newly held back (see the run summary).", file=sys.stderr)
+    if result["still_held"]:
+        lines = [f"- {describe_held(record)}" for record in result["still_held"]]
+        print("Still held (already reported on an earlier run):\n" + "\n".join(lines), file=sys.stderr)
+        write_run_summary("### Episode sync: still held", "Already reported on an earlier run; not failing again.", "", *lines)
     return 0
 
 

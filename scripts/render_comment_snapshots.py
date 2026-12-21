@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "assets" / "js" / "supabase-config.js"
 START = "<!-- HC_COMMENTS_SNAPSHOT_START -->"
 END = "<!-- HC_COMMENTS_SNAPSHOT_END -->"
+DISPLAY_TIMEZONE = "America/New_York"  # same as the episode pages and the Question of the Week
 USER_AGENT = "HolotableChaosDeploy/1.0 (+https://holotablechaos.com)"
 
 
@@ -47,11 +48,24 @@ def fetch_snapshot(url: str, key: str, timeout: float = 20.0) -> dict:
 
 
 def _when(value: str | None) -> str:
+    """A comment's date as shown: the calendar day in Eastern time, like the episode pages ("Nov 23, 2026").
+
+    Uses the tz database ("America/New_York"), never a fixed offset, so EST and EDT are both right. A missing,
+    unreadable or offset-free time, or a missing tz database, gives "" (no date rather than one a day off);
+    the <time datetime=""> attribute keeps the stored UTC time either way.
+    """
     if not value:
         return ""
     try:
-        moment = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
+        return ""
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        moment = moment.astimezone(ZoneInfo(DISPLAY_TIMEZONE))
+    except Exception:  # no tz database: show no date rather than break the deploy or guess
         return ""
     return f"{moment:%b} {moment.day}, {moment.year}"
 
