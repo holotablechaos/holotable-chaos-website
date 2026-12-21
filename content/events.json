@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-21T14:26:48Z",
+  "last_successful_refresh": "2026-12-21T15:32:35Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "a0f8cd149f5c0d30211e98e24d0a1722",
+      "uid": "09a73feb2cb298fa6d68ffe03e78b431",
       "title": "Dathomir Omega Battle - Omega Battles",
       "start_date": "2026-12-21",
       "end_date": "2026-12-21",
@@ -19,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "82fa267ebda2ff1bd13d529a3196f213",
+      "uid": "b5ce98ba6ffd16744573aa3f7e4539e1",
       "title": "Smuggler's Run - Resource Event",
       "start_date": "2026-12-21",
       "end_date": "2026-12-21",
@@ -33,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "e8ea958666ef4169f66a4ef4dcae5472",
+      "uid": "f80580c406d1de1c72d6195be52bb1a8",
       "title": "Training Droid Smuggling - Resource Event",
       "start_date": "2026-12-22",
       "end_date": "2026-12-22",
@@ -47,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "495f0e7d141c02f2f3e3a9ca63e827a4",
+      "uid": "80356cc7e5e70d5a26a9d0b9c74c4222",
       "title": "Rebel Roundup - Assault Battles",
       "start_date": "2026-12-23",
       "end_date": "2026-12-23",
@@ -61,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "f263e883c6eddc00037d475c5a2e0a4e",
+      "uid": "493f6d8283dca646b33596ddca6e3b52",
       "title": "Credit Heist - Resource Event",
       "start_date": "2026-12-24",
       "end_date": "2026-12-24",
@@ -75,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "7d40f2db6c5be9f5d56d79a6aa445411",
+      "uid": "0268c816bc3b6174a360eabe17124531",
       "title": "Ghosts of Dathomir - Heroic Battle",
       "start_date": "2026-12-25",
       "end_date": "2026-12-25",
@@ -89,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "716eec2865e5c4f8ad89bd3d694b01d5",
+      "uid": "89c78fad8da09344f68441f02b46dd37",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-26",
       "end_date": "2026-12-26",
@@ -103,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "9b73a95fe132445cd82bb0ec97b166b9",
+      "uid": "0f9aae1a877f530a3869cd1456fe02ea",
       "title": "Galactic Bounties I - Special Event",
       "start_date": "2026-12-27",
       "end_date": "2026-12-27",
@@ -117,7 +117,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "97120b3b49d8e7c8ec10152b28cbd2e2",
+      "uid": "b92bd68bbc8c0fbc4e2a0475a30a688a",
       "title": "Endor Omega Battle - Omega Battles",
       "start_date": "2026-12-28",
       "end_date": "2026-12-28",
