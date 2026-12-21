@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-21T15:32:35Z",
+  "last_successful_refresh": "2026-12-21T19:51:36Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "09a73feb2cb298fa6d68ffe03e78b431",
+      "uid": "4e8072b067c97ec57f891c0bf1f6441b",
       "title": "Dathomir Omega Battle - Omega Battles",
       "start_date": "2026-12-21",
       "end_date": "2026-12-21",
@@ -19,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "b5ce98ba6ffd16744573aa3f7e4539e1",
+      "uid": "f9f1a5cbe05a4908d91028d5642d30a3",
       "title": "Smuggler's Run - Resource Event",
       "start_date": "2026-12-21",
       "end_date": "2026-12-21",
@@ -33,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "f80580c406d1de1c72d6195be52bb1a8",
+      "uid": "6cb196c53b07f357586a9f0f1577c07e",
       "title": "Training Droid Smuggling - Resource Event",
       "start_date": "2026-12-22",
       "end_date": "2026-12-22",
@@ -47,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "80356cc7e5e70d5a26a9d0b9c74c4222",
+      "uid": "2c231f9577e60052fd0c19d644e525e5",
       "title": "Rebel Roundup - Assault Battles",
       "start_date": "2026-12-23",
       "end_date": "2026-12-23",
@@ -61,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "493f6d8283dca646b33596ddca6e3b52",
+      "uid": "502b7264c7e725f6f95956b7a6dcd5ee",
       "title": "Credit Heist - Resource Event",
       "start_date": "2026-12-24",
       "end_date": "2026-12-24",
@@ -75,7 +75,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "0268c816bc3b6174a360eabe17124531",
+      "uid": "e88be3dedc49d2998c968562f842b8be",
+      "title": "Contraband Cargo - Resource Event",
+      "start_date": "2026-12-25",
+      "end_date": "2026-12-25",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/contraband-cargo",
+      "url": "https://swgohevents.com/event/contraband-cargo",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "5bafe30fd68b94d734762e3f7e7a27fa",
       "title": "Ghosts of Dathomir - Heroic Battle",
       "start_date": "2026-12-25",
       "end_date": "2026-12-25",
@@ -89,7 +103,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "89c78fad8da09344f68441f02b46dd37",
+      "uid": "84e7f4f536fdb6b834f516c5546c37ae",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-26",
       "end_date": "2026-12-26",
@@ -103,7 +117,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "0f9aae1a877f530a3869cd1456fe02ea",
+      "uid": "c1494ebfb60879424e17d645fcadb955",
       "title": "Galactic Bounties I - Special Event",
       "start_date": "2026-12-27",
       "end_date": "2026-12-27",
@@ -117,7 +131,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "b92bd68bbc8c0fbc4e2a0475a30a688a",
+      "uid": "b7352e520a53d777d3a9d3a1ac570599",
       "title": "Endor Omega Battle - Omega Battles",
       "start_date": "2026-12-28",
       "end_date": "2026-12-28",
