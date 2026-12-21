@@ -52,6 +52,8 @@ To make a question appear automatically, put a line like this in the episode's B
 Question of the Week: What are your thoughts on Droid Destruction so far?
 ```
 
+The question runs from the label to the standard footer ("Support the show" or "Want your roster reviewed"), so it may have several sentences. If the footer is missing or reworded, only the first sentence is read, and a hand entry in `content/qotw.json` fixes that.
+
 `content/qotw.json` is only for exceptions:
 
 - **The show notes don't include the question, or the wording needs fixing.** Add `{"episode": 24, "text": "Your question?"}` to `questions`. An entry here always wins over the show notes. `episode_title` is optional and defaults to the episode's title.

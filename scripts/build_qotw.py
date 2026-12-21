@@ -46,15 +46,19 @@ DISPLAY_TIMEZONE = "America/New_York"
 #   1. the first line break, a known footer phrase, or an email/link (all hard stops);
 #   2. then the first "?" (plus an immediately following "(…)" note such as "(Non-GL)"),
 #      or, with no "?", the first sentence end.
-# Anything that still looks like footer text is rejected, so the build warns and the
-# question can be added by hand to content/qotw.json. Multi-sentence questions that
-# continue past their first "?" also need a hand-written entry.
+# Exception: when the question block is closed by a KNOWN footer marker (KNOWN_END: "Support the
+# show", "Want your roster reviewed", or an "Also Question of the Week" label), everything between
+# the label and that marker is the question, so a question of several sentences is read whole.
+# Without a known marker, an unrecognised footer is never swallowed (rule 2 applies), and anything
+# that still looks like footer text is rejected, so the build warns and the question can be added
+# by hand to content/qotw.json.
 QUESTION_LABEL = re.compile(r"Question of the Week\s*:", re.IGNORECASE)
 HARD_STOPS = re.compile(
-    r"\n|want your roster reviewed|send (?:us )?your (?:ally code|answers?|questions)|check out the website|join (?:the|our) [\w ]*discord"
+    r"\n|support the show|also question of the week|want your roster reviewed|send (?:us )?your (?:ally code|answers?|questions)|check out the website|join (?:the|our) [\w ]*discord"
     r"|\S+@\S+|https?://",
     re.IGNORECASE,
 )
+KNOWN_END = re.compile(r"support the show|want your roster reviewed|also question of the week", re.IGNORECASE)
 QUESTION_END = re.compile(r"\?(?:\s*\([^()\n]{1,80}\))?")
 SENTENCE_END = re.compile(r"[.!](?=\s|$)")
 MAX_QUESTION_LENGTH = 300
@@ -115,11 +119,14 @@ def extract_question(description: str | None) -> str | None:
         return None
     rest = (description or "")[label.end():].lstrip()
     stop = HARD_STOPS.search(rest)
+    closed_by_known_marker = False
     if stop:
+        closed_by_known_marker = bool(KNOWN_END.match(rest, stop.start()))
         rest = rest[: stop.start()]
-    end = QUESTION_END.search(rest) or SENTENCE_END.search(rest)
-    if end:
-        rest = rest[: end.end()]
+    if not closed_by_known_marker:
+        end = QUESTION_END.search(rest) or SENTENCE_END.search(rest)
+        if end:
+            rest = rest[: end.end()]
     text = " ".join(rest.split())
     if not text or len(text) > MAX_QUESTION_LENGTH:
         return None

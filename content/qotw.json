@@ -3,16 +3,6 @@
   "how_this_works": "Each episode's Question of the Week is read automatically from the 'Question of the Week:' line in its Buzzsprout show notes (content/episodes.json). The newest episode with a question is the open one; older ones form the archive. Add an entry below only when the show notes don't include the question, or to correct its wording; an entry here always wins over the show notes. List episodes that intentionally had no question in no_question_episodes. After editing, run: python3 scripts/build_qotw.py",
   "no_question_episodes": [1, 2],
   "questions": [
-    {"episode": 6, "episode_title": "Overrated/Underrated Teams + Hello People Joins the Show!", "text": "If CG gave you a Relic 10 LST, who would you use it on? Zetas and Omicrons included. No Journey Guide, Galactic Legend, Territory Battle, or Conquest units allowed."},
-    {"episode": 7, "episode_title": "State of the Game: July 2026", "text": "If you could unlock any Journey Guide character as a new player, who would it be? Seven stars, Gear 13, and Zetas; no Omicrons."},
-    {"episode": 8, "episode_title": "10 Characters Who NEED a Rework", "text": "Which character needs a rework the most? It can be from our list or somebody else we didn't talk about. If you have an idea for how they should be reworked or a team they could fit on, share it."},
-    {"episode": 9, "episode_title": "Legends are Finally Here! | Breaking Down the Era of Myths and Legends", "text": "Which Era of Myths and Legends character are you most excited for?"},
-    {"episode": 10, "episode_title": "Mara Jade is No Joke! | Breaking Down Her Kit & More", "text": "Which character/team did you underestimate the most?"},
-    {"episode": 11, "episode_title": "Your First Galactic Legend: Which One Should You Choose?", "text": "What was your first GL?"},
-    {"episode": 12, "episode_title": "Ships 101: Stop Ignoring Fleets", "text": "What do you think the most important ship to farm is?"},
-    {"episode": 13, "episode_title": "Interview With theothersean!", "text": "What is the most underrated investment in SWGoH?"},
-    {"episode": 14, "episode_title": "SWGoH This or That", "text": "What is one piece of SWGoH advice you wish you had ignored?"},
-    {"episode": 15, "episode_title": "Embo & Keibu: Are They Built For Baylan Skoll?", "text": "What are your thoughts on Embo & Keibu?"},
     {"episode": 19, "episode_title": "The Mini Era | Who Gets Left Behind?", "text": "Which character did you think you had modded properly, only to look later and realize their mods were terrible? (We accidentally sent out two questions this episode, so here's the other one: Are you planning on starring either of the Era characters this Era? If not, what are you doing?)"}
   ]
 }
