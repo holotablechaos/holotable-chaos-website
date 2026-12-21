@@ -619,3 +619,4 @@ footer .brand{min-height:44px}
 @media(max-width:399px){
 .site-header.has-nav-toggle .brand-name{display:none}
 }
+.community-support{margin:22px 0 0;color:#aab8c9;font-size:13px;overflow-wrap:anywhere}.community-support a{display:inline-block;padding:14px 0;line-height:18px;color:var(--blue);font-weight:600}
