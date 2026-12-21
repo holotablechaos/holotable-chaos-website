@@ -31,6 +31,7 @@ class BuzzsproutSyncTests(unittest.TestCase):
         source_archive["episodes"] = [
             entry for entry in source_archive["episodes"] if int(entry.get("episode_number", 0)) <= 17
         ]
+        source_archive.pop("feed_state", None)  # these fixtures are small feeds; the real archive's feed memory is not theirs
         self.archive.write_text(json.dumps(source_archive, ensure_ascii=False, indent=2), encoding="utf-8")
         self.index.write_text(
             '<div class="episode-grid">\n'
@@ -65,7 +66,9 @@ class BuzzsproutSyncTests(unittest.TestCase):
         self.assertEqual(minimal["episode_number"], 19)
         self.assertEqual(minimal["audio_url"], "")
         updated_17 = next(entry for entry in archive["episodes"] if entry["episode_number"] == 17)
-        self.assertEqual(updated_17["description"], manual_17["description"])
+        # The feed is the source of truth for the show notes: reuploaded copy replaces the old copy.
+        self.assertEqual(updated_17["description"], "Feed copy for episode 17 must not replace its manually maintained notes.")
+        self.assertNotEqual(updated_17["description"], manual_17["description"])
         self.assertEqual(updated_17["audio_url"], manual_17["audio_url"])
         self.assertIn("buzzsprout-17000017", updated_17["alternate_guids"])
         self.assertTrue((self.pages / "episode-18.html").exists())
@@ -85,7 +88,11 @@ class BuzzsproutSyncTests(unittest.TestCase):
         # A valid feed with no items must not remove feed-imported or manual history.
         empty_feed = self.work / "empty.xml"
         empty_feed.write_text('<rss version="2.0"><channel><title>Holotable Chaos</title></channel></rss>', encoding="utf-8")
-        syncer.sync(feed_file=empty_feed, archive_path=self.archive, index_path=self.index, episodes_dir=self.pages)
+        before = self.archive.read_bytes()
+        # A feed that lost every episode is refused outright (see the feed-safety tests); nothing is removed.
+        with self.assertRaises(syncer.FeedError):
+            syncer.sync(feed_file=empty_feed, archive_path=self.archive, index_path=self.index, episodes_dir=self.pages)
+        self.assertEqual(self.archive.read_bytes(), before)
         archive = json.loads(self.archive.read_text(encoding="utf-8"))
         numbers = {entry["episode_number"] for entry in archive["episodes"]}
         self.assertEqual(numbers, set(range(1, 20)))
@@ -131,13 +138,17 @@ class BuzzsproutSyncTests(unittest.TestCase):
         self.assertIn('href="episode-2">← Newer episode', ep1)
         self.assertNotIn("Older episode", ep1)
         self.assertIn("Droid Destruction", ep17)
-        self.assertEqual(ep17.count("Droid Destruction"), ep17_before.count("Droid Destruction"))
+        # The hand-written page keeps its own layout and local audio; only the notes follow the feed.
+        self.assertIn("Ep.%2017%20-%20Droid%20Destruction", ep17)
+        self.assertEqual(ep17.count('class="episode-notes"'), ep17_before.count('class="episode-notes"'))
 
         newest = self.work / "episode-20.xml"
         newest.write_text('''<rss version="2.0"><channel><item><title>Episode 20: Newest</title>
           <guid>buzzsprout-20000020</guid><pubDate>Sat, 10 Oct 2026 16:00:00 GMT</pubDate>
           <enclosure url="https://example.test/20.mp3" type="audio/mpeg" /></item></channel></rss>''', encoding="utf-8")
-        syncer.sync(feed_file=newest, archive_path=self.archive, index_path=self.index, episodes_dir=self.pages)
+        # This one-item fixture is a partial feed, so the smaller-feed guard is overridden on purpose.
+        syncer.sync(feed_file=newest, archive_path=self.archive, index_path=self.index, episodes_dir=self.pages,
+                    accept_smaller_feed=True)
         ep20 = (self.pages / "episode-20.html").read_text(encoding="utf-8")
         ep19 = (self.pages / "episode-19.html").read_text(encoding="utf-8")
         ep18 = (self.pages / "episode-18.html").read_text(encoding="utf-8")
@@ -172,7 +183,7 @@ class BuzzsproutSyncTests(unittest.TestCase):
         self.run_fixture("buzzsprout-sample.xml")
         repaired = (self.pages / "episode-18.html").read_text(encoding="utf-8")
         self.assertLess(repaired.index("</article>"), repaired.index('class="episode-notes"'))
-        self.assertIn("Hand-maintained full description.", repaired)
+        self.assertIn("Jonny and Gavin cover the latest sample update", repaired)  # the page follows the feed's description
         self.assertIn('src="https://audio.example.test/episode-18.mp3"', repaired)
         self.assertIn('href="episode-19">← Newer episode', repaired)
         self.assertIn('href="episode-17">Older episode →', repaired)

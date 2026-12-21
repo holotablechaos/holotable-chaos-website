@@ -176,6 +176,50 @@ class RotationTests(unittest.TestCase):
             self.assertIn('id="qotw-email-answer"', page)  # the email fallback stays
             self.assertIn("QotW #4", (root / "index.html").read_text(encoding="utf-8"))
 
+    def _site(self, temp_dir):
+        root = Path(temp_dir)
+        (root / "community").mkdir()
+        for relative in ("index.html", "community/index.html"):
+            shutil.copy(ROOT / relative, root / relative)
+        return root
+
+    def test_the_open_question_never_moves_back_to_an_older_episode(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = self._site(temp_dir)
+            builder.build_site(self.payload, self.episodes, project_root=root)          # open: #3
+            builder.build_site(self.payload, self.episodes + [episode(4, "Four?")], project_root=root)  # open: #4
+            before = {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+            # The newest episode is briefly missing (or an older one looks newest): refused, nothing written.
+            with self.assertRaises(builder.ContentError) as caught:
+                builder.build_site(self.payload, self.episodes, project_root=root)
+            self.assertIn("only moves forward", str(caught.exception))
+            self.assertEqual(before, {p: p.read_bytes() for p in root.rglob("*") if p.is_file()})
+            # Staying on the same episode, or moving forward, is fine.
+            builder.build_site(self.payload, self.episodes + [episode(4, "Four?")], project_root=root)
+            state, _ = builder.build_site(self.payload, self.episodes + [episode(4, "Four?"), episode(5, "Five?")], project_root=root)
+            self.assertEqual(state.current.episode, 5)
+
+    def test_going_back_is_allowed_for_a_retired_episode_or_on_request(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = self._site(temp_dir)
+            with_four = self.episodes + [episode(4, "Four?")]
+            builder.build_site(self.payload, with_four, project_root=root)
+            retired = {**self.payload, "retired_episodes": [4]}
+            state, _ = builder.build_site(retired, self.episodes, project_root=root)
+            self.assertEqual(state.current.episode, 3)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = self._site(temp_dir)
+            builder.build_site(self.payload, with_four, project_root=root)
+            state, _ = builder.build_site(self.payload, self.episodes, project_root=root, allow_retreat=True)
+            self.assertEqual(state.current.episode, 3)
+
+    def test_retired_episodes_must_be_numbers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = self._site(temp_dir)
+            builder.build_site(self.payload, self.episodes + [episode(4, "Four?")], project_root=root)
+            with self.assertRaises(builder.ContentError):
+                builder.build_site({**self.payload, "retired_episodes": ["4"]}, self.episodes, project_root=root)
+
     def test_missing_markers_change_no_files(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)

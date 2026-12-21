@@ -401,9 +401,45 @@ def render_feed(state: QotwState) -> str:
     return json.dumps(feed, ensure_ascii=False, indent=2) + "\n"
 
 
-def build_site(payload: dict[str, Any], episodes: list[dict[str, Any]], project_root: Path = ROOT) -> tuple[QotwState, list[Path]]:
+def previous_open_episode(project_root: Path) -> int | None:
+    """The episode whose question the site is showing now, from the last published community/qotw.json."""
+    try:
+        data = json.loads((project_root / "community" / "qotw.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    number = data.get("current_episode") if isinstance(data, dict) else None
+    return number if isinstance(number, int) and not isinstance(number, bool) and number > 0 else None
+
+
+def check_moves_forward(payload: dict[str, Any], state: QotwState, project_root: Path) -> None:
+    """The open question only ever moves forward: never to an older episode than the one showing now.
+
+    A feed that briefly lacks the newest episode, or one whose older episode looks newest, must not put an
+    old question on the home page. Moving back is allowed only for an episode listed in content/qotw.json
+    "retired_episodes" (an episode removed on purpose, e.g. a duplicate), or with --allow-retreat.
+    """
+    shown = previous_open_episode(project_root)
+    if shown is None:
+        return
+    retired = payload.get("retired_episodes", [])
+    if not isinstance(retired, list) or not all(isinstance(n, int) and not isinstance(n, bool) for n in retired):
+        raise ContentError("content/qotw.json: retired_episodes must be a list of episode numbers.")
+    now = state.current.episode if state.current else None
+    if (now is None or now < shown) and shown not in retired:
+        target = f"episode {now}" if now is not None else "no question"
+        raise ContentError(
+            f"The open question would move back from episode {shown} to {target}. It only moves forward: "
+            f"nothing was changed. If episode {shown} was removed on purpose, list {shown} in retired_episodes "
+            "in content/qotw.json (or run with --allow-retreat)."
+        )
+
+
+def build_site(payload: dict[str, Any], episodes: list[dict[str, Any]], project_root: Path = ROOT,
+               allow_retreat: bool = False) -> tuple[QotwState, list[Path]]:
     """Write the page and both previews. Returns the state and the files that changed."""
     state = resolve(payload, episodes)
+    if not allow_retreat:
+        check_moves_forward(payload, state, project_root)
     home = project_root / "index.html"
     community = project_root / "community" / "index.html"
     # Render everything before writing anything, so a marker problem changes no files.
@@ -429,11 +465,20 @@ def _report_warnings(warnings: list[str]) -> None:
 
 
 def main() -> int:
-    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--allow-retreat", action="store_true",
+                        help="Allow the open question to move back to an older episode (normally refused).")
+    args = parser.parse_args()
     try:
-        state, changed = build_site(load_content(), load_episodes())
+        state, changed = build_site(load_content(), load_episodes(), allow_retreat=args.allow_retreat)
     except (ContentError, OSError) as exc:
         print(f"QotW build failed; no files were changed: {exc}", file=sys.stderr)
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            try:
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                    summary.write(f"### Question of the Week stopped safely\n\n{exc}\n")
+            except OSError:
+                pass
         return 1
     _report_warnings(state.warnings)
     current = f"{state.current.id} (episode {state.current.episode})" if state.current else "none"
