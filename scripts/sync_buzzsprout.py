@@ -321,24 +321,21 @@ def _refresh_from_feed(match: dict[str, Any], item: dict[str, Any], warnings: li
         if title_variant_key(title) == title_variant_key(match.get("title", "")):
             match["title"] = title
             changed += 1
-        else:
-            _hold(held, warnings, item,
-                  f"title change held for Episode {match.get('episode_number')} (the site keeps \"{match.get('title')}\")",
-                  f"Title held for Episode {match.get('episode_number')}: the site keeps \"{match.get('title')}\"; the feed "
-                  f"now says \"{title}\" ({guid}). Titles only follow the feed when they differ in case, \"&\"/\"and\", "
-                  "punctuation or spaces. To use the new title, change it in content/episodes.json.",
-                  episode=match.get("episode_number"))
+        elif warnings is not None:
+            # Kept and reported in the run summary; not a held item, so it never fails the run.
+            warnings.append(
+                f"Title held for Episode {match.get('episode_number')}: the site keeps \"{match.get('title')}\"; the feed "
+                f"now says \"{title}\" ({guid}). Titles only follow the feed when they differ in case, \"&\"/\"and\", "
+                "punctuation or spaces. To use the new title, change it in content/episodes.json.")
     return changed
 
 
-def _hold(held: list[dict[str, Any]] | None, warnings: list[str] | None, item: dict[str, Any], reason: str,
-          message: str, episode: int | None = None) -> None:
+def _hold(held: list[dict[str, Any]] | None, warnings: list[str] | None, item: dict[str, Any], code: str, reason: str,
+          message: str) -> None:
     """Record a feed item (or a change from it) that was NOT applied. Held items fail the workflow run at its end,
     after the rest of the feed has been applied and published, so they are seen."""
     record = {"title": item.get("title") or "", "guid": item.get("guid") or "", "number": item.get("feed_number"),
-              "published_at": item.get("published_at"), "reason": reason}
-    if episode is not None:
-        record["episode"] = episode
+              "published_at": item.get("published_at"), "code": code, "reason": reason}
     if held is not None:
         held.append(record)
     if warnings is not None:
@@ -400,7 +397,7 @@ def merge_items(archive: dict[str, Any], feed_items: list[dict[str, Any]],
         # a changed title, and archiving it would make a duplicate that could take the "latest episode" slot.
         published = item.get("published_at")
         if published and newest_known and published <= newest_known:
-            _hold(held, warnings, item,
+            _hold(held, warnings, item, "not-newer",
                   f"not newer than the newest archived episode ({newest_known}) and matches no archived episode",
                   f"Held back, not archived: the feed item \"{item['title']}\" ({guid}) matches no archived episode "
                   f"and was published {published}, which is not after the newest archived episode ({newest_known}). If it is an "
@@ -415,7 +412,7 @@ def merge_items(archive: dict[str, Any], feed_items: list[dict[str, Any]],
             other = next((e for e in episodes if e.get("episode_number") == claimed), None)
             why = (f"feed number {claimed} is already Episode {claimed} \"{other.get('title')}\" and the titles are not alike"
                    if other else f"feed number {claimed} is not the next episode number ({max_number + 1})")
-            _hold(held, warnings, item, why,
+            _hold(held, warnings, item, "number-taken" if other else "number-not-next", why,
                   f"Held back, not archived: the feed item \"{item['title']}\" ({guid}): {why}. Fix the number on "
                   "Buzzsprout, or add the episode to content/episodes.json by hand.")
             continue
@@ -892,6 +889,14 @@ def add_pages(additions: list[dict[str, Any]], episodes_dir: Path = EPISODES_DIR
     return created
 
 
+def remembered_held(archive: dict[str, Any]) -> set[tuple[str, str]]:
+    """The (guid, reason) of each item held on an earlier run, from the archive's "held_items"."""
+    entries = archive.get("held_items")
+    if not isinstance(entries, list):
+        return set()
+    return {(str(e.get("guid")), str(e.get("reason"))) for e in entries if isinstance(e, dict) and e.get("guid")}
+
+
 def check_feed_is_safe(archive: dict[str, Any], feed_items: list[dict[str, Any]]) -> dict[str, Any]:
     """Refuse a partial or reordered feed before anything is merged; returns the state to remember.
 
@@ -936,7 +941,16 @@ def sync(url: str = FEED_URL, feed_file: Path | None = None, archive_path: Path 
         feed_state = {"items": len({item["guid"] for item in usable}), "newest_published_at": max(dates) if dates else None}
     warnings: list[str] = []
     held: list[dict[str, Any]] = []
+    remembered = remembered_held(archive)
     merged, additions, updated = merge_items(archive, feed_items, warnings, held)
+    # Each held item is remembered (guid and reason) so it fails the run only once: the run it is first held.
+    # Later runs list it as "still held" and stay green. One that is fixed or leaves the feed is forgotten.
+    new_held = [record for record in held if (record["guid"], record["code"]) not in remembered]
+    still_held = [record for record in held if (record["guid"], record["code"]) in remembered]
+    if held:
+        merged["held_items"] = [{"guid": record["guid"], "reason": record["code"]} for record in held]
+    else:
+        merged.pop("held_items", None)
     validate_index(index_path)
     if home_path is not None:
         validate_home(home_path)
@@ -953,6 +967,10 @@ def sync(url: str = FEED_URL, feed_file: Path | None = None, archive_path: Path 
     ]
     if page_conflicts:
         raise FeedError(f"An episode page already exists outside the permanent archive: {page_conflicts}")
+    # The remembered feed size counts applied items only, so a held item that later leaves the feed (for
+    # example a stray reupload deleted on Buzzsprout) does not look like a feed that lost an episode.
+    held_guids = {record["guid"] for record in held}
+    feed_state = {**feed_state, "items": max(0, feed_state["items"] - len(held_guids))}
     merged["feed_state"] = feed_state
     if not dry_run:
         # Pages are created only when absent. Imported pages are rebuilt when their episode changed; hand-written
@@ -970,7 +988,8 @@ def sync(url: str = FEED_URL, feed_file: Path | None = None, archive_path: Path 
             update_home(merged["episodes"], home_path)
         save_archive(merged, archive_path)
     return {"feed_items": len(feed_items), "added": len(additions), "metadata_filled": updated,
-            "archived": len(merged["episodes"]), "warnings": warnings, "held": held}
+            "archived": len(merged["episodes"]), "warnings": warnings, "held": held,
+            "new_held": new_held, "still_held": still_held}
 
 
 def write_run_summary(*lines: str) -> None:
@@ -986,8 +1005,8 @@ def write_run_summary(*lines: str) -> None:
 
 
 def report_held(held: list[dict[str, Any]], report_path: Path | None) -> None:
-    """Tell the workflow about held items: `held=<count>` in GITHUB_OUTPUT, and one line per item in the report
-    file, which the workflow's last step prints before it fails. The file is always written (empty when none)."""
+    """Tell the workflow about NEWLY held items: `held=<count>` in GITHUB_OUTPUT, and one line per item in the
+    report file, which the workflow's last step prints before it fails. The file is always written (empty when none)."""
     lines = [f"- {describe_held(record)}" for record in held]
     if report_path is not None:
         report_path.write_text("".join(f"{line}\n" for line in lines), encoding="utf-8")
@@ -1025,9 +1044,13 @@ def main(argv: list[str] | None = None) -> int:
         write_run_summary("### Episode sync: items not applied", *[f"- {warning}" for warning in result["warnings"]])
     # Held items do not stop the run: everything else is applied and published, and the workflow's last step
     # fails afterwards so the failure email names them.
-    report_held(result["held"], args.held_report)
-    if result["held"]:
-        print(f"HELD: {len(result['held'])} feed item(s) were not applied (see the run summary).", file=sys.stderr)
+    report_held(result["new_held"], args.held_report)
+    if result["new_held"]:
+        print(f"HELD: {len(result['new_held'])} feed item(s) newly held back (see the run summary).", file=sys.stderr)
+    if result["still_held"]:
+        lines = [f"- {describe_held(record)}" for record in result["still_held"]]
+        print("Still held (already reported on an earlier run):\n" + "\n".join(lines), file=sys.stderr)
+        write_run_summary("### Episode sync: still held", "Already reported on an earlier run; not failing again.", "", *lines)
     return 0
 
 

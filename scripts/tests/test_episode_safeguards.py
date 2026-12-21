@@ -393,6 +393,87 @@ class SafeguardTests(unittest.TestCase):
         self.assertEqual(self.site.episode(5)["description"], archive["episodes"][0]["description"])
 
 
+class HeldMemoryTests(unittest.TestCase):
+    """A held item fails the run once (the run it is first held); later runs list it as still held and stay green."""
+
+    def setUp(self):
+        self.site = Site(5)
+        self.addCleanup(self.site.cleanup)
+        self.site.sync(full_feed())
+        self.root = Path(self.site.dir.name)
+
+    def run_cli(self, items, name):
+        output, summary, report = (self.root / f"{name}-{k}" for k in ("output", "summary", "report"))
+        code = self.site.run_main(items, report, {"GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary)})
+        self.assertEqual(code, 0)
+        read = lambda path: path.read_text(encoding="utf-8") if path.exists() else ""
+        return read(output), read(report), read(summary)
+
+    def assert_fails_once_then_stays_green(self, items, guid, code):
+        output, report, _ = self.run_cli(items, "first")
+        self.assertEqual(output, "held=1\n")                                     # first run: red
+        self.assertIn(f"guid {guid}", report)
+        self.assertEqual(self.site.data()["held_items"], [{"guid": guid, "reason": code}])
+        before = self.site.snapshot()
+        output, report, summary = self.run_cli(items, "second")
+        self.assertEqual(output, "held=0\n")                                     # same feed again: green
+        self.assertEqual(report, "")
+        self.assertIn("### Episode sync: still held", summary)
+        self.assertIn(f"guid {guid}", summary)
+        self.assertEqual(self.site.snapshot(), before)                            # nothing to commit either
+
+    def test_a_new_episode_not_newer_than_the_newest_fails_once(self):
+        items = [{"guid": "Fiction-OLDISH", "number": None, "title": "Unrelated Old Name", "day": 3, "hour": 12}] + full_feed()
+        self.assert_fails_once_then_stays_green(items, "Fiction-OLDISH", "not-newer")
+
+    def test_a_number_that_is_not_the_next_fails_once(self):
+        items = [{"guid": "Fiction-NINE", "number": 9, "title": "Fiction Episode Nine", "day": 9}] + full_feed()
+        self.assert_fails_once_then_stays_green(items, "Fiction-NINE", "number-not-next")
+
+    def test_an_item_that_cannot_be_matched_confidently_fails_once(self):
+        items = [{"guid": "Fiction-CLASH", "number": 2, "title": "Nothing Like Episode Two", "day": 9}] + full_feed()
+        self.assert_fails_once_then_stays_green(items, "Fiction-CLASH", "number-taken")
+
+    def test_a_title_change_only_warns_and_never_fails_the_run(self):
+        items = full_feed(**{"3": {"title": "Fiction Episode 3 | Something Else Entirely"}})
+        for name in ("first", "second"):
+            output, report, summary = self.run_cli(items, name)
+            self.assertEqual((output, report), ("held=0\n", ""))
+            self.assertIn("Title held for Episode 3", summary)
+        self.assertEqual(self.site.episode(3)["title"], "Fiction Episode 3 | Topic 3")
+        self.assertNotIn("held_items", self.site.data())
+
+    def test_a_held_item_that_is_fixed_is_forgotten(self):
+        items = [{"guid": "Fiction-NINE", "number": 9, "title": "Fiction Episode Nine", "day": 9}] + full_feed()
+        self.run_cli(items, "first")
+        items[0]["number"] = 6                                                    # fixed on Buzzsprout
+        output, _, summary = self.run_cli(items, "fixed")
+        self.assertEqual(output, "held=0\n")
+        self.assertNotIn("still held", summary)
+        self.assertEqual(self.site.episode(6)["guid"], "Fiction-NINE")
+        self.assertNotIn("held_items", self.site.data())
+
+    def test_a_held_item_that_leaves_the_feed_is_forgotten_and_would_fail_again_if_it_returned(self):
+        held = [{"guid": "Fiction-OLDISH", "number": None, "title": "Unrelated Old Name", "day": 3, "hour": 12}]
+        self.run_cli(held + full_feed(), "first")
+        output, _, _ = self.run_cli(full_feed(), "gone")
+        self.assertEqual(output, "held=0\n")
+        self.assertNotIn("held_items", self.site.data())
+        output, _, _ = self.run_cli(held + full_feed(), "back")
+        self.assertEqual(output, "held=1\n")
+
+    def test_a_second_held_item_fails_the_run_while_the_first_stays_quiet(self):
+        first = [{"guid": "Fiction-OLDISH", "number": None, "title": "Unrelated Old Name", "day": 3, "hour": 12}]
+        self.run_cli(first + full_feed(), "first")
+        second = [{"guid": "Fiction-NINE", "number": 9, "title": "Fiction Episode Nine", "day": 9}]
+        output, report, summary = self.run_cli(second + first + full_feed(), "second")
+        self.assertEqual(output, "held=1\n")
+        self.assertIn("guid Fiction-NINE", report)
+        self.assertNotIn("Fiction-OLDISH", report)
+        self.assertIn("guid Fiction-OLDISH", summary.split("### Episode sync: still held")[1])
+        self.assertEqual({h["guid"] for h in self.site.data()["held_items"]}, {"Fiction-OLDISH", "Fiction-NINE"})
+
+
 class WorkflowTests(unittest.TestCase):
     """The scheduled workflow runs these tests and turns red (after publishing) when items were held."""
 
@@ -406,7 +487,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_held_items_fail_the_last_step_after_the_deploy(self):
         self.assertIn('run: python3 scripts/sync_buzzsprout.py --held-report "$RUNNER_TEMP/held-episodes.md"', self.text)
-        last = self.text.index("- name: Fail when feed items were held back")
+        last = self.text.index("- name: Fail when feed items were newly held back")
         self.assertGreater(last, self.text.index("- name: Start the Pages deploy"))
         step = self.text[last:]
         self.assertIn("if: always() && steps.sync.outputs.held != '' && steps.sync.outputs.held != '0'", step)
