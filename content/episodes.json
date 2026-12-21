@@ -2,6 +2,21 @@
   "feed_url": "https://rss.buzzsprout.com/2606659.rss",
   "episodes": [
     {
+      "guid": "Buzzsprout-19546489",
+      "alternate_guids": [],
+      "episode_number": 27,
+      "title": "Legends Are Finally Here! | Breaking Down the Era of Myths & Legends",
+      "description": "The Era of Myths & Legends has officially arrived in Star Wars: Galaxy of Heroes! In this episode of Holotable Chaos, we break down every new character announcement, including Darth Jar Jar, Mara Jade Skywalker, Dark Side Vision Yoda, Starkiller Luke, and more. We also discuss GL Mando & Grogu, share our current farming progress, cover Grand Arena and Conquest, and talk about why this might be one of the most exciting eras SWGoH has ever introduced. Join us as we break down everything coming in the Era of Myths & Legends and what it means for the future of SWGoH! Join the Holotable Chaos Discord using the link below to discuss SWGoH, share your roster, participate in our weekly Question of the Week, and connect with the community. The first 20 members also receive the exclusive OG role and access to The Bridge! Want your roster reviewed or have a Question of the Week answer? Send your ally code, questions, and stories to holotablechaos@gmail.com , check out the website for SWGoH resources and past episodes, or join the Holotable Chaos Discord. Planning to try HotUtils for Grand Arena? Use our creator code HOLOCHAOS on any subscription to support the show.",
+      "summary": "The Era of Myths & Legends has officially arrived in Star Wars: Galaxy of Heroes! In this episode of Holotable Chaos, we break down every new character announcement, including Darth Jar Jar, Mara Jade…",
+      "published_at": "2026-07-27T10:00:00Z",
+      "audio_url": "https://www.buzzsprout.com/2606659/episodes/19546489-legends-are-finally-here-breaking-down-the-era-of-myths-legends.mp3",
+      "audio_type": "audio/mpeg",
+      "duration": "1290",
+      "link": "",
+      "artwork_url": "",
+      "source": "buzzsprout"
+    },
+    {
       "guid": "Buzzsprout-20274539",
       "alternate_guids": [],
       "episode_number": 26,
@@ -294,12 +309,14 @@
     },
     {
       "guid": "legacy:episode-8",
-      "alternate_guids": [],
+      "alternate_guids": [
+        "Buzzsprout-19490462"
+      ],
       "episode_number": 8,
       "title": "10 Characters Who NEED a Rework",
       "description": "Jonny and Gavin draft ten characters for reworks, including forgotten favorites and once-powerful characters that have fallen behind.",
       "summary": "Jonny and Gavin draft ten characters for reworks, including forgotten favorites and once-powerful characters that have fallen behind.",
-      "published_at": null,
+      "published_at": "2026-07-14T01:00:00Z",
       "audio_url": "../../Holotable%20Chaos/Ep.%208%20-%2010%20Characters%20Who%20NEED%20a%20Rework/Ep.%208_10%20Characters%20Who%20NEED%20a%20Rework.mp3",
       "audio_type": "audio/mpeg",
       "duration": "1625",
@@ -310,12 +327,14 @@
     },
     {
       "guid": "legacy:episode-7",
-      "alternate_guids": [],
+      "alternate_guids": [
+        "Buzzsprout-19464089"
+      ],
       "episode_number": 7,
       "title": "State of the Game July 2026",
       "description": "A July 2026 check-in on game updates, Rotta, and the renewed value of Jedi Master Luke.",
       "summary": "A July 2026 check-in on game updates, Rotta, and the renewed value of Jedi Master Luke.",
-      "published_at": null,
+      "published_at": "2026-07-08T15:00:00Z",
       "audio_url": "../../Holotable%20Chaos/Ep.%207%20-%20State%20of%20the%20Game%20July%202026/Ep.7_State_of_the_Game_July2026.mp3",
       "audio_type": "audio/mpeg",
       "duration": "1311",
