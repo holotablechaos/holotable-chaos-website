@@ -113,7 +113,7 @@ class BuzzsproutSyncTests(unittest.TestCase):
         self.assertEqual(before, {path: path.read_bytes() for path in (self.archive, self.index)})
 
     def test_navigation_is_generated_and_updates_as_archive_grows(self):
-        # Retain representative older pages, including their manually maintained copy.
+        # Retain representative older pages (generated from the feed like every other episode page).
         self.pages.mkdir(parents=True)
         for number in (1, 17):
             shutil.copyfile(PROJECT_ROOT / "podcast" / "episodes" / f"episode-{number}.html",
@@ -138,9 +138,11 @@ class BuzzsproutSyncTests(unittest.TestCase):
         self.assertIn('href="episode-2">← Newer episode', ep1)
         self.assertNotIn("Older episode", ep1)
         self.assertIn("Droid Destruction", ep17)
-        # The hand-written page keeps its own layout and local audio; only the notes follow the feed.
-        self.assertIn("Ep.%2017%20-%20Droid%20Destruction", ep17)
-        self.assertEqual(ep17.count('class="episode-notes"'), ep17_before.count('class="episode-notes"'))
+        # Episode 17 is generated like the rest: Buzzsprout audio from the archive, one notes section.
+        self.assertIn('src="https://www.buzzsprout.com/2606659/episodes/19914949-', ep17)
+        self.assertNotIn("Holotable%20Chaos/", ep17)
+        self.assertEqual(ep17.count('class="episode-notes"'), 1)
+        self.assertEqual(ep17_before.count('class="episode-notes"'), 1)
 
         newest = self.work / "episode-20.xml"
         newest.write_text('''<rss version="2.0"><channel><item><title>Episode 20: Newest</title>

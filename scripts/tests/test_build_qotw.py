@@ -45,6 +45,21 @@ class ExtractionTests(unittest.TestCase):
         self.assertIsNone(builder.extract_question("Show notes. " + CTA))
         self.assertIsNone(builder.extract_question(None))
 
+    def test_a_question_of_several_sentences_is_read_whole_when_a_known_footer_marker_closes_it(self):
+        multi = "Which character needs a rework the most? It can be from our list or somebody else. If you have an idea, share it."
+        for closing in ("Support the show " + CTA, CTA, "Support the show"):
+            self.assertEqual(builder.extract_question(f"Notes. Question of the Week: {multi} {closing}"), multi, closing)
+        # A line break or a link still ends it, but then only the first sentence is trusted.
+        self.assertEqual(builder.extract_question(f"Question of the Week: One? Two.\nSupport the show"), "One?")
+
+    def test_a_second_label_ends_the_first_question(self):
+        notes = "Question of the Week: Which mod set? Also Question of the Week (oops): Which ship? Support the show"
+        self.assertEqual(builder.extract_question(notes), "Which mod set?")
+
+    def test_several_sentences_are_not_read_without_a_known_marker(self):
+        self.assertEqual(builder.extract_question("Question of the Week: Which team? Extra words here. Thanks for listening!"), "Which team?")
+        self.assertIsNone(builder.extract_question("Question of the Week: " + "Long words. " * 40 + "Support the show"))
+
     def test_a_reworded_footer_is_never_swallowed(self):
         question = "Which raid team surprised you most?"
         footers = [
@@ -320,12 +335,16 @@ class LiveContentTests(unittest.TestCase):
 
     def test_hand_written_history_is_preserved(self):
         manual = {entry["episode"]: entry for entry in self.payload["questions"]}
-        self.assertLessEqual(set(range(3, 19)), set(manual))
-        self.assertEqual(manual[18]["text"], "If you could get a refund on one zeta ability upgrade whose would it be?")
-        self.assertEqual(manual[6]["episode_title"], "Overrated/Underrated Teams + Hello People Joins the Show!")
+        # Only episode 19 still needs a hand entry: its show notes word the second question differently.
+        self.assertEqual(set(manual), {19})
         by_episode = {q.episode: q for q in self.state.archive}
-        for number, entry in manual.items():
-            self.assertEqual(by_episode[number].text, entry["text"])
+        self.assertEqual(by_episode[19].text, manual[19]["text"])
+        # Every other question comes from the show notes, in full (episodes 6-8 have several sentences).
+        self.assertLessEqual(set(range(3, 27)), set(by_episode))
+        self.assertEqual(by_episode[18].text, "If you could get a refund on one zeta ability upgrade whose would it be?")
+        self.assertEqual(by_episode[6].text, "If CG gave you a Relic 10 LST, who would you use it on? Zetas and Omicrons included. "
+                                             "No Journey Guide, Galactic Legend, Territory Battle, or Conquest units allowed.")
+        self.assertEqual(by_episode[6].episode_title, "Overrated/Underrated Teams")
 
     def test_every_question_appears_exactly_once(self):
         ids = [q.id for q in self.state.archive] + ([self.state.current.id] if self.state.current else [])

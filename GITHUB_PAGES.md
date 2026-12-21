@@ -13,9 +13,9 @@ python scripts/stage_pages.py --check
 python scripts/stage_pages.py
 ```
 
-The first command validates the required pages and assets, confirms every episode page points at its expected local MP3, and reports the output size without writing files. The second builds `_site/` from the explicit allowlist. Re-running it replaces `_site/` only when that folder still exactly matches the helper's prior output. `_site/` is ignored by Git because it is generated.
+The first command validates the required pages and assets, confirms every episode page plays either Buzzsprout's audio or an approved local MP3, and reports the output size without writing files. The second builds `_site/` from the explicit allowlist. Re-running it replaces `_site/` only when that folder still exactly matches the helper's prior output. `_site/` is ignored by Git because it is generated.
 
-Only the 25 website HTML pages, `styles.css`, the four browser JavaScript files, root `New Logo.JPG`, and the 17 MP3 files referenced by Episodes 1–17 are copied. The helper adds an empty `.nojekyll` file. Content data and maintenance tools remain in the repository for editing and maintenance but are not published as site files.
+Only the website HTML pages (including every episode page, all generated from the Buzzsprout feed), `styles.css`, the browser JavaScript files, root `New Logo.JPG`, and the 17 MP3 files Episodes 1–17 used to play are copied. The episode pages now play Buzzsprout's audio; the MP3s stay published at their old addresses until a later change removes them. The helper adds an empty `.nojekyll` file. Content data and maintenance tools remain in the repository for editing and maintenance but are not published as site files.
 
 ## GitHub Pages workflow
 

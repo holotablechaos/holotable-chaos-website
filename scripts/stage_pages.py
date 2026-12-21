@@ -34,8 +34,9 @@ PAGES = (
     "members/index.html",
     "members/profile.html",
     "search/index.html",
-    *(f"podcast/episodes/episode-{n}.html" for n in range(1, 18)),
 )
+# Episode pages are not listed here: every page in podcast/episodes/ and every episode in content/episodes.json
+# is staged (see make_plan), and the sync generates them all from the feed.
 ASSETS = (
     "styles.css",
     "New Logo.JPG",
@@ -73,6 +74,8 @@ ASSETS = (
     "admin/comments.js",
     "admin/topics.js",
 )
+# The MP3s the hand-written episode pages 1-17 used to play. The pages now play Buzzsprout's audio, but these
+# files are still published at their old addresses until a later change removes them.
 AUDIO_FILES = (
     "Holotable Chaos/Ep. 1 - Intro to Holotable Chaos/Episode 1 - Intro to Holotable Chaos.mp3",
     "Holotable Chaos/Ep. 2 - Best Early Game Farms/Episode 2 - Best Early Game Farms.mp3",
@@ -175,7 +178,7 @@ def make_plan(root: Path, output: Path) -> StagePlan:
     for page in episode_pages:
         episode = int(re.search(r"episode-(\d+)\.html$", page).group(1))
         actual = _expected_source_for_episode(root, episode)
-        if episode <= 17:
+        if episode <= 17 and actual:
             expected = AUDIO_FILES[episode - 1]
             if actual != expected:
                 raise ValueError(f"Episode {episode} references {actual!r}, but the approved path is {expected!r}")

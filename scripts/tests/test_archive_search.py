@@ -25,16 +25,14 @@ class ArchiveSearchTests(unittest.TestCase):
         self.assertIn('option value="getting-started"', page)
         self.assertIn('option value="roster-farming"', page)
 
-    def test_all_manual_archive_cards_have_topic_classifications(self):
+    def test_every_archive_card_is_generated_and_has_topic_classifications(self):
         page = (ROOT / "podcast" / "index.html").read_text(encoding="utf-8")
-        page = re.sub(
-            r"<!-- BUZZSPROUT_IMPORTS_START -->.*?<!-- BUZZSPROUT_IMPORTS_END -->",
-            "",
-            page,
-            flags=re.DOTALL,
-        )
-        cards = re.findall(r'<article class="episode-card"([^>]*)>', page)
-        self.assertEqual(len(cards), 17)
+        generated = re.search(r"<!-- BUZZSPROUT_IMPORTS_START -->(.*?)<!-- BUZZSPROUT_IMPORTS_END -->", page, re.DOTALL).group(1)
+        outside = page.replace(generated, "")
+        self.assertEqual(re.findall(r'<article class="episode-card"', outside), [])   # no hand-written cards left
+        cards = re.findall(r'<article class="episode-card"([^>]*)>', generated)
+        archived = syncer.read_archive(ROOT / "content" / "episodes.json")["episodes"]
+        self.assertEqual(len(cards), len(archived))
         self.assertTrue(all(re.search(r'data-topics="[^"]+"', attributes) for attributes in cards))
 
     def test_new_rss_cards_include_full_search_text_and_topic_filters(self):
