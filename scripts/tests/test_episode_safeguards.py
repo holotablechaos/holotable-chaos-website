@@ -132,15 +132,79 @@ class SafeguardTests(unittest.TestCase):
 
     def test_a_title_with_a_fixed_typo_is_the_same_episode_but_a_different_title_is_not(self):
         items = full_feed()
-        items[1] = {**items[1], "guid": "Fiction-REUP-4", "title": "Fiction Episode 4 | Topick 4"}   # a typo fixed
-        self.assertEqual(self.site.sync(items)["added"], 0)
+        items[1] = {**items[1], "guid": "Fiction-REUP-4", "title": "Fiction Episode 4 | Topick 4"}   # a typo
+        result = self.site.sync(items)
+        self.assertEqual(result["added"], 0)
         self.assertEqual(self.site.episode(4)["alternate_guids"], ["Fiction-REUP-4"])
+        # Same episode, but the wording changed: the stored title is kept and the change is reported.
+        self.assertEqual(self.site.episode(4)["title"], "Fiction Episode 4 | Topic 4")
+        self.assertEqual(len(result["warnings"]), 1)
+        self.assertIn("Title held for Episode 4", result["warnings"][0])
         items[0] = {**items[0], "guid": "Fiction-REUP-5", "title": "Something Else Altogether Now"}  # not alike
         result = self.site.sync(items)
         self.assertEqual(result["added"], 0)            # not newer than the newest episode: held back, not archived
-        self.assertEqual(len(result["warnings"]), 1)
+        self.assertEqual(len(result["warnings"]), 2)
+        self.assertIn("Held back, not archived", result["warnings"][1])
         self.assertEqual(self.site.episode(5)["title"], "Fiction Episode 5 | Topic 5")
         self.assertEqual(len(self.site.data()["episodes"]), 5)
+
+    def test_titles_follow_the_feed_only_for_case_ampersand_punctuation_or_spacing(self):
+        allowed = {
+            5: "fiction episode 5 | topic 5",          # case
+            4: "Fiction Episode 4 / Topic 4",          # punctuation
+            3: "Fiction Episode 3 |Topic 3",           # spaces
+        }
+        archive = self.site.data()
+        archive["episodes"][3]["title"] = "Fiction Episode 2 | Topic 2 and More"   # number 2: "and" in the archive
+        self.site.archive.write_text(json.dumps(archive), encoding="utf-8")
+        items = full_feed()
+        for item in items:
+            if item["number"] in allowed:
+                item["title"] = allowed[item["number"]]
+            if item["number"] == 2:
+                item["title"] = "Fiction Episode 2 | Topic 2 & More"
+        result = self.site.sync(items)
+        self.assertEqual(result["warnings"], [])
+        for number, title in allowed.items():
+            self.assertEqual(self.site.episode(number)["title"], title)
+        self.assertEqual(self.site.episode(2)["title"], "Fiction Episode 2 | Topic 2 & More")
+        self.assertIn("Topic 2 &amp; More", (self.site.pages / "episode-2.html").read_text(encoding="utf-8"))
+
+    def test_a_reworded_title_is_held_and_reported_but_the_description_still_updates(self):
+        items = full_feed()
+        for item in items:
+            if item["number"] == 3:
+                item.update(title="Fiction Episode 3 | Topic Three", description="Fresh notes for three.")
+        before_page = (self.site.pages / "episode-3.html").read_text(encoding="utf-8")
+        result = self.site.sync(items)
+        ep = self.site.episode(3)
+        self.assertEqual((ep["episode_number"], ep["title"]), (3, "Fiction Episode 3 | Topic 3"))
+        self.assertEqual(ep["description"], "Fresh notes for three.")
+        self.assertEqual(ep["summary"], "Fresh notes for three.")
+        self.assertEqual(len(result["warnings"]), 1)
+        self.assertIn('Title held for Episode 3: the site keeps "Fiction Episode 3 | Topic 3"', result["warnings"][0])
+        self.assertIn('"Fiction Episode 3 | Topic Three"', result["warnings"][0])
+        page = (self.site.pages / "episode-3.html").read_text(encoding="utf-8")
+        self.assertNotEqual(page, before_page)
+        self.assertIn("Fresh notes for three.", page)
+        self.assertIn("Fiction Episode 3 | Topic 3</h1>", page)
+        self.assertEqual(sorted(p.name for p in self.site.pages.glob("episode-*.html")),
+                         [f"episode-{n}.html" for n in range(1, 6)])     # no page renamed or added
+
+    def test_a_hand_written_episode_takes_new_show_notes_on_every_change(self):
+        archive = self.site.data()
+        for entry in archive["episodes"]:
+            if entry["episode_number"] == 2:
+                entry["source"] = "manual"
+                entry["alternate_guids"] = []
+        self.site.archive.write_text(json.dumps(archive), encoding="utf-8")
+        for notes in ("First rewrite.", "Second rewrite."):
+            items = full_feed()
+            for item in items:
+                if item["number"] == 2:
+                    item["description"] = notes
+            self.assertEqual(self.site.sync(items)["warnings"], [])
+            self.assertEqual(self.site.episode(2)["description"], notes)
 
     def test_a_guid_that_changes_while_number_and_title_stay_is_the_same_episode(self):
         items = full_feed()

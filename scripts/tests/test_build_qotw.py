@@ -213,6 +213,39 @@ class RotationTests(unittest.TestCase):
             state, _ = builder.build_site(self.payload, self.episodes, project_root=root, allow_retreat=True)
             self.assertEqual(state.current.episode, 3)
 
+    def test_a_published_question_is_not_changed_by_new_show_notes(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = self._site(temp_dir)
+            with_four = self.episodes + [episode(4, "Four?")]
+            builder.build_site(self.payload, with_four, project_root=root)
+            before = {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+            # A reupload rewrites episode 4's show notes with a different question.
+            reworded = self.episodes + [episode(4, "Four, reworded?")]
+            state, changed = builder.build_site(self.payload, reworded, project_root=root)
+            self.assertEqual(changed, [])
+            self.assertEqual(before, {p: p.read_bytes() for p in root.rglob("*") if p.is_file()})
+            self.assertEqual(state.current.text, "Four?")
+            self.assertEqual([w for w in state.warnings if "kept as published" in w], [
+                'Question of the Week for episode 4 kept as published: "Four?". The show notes now say: '
+                '"Four, reworded?". To use the new wording, add it to content/qotw.json.'])
+            # The line removed from the show notes: still kept, and reported.
+            state, _ = builder.build_site(self.payload, self.episodes + [episode(4)], project_root=root)
+            self.assertEqual(state.current.text, "Four?")
+            self.assertTrue(any("episode 4 kept as published" in w and "(no question)" in w for w in state.warnings))
+            # A hand-written entry still wins: that is how to change a published question on purpose.
+            fixed = {**self.payload, "questions": self.payload["questions"] + [{"episode": 4, "text": "Four, fixed?"}]}
+            state, _ = builder.build_site(fixed, reworded, project_root=root)
+            self.assertEqual(state.current.text, "Four, fixed?")
+            self.assertFalse(any("kept as published" in w for w in state.warnings))
+
+    def test_unchanged_and_new_questions_give_no_difference_warning(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = self._site(temp_dir)
+            builder.build_site(self.payload, self.episodes, project_root=root)
+            state, _ = builder.build_site(self.payload, self.episodes + [episode(4, "Four?")], project_root=root)
+            self.assertEqual(state.current.text, "Four?")
+            self.assertFalse(any("kept as published" in w for w in state.warnings))
+
     def test_retired_episodes_must_be_numbers(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = self._site(temp_dir)

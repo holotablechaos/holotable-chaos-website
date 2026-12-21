@@ -8,6 +8,10 @@ Questions come from two places, merged per episode:
 2. Hand-written entries in content/qotw.json, which always win. Use them for
    episodes whose show notes don't include the question, or to fix wording.
 
+A question taken from show notes never changes once the site has published it
+(community/qotw.json): if the show notes later say something else, the published
+text is kept and the build warns with the old and new wording.
+
 The newest episode with a question is the open question; every earlier one is
 archived. Nothing is stored about which question is "current", so the build is
 deterministic and safe to rerun: if no new episode has arrived, the output is
@@ -151,8 +155,16 @@ def _validate_manual(payload: dict[str, Any]) -> tuple[dict[int, dict[str, Any]]
     return manual, set(no_question)
 
 
-def resolve(payload: dict[str, Any], episodes: list[dict[str, Any]]) -> QotwState:
-    """Merge show notes with hand-written entries and decide the open question."""
+def resolve(payload: dict[str, Any], episodes: list[dict[str, Any]],
+            published: dict[int, str] | None = None) -> QotwState:
+    """Merge show notes with hand-written entries and decide the open question.
+
+    `published` is the question text the site already shows for each episode (community/qotw.json). A
+    question taken from show notes never changes once published: if the show notes now say something else
+    (or no longer have the line), the published text is kept and the difference is reported as a warning.
+    Hand-written entries in content/qotw.json still win, so that is how to change a published question.
+    """
+    published = published or {}
     manual, no_question = _validate_manual(payload)
     catalog: dict[int, dict[str, Any]] = {}
     for record in episodes:
@@ -162,11 +174,20 @@ def resolve(payload: dict[str, Any], episodes: list[dict[str, Any]]) -> QotwStat
 
     questions: list[Question] = []
     without_question: list[tuple[int, str]] = []
+    held: list[str] = []
     for number in sorted(set(catalog) | set(manual)):
         record = catalog.get(number, {})
         entry = manual.get(number)
         title = ((entry or {}).get("episode_title") or record.get("title") or f"Episode {number}").strip()
         text = entry["text"].strip() if entry else (None if number in no_question else extract_question(record.get("description")))
+        kept = published.get(number)
+        if not entry and number not in no_question and kept and text != kept:
+            held.append(
+                f"Question of the Week for episode {number} kept as published: \"{kept}\". The show notes now say: "
+                + (f"\"{text}\"." if text else "(no question).")
+                + " To use the new wording, add it to content/qotw.json."
+            )
+            text = kept
         if text:
             questions.append(Question(number, title, text, record.get("published_at") or None))
         else:
@@ -182,7 +203,7 @@ def resolve(payload: dict[str, Any], episodes: list[dict[str, Any]]) -> QotwStat
             f"Add the question to content/qotw.json (or list {latest} in no_question_episodes if it had none)."
         )
     archive = list(reversed(questions[:-1]))
-    return QotwState(current, archive, without_question, warnings)
+    return QotwState(current, archive, without_question, held + warnings)
 
 
 # ------------------------------------------------------------------------ render
@@ -401,6 +422,22 @@ def render_feed(state: QotwState) -> str:
     return json.dumps(feed, ensure_ascii=False, indent=2) + "\n"
 
 
+def published_questions(project_root: Path) -> dict[int, str]:
+    """The question text the site shows now for each episode, from the last published community/qotw.json."""
+    try:
+        data = json.loads((project_root / "community" / "qotw.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    texts: dict[int, str] = {}
+    for item in (data.get("questions") if isinstance(data, dict) else None) or []:
+        if not isinstance(item, dict):
+            continue
+        number, text = item.get("episode"), item.get("text")
+        if isinstance(number, int) and not isinstance(number, bool) and isinstance(text, str) and text.strip():
+            texts[number] = text.strip()
+    return texts
+
+
 def previous_open_episode(project_root: Path) -> int | None:
     """The episode whose question the site is showing now, from the last published community/qotw.json."""
     try:
@@ -437,7 +474,7 @@ def check_moves_forward(payload: dict[str, Any], state: QotwState, project_root:
 def build_site(payload: dict[str, Any], episodes: list[dict[str, Any]], project_root: Path = ROOT,
                allow_retreat: bool = False) -> tuple[QotwState, list[Path]]:
     """Write the page and both previews. Returns the state and the files that changed."""
-    state = resolve(payload, episodes)
+    state = resolve(payload, episodes, published_questions(project_root))
     if not allow_retreat:
         check_moves_forward(payload, state, project_root)
     home = project_root / "index.html"

@@ -235,6 +235,13 @@ def title_key(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", value.lower())
 
 
+def title_variant_key(value: str) -> str:
+    """A title with only case, "&"/"and", punctuation and spaces taken out. Two titles with the same key differ
+    only in those, so the feed's spelling may replace the stored one. (Unlike title_key, an "Episode N:" prefix
+    or any other wording counts as a real difference.)"""
+    return re.sub(r"[^a-z0-9]+", "", str(value or "").lower().replace("&", " and "))
+
+
 def _similar_titles(first: str, second: str) -> bool:
     a, b = title_key(first), title_key(second)
     return bool(a and b) and (a == b or SequenceMatcher(None, a, b).ratio() >= SIMILAR_TITLE)
@@ -276,36 +283,42 @@ def newest_published(episodes: list[dict[str, Any]]) -> str | None:
     return max(dates) if dates else None
 
 
-def _refresh_from_feed(match: dict[str, Any], item: dict[str, Any]) -> int:
+def _refresh_from_feed(match: dict[str, Any], item: dict[str, Any], warnings: list[str] | None = None) -> int:
     """Bring an archived episode up to date with the feed item it matched; returns how many fields changed.
 
     Empty fields are filled, never the other way round: a value the feed leaves out never empties one we
     have, and a known publish time, length, audio source, link or artwork is never replaced (badges and the
-    local MP3s depend on them). The description, its summary and the title follow the feed, so an episode
-    you reupload with new show notes shows them; an empty feed value changes nothing.
+    local MP3s depend on them). The description and its summary follow the feed for every matched episode,
+    so new show notes reach the site (and the page is rebuilt); an empty feed value changes nothing.
+    The title follows the feed only when the two differ just in case, "&"/"and", punctuation or spaces.
+    Any other title change is held: the stored title stays and the difference goes to `warnings`.
+    The episode's number and URL never change here.
     """
     changed = 0
     guid = item["guid"]
-    reupload = False
     if guid != match.get("guid") and guid not in match.setdefault("alternate_guids", []):
         match["alternate_guids"].append(guid)
         changed += 1
-        reupload = True  # a feed item this episode has never been matched to
     for field in ("published_at", "audio_url", "audio_type", "duration", "link", "artwork_url"):
         if not match.get(field) and item.get(field):
             match[field] = item[field]
             changed += 1
-    # Imported episodes always follow the feed. A hand-maintained episode (source "manual") takes the feed's
-    # title and description only when it is matched to a feed item for the first time: that is the reupload.
-    if match.get("source") == "buzzsprout" or reupload:
-        description = item.get("description") or ""
-        if description and description != match.get("description"):
-            match["description"] = description
-            match["summary"] = _clean_summary(description)
+    description = item.get("description") or ""
+    if description and description != match.get("description"):
+        match["description"] = description
+        match["summary"] = _clean_summary(description)
+        changed += 1
+    title = item.get("title") or ""
+    if title and title != match.get("title"):
+        if title_variant_key(title) == title_variant_key(match.get("title", "")):
+            match["title"] = title
             changed += 1
-        if item.get("title") and item["title"] != match.get("title"):
-            match["title"] = item["title"]
-            changed += 1
+        elif warnings is not None:
+            warnings.append(
+                f"Title held for Episode {match.get('episode_number')}: the site keeps \"{match.get('title')}\"; the feed "
+                f"now says \"{title}\" ({guid}). Titles only follow the feed when they differ in case, \"&\"/\"and\", "
+                "punctuation or spaces. To use the new title, change it in content/episodes.json."
+            )
     return changed
 
 
@@ -345,7 +358,7 @@ def merge_items(archive: dict[str, Any], feed_items: list[dict[str, Any]],
         seen_in_feed.add(guid)
         match = _match_item(episodes, item)
         if match:
-            updated += _refresh_from_feed(match, item)
+            updated += _refresh_from_feed(match, item, warnings)
             continue
 
         # Not an episode we know. A genuinely new episode is newer than everything archived. One that is
