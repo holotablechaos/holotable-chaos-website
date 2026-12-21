@@ -1,30 +1,30 @@
 {
   "schema": 1,
-  "current_episode": 26,
+  "current_episode": 27,
   "questions": [
     {
       "episode": 3,
       "episode_title": "How I Would Have Started",
       "text": "Who should the next GL be after GL Mando?",
-      "published_at": null
+      "published_at": "2026-06-01T04:00:00Z"
     },
     {
       "episode": 4,
       "episode_title": "Finding a Good Guild",
       "text": "What is the most important guild event?",
-      "published_at": null
+      "published_at": "2026-06-08T04:00:00Z"
     },
     {
       "episode": 5,
       "episode_title": "Carson Teva First Impressions",
       "text": "If you could relic an entire faction as a new player, which one would it be?",
-      "published_at": null
+      "published_at": "2026-06-17T04:00:00Z"
     },
     {
       "episode": 6,
       "episode_title": "Overrated/Underrated Teams + Hello People Joins the Show!",
       "text": "If CG gave you a Relic 10 LST, who would you use it on? Zetas and Omicrons included. No Journey Guide, Galactic Legend, Territory Battle, or Conquest units allowed.",
-      "published_at": null
+      "published_at": "2026-06-22T04:00:00Z"
     },
     {
       "episode": 7,
@@ -145,6 +145,12 @@
       "episode_title": "Two GL Lifters in One Year?! | Bib Fortuna Kit Breakdown",
       "text": "What other teams deserve a Conquest lifter in the near future?",
       "published_at": "2026-12-15T01:00:00Z"
+    },
+    {
+      "episode": 27,
+      "episode_title": "Every Era Ranked | Which One Was Actually the Best?",
+      "text": "What was your favorite era?",
+      "published_at": "2026-12-21T05:00:00Z"
     }
   ]
 }
