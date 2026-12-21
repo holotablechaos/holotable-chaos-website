@@ -320,12 +320,15 @@ class LiveContentTests(unittest.TestCase):
 
     def test_hand_written_history_is_preserved(self):
         manual = {entry["episode"]: entry for entry in self.payload["questions"]}
-        self.assertLessEqual(set(range(3, 19)), set(manual))
-        self.assertEqual(manual[18]["text"], "If you could get a refund on one zeta ability upgrade whose would it be?")
+        # Hand entries remain where the show notes lack the question or word it differently.
+        self.assertLessEqual(set(range(6, 16)) | {19}, set(manual))
         self.assertEqual(manual[6]["episode_title"], "Overrated/Underrated Teams + Hello People Joins the Show!")
         by_episode = {q.episode: q for q in self.state.archive}
         for number, entry in manual.items():
             self.assertEqual(by_episode[number].text, entry["text"])
+        # Every episode from 3 on has its question, from a hand entry or the show notes.
+        self.assertLessEqual(set(range(3, 21)), set(by_episode))
+        self.assertEqual(by_episode[18].text, "If you could get a refund on one zeta ability upgrade whose would it be?")
 
     def test_every_question_appears_exactly_once(self):
         ids = [q.id for q in self.state.archive] + ([self.state.current.id] if self.state.current else [])
