@@ -429,6 +429,28 @@ class ReuploadTests(unittest.TestCase):
         self.assertNotIn("Fiction-3.mp3", page)
         self.assertEqual(sorted(p.name for p in self.site.pages.glob("episode-*.html")), [f"episode-{n}.html" for n in range(1, 6)])
 
+    def test_a_reupload_that_is_shorter_replaces_the_length_and_reaches_the_episode_list(self):
+        import build_episode_index
+        for shorter in (590, 300):                       # a trim of ten seconds, and one that cuts the episode in half
+            site = Site(5)
+            self.addCleanup(site.cleanup)
+            site.sync(full_feed())
+            items = [{"guid": "Fiction-REUP-3", "number": 3, "title": "Fiction Episode 3 | Topic 3", "day": 3, "duration": shorter}
+                     if i["number"] == 3 else i for i in full_feed()]
+            site.sync(items)
+            self.assertEqual(str(site.episode(3)["duration"]), str(shorter))
+            self.assertEqual(site.episode(3)["audio_url"], "https://audio.example.test/Fiction-REUP-3.mp3")
+            staged = Path(site.dir.name) / "staged"
+            (staged / "podcast" / "episodes").mkdir(parents=True)
+            for page in site.pages.glob("episode-*.html"):
+                (staged / "podcast" / "episodes" / page.name).write_text("x", encoding="utf-8")
+            listed = {e["number"]: e for e in build_episode_index.build(site.data(), staged)["episodes"]}
+            self.assertEqual(listed[3]["duration_seconds"], shorter)
+            self.assertEqual(listed[3]["published_at"], iso(3))
+            before = site.snapshot()
+            site.sync(items)                             # a rerun changes nothing
+            self.assertEqual(site.snapshot(), before)
+
     def test_a_rerun_of_the_same_feed_changes_nothing(self):
         items = self.reupload()
         self.site.sync(items)
