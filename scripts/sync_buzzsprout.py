@@ -295,8 +295,12 @@ def _refresh_from_feed(match: dict[str, Any], item: dict[str, Any], warnings: li
     """Bring an archived episode up to date with the feed item it matched; returns how many fields changed.
 
     Empty fields are filled, never the other way round: a value the feed leaves out never empties one we
-    have, and a known publish time, length, audio source, link or artwork is never replaced (badges and the
-    local MP3s depend on them). The description and its summary follow the feed for every matched episode,
+    have, and a known publish time or link is never replaced (badges depend on the publish time).
+    A REUPLOAD is a feed item that matched this episode by number or title but carries a guid the episode
+    has never had. Its guid is stored as an alternate guid, and its enclosure (audio URL and type), length
+    and artwork supersede the old ones, because the old file is gone or replaced on Buzzsprout. An item whose
+    guid is already known (the episode's own or an alternate) is not a reupload and changes none of these.
+    The description and its summary follow the feed for every matched episode,
     so new show notes reach the site (and the page is rebuilt); an empty feed value changes nothing.
     The title follows the feed only when the two differ just in case, "&"/"and", punctuation or spaces.
     Any other title change is held: the stored title stays and the difference goes to `warnings`.
@@ -304,9 +308,14 @@ def _refresh_from_feed(match: dict[str, Any], item: dict[str, Any], warnings: li
     """
     changed = 0
     guid = item["guid"]
-    if guid != match.get("guid") and guid not in match.setdefault("alternate_guids", []):
+    reupload = guid != match.get("guid") and guid not in match.setdefault("alternate_guids", [])
+    if reupload:
         match["alternate_guids"].append(guid)
         changed += 1
+        for field in ("audio_url", "audio_type", "duration", "artwork_url"):
+            if item.get(field) and item[field] != match.get(field):   # a value the feed leaves out never empties one
+                match[field] = item[field]
+                changed += 1
     for field in ("published_at", "audio_url", "audio_type", "duration", "link", "artwork_url"):
         if not match.get(field) and item.get(field):
             match[field] = item[field]

@@ -69,8 +69,10 @@ class BuzzsproutSyncTests(unittest.TestCase):
         # The feed is the source of truth for the show notes: reuploaded copy replaces the old copy.
         self.assertEqual(updated_17["description"], "Feed copy for episode 17 must not replace its manually maintained notes.")
         self.assertNotEqual(updated_17["description"], manual_17["description"])
-        self.assertEqual(updated_17["audio_url"], manual_17["audio_url"])
         self.assertIn("buzzsprout-17000017", updated_17["alternate_guids"])
+        # A feed item with a guid the episode never had is a reupload: its enclosure supersedes the old audio.
+        self.assertEqual(updated_17["audio_url"], "https://www.buzzsprout.com/2606659/episodes/17000017-droid-destruction.mp3")
+        self.assertNotEqual(updated_17["audio_url"], manual_17["audio_url"])
         self.assertTrue((self.pages / "episode-18.html").exists())
         self.assertTrue((self.pages / "episode-19.html").exists())
         rendered_index = self.index.read_text(encoding="utf-8")
@@ -139,7 +141,7 @@ class BuzzsproutSyncTests(unittest.TestCase):
         self.assertNotIn("Older episode", ep1)
         self.assertIn("Droid Destruction", ep17)
         # Episode 17 is generated like the rest: Buzzsprout audio from the archive, one notes section.
-        self.assertIn('src="https://www.buzzsprout.com/2606659/episodes/19914949-', ep17)
+        self.assertIn('src="https://www.buzzsprout.com/2606659/episodes/17000017-droid-destruction.mp3"', ep17)   # the reupload's audio
         self.assertNotIn("Holotable%20Chaos/", ep17)
         self.assertEqual(ep17.count('class="episode-notes"'), 1)
         self.assertEqual(ep17_before.count('class="episode-notes"'), 1)
