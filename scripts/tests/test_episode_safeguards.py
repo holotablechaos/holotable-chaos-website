@@ -37,6 +37,7 @@ def feed_xml(items):
             f"<pubDate>{rfc(it['day'], it.get('hour', 10))}</pubDate>"
             f"<enclosure url=\"https://audio.example.test/{it['guid']}.mp3\" type=\"audio/mpeg\" />"
             f"<itunes:duration>{it.get('duration', 600)}</itunes:duration>"
+            + (f"<itunes:image href=\"{it['artwork']}\" />" if it.get("artwork") else "") +
             f"<description>{escape(it.get('description', 'Notes for ' + it['title']))}</description>{number}</item>"
         )
     return ('<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>Fictional Show</title>'
@@ -391,6 +392,132 @@ class SafeguardTests(unittest.TestCase):
         archive = self.site.data()
         self.site.sync(items)
         self.assertEqual(self.site.episode(5)["description"], archive["episodes"][0]["description"])
+
+
+class ReuploadTests(unittest.TestCase):
+    """A feed item that matches an episode by number or title but has a new guid is a reupload: its enclosure,
+    length and artwork supersede the old ones. Fictional data only."""
+
+    def setUp(self):
+        self.site = Site(5)
+        self.addCleanup(self.site.cleanup)
+        archive = self.site.data()
+        for entry in archive["episodes"]:
+            entry["artwork_url"] = f"https://art.example.test/old-{entry['episode_number']}.jpg"
+            entry["link"] = f"https://example.test/old-{entry['episode_number']}"
+        self.site.archive.write_text(json.dumps(archive), encoding="utf-8")
+        self.site.sync(full_feed())   # baseline: nothing to change
+
+    def reupload(self, number=3, **changes):
+        item = {"guid": f"Fiction-REUP-{number}", "number": number, "title": f"Fiction Episode {number} | Topic {number}",
+                "day": number, "duration": 725, "artwork": "https://art.example.test/new-3.jpg", **changes}
+        return [item if i["number"] == number else i for i in full_feed()]
+
+    def test_a_reupload_replaces_the_audio_length_and_artwork_and_stores_the_new_guid(self):
+        result = self.site.sync(self.reupload())
+        ep = self.site.episode(3)
+        self.assertEqual((result["added"], result["held"]), (0, []))
+        self.assertEqual(ep["alternate_guids"], ["Fiction-REUP-3"])
+        self.assertEqual(ep["guid"], "Fiction-3")                                 # the episode keeps its identity
+        self.assertEqual(ep["audio_url"], "https://audio.example.test/Fiction-REUP-3.mp3")
+        self.assertEqual(ep["audio_type"], "audio/mpeg")
+        self.assertEqual(str(ep["duration"]), "725")
+        self.assertEqual(ep["artwork_url"], "https://art.example.test/new-3.jpg")
+        self.assertEqual((ep["episode_number"], ep["published_at"], ep["link"]), (3, iso(3), "https://example.test/old-3"))
+        page = (self.site.pages / "episode-3.html").read_text(encoding="utf-8")
+        self.assertIn('src="https://audio.example.test/Fiction-REUP-3.mp3"', page)
+        self.assertNotIn("Fiction-3.mp3", page)
+        self.assertEqual(sorted(p.name for p in self.site.pages.glob("episode-*.html")), [f"episode-{n}.html" for n in range(1, 6)])
+
+    def test_a_rerun_of_the_same_feed_changes_nothing(self):
+        items = self.reupload()
+        self.site.sync(items)
+        before = self.site.snapshot()
+        result = self.site.sync(items)
+        self.assertEqual((result["added"], result["metadata_filled"], result["held"], result["warnings"]), (0, 0, [], []))
+        self.assertEqual(self.site.snapshot(), before)
+
+    def test_the_old_item_still_in_the_feed_does_not_undo_the_reupload(self):
+        items = self.reupload() + [i for i in full_feed() if i["number"] == 3]    # both the old and the new item are listed
+        for _ in range(2):
+            self.site.sync(items)
+            ep = self.site.episode(3)
+            self.assertEqual(ep["audio_url"], "https://audio.example.test/Fiction-REUP-3.mp3")
+            self.assertEqual(str(ep["duration"]), "725")
+
+    def test_an_item_with_a_known_guid_is_not_a_reupload(self):
+        archive = self.site.data()
+        next(e for e in archive["episodes"] if e["episode_number"] == 3)["alternate_guids"] = ["Fiction-KNOWN"]
+        self.site.archive.write_text(json.dumps(archive), encoding="utf-8")
+        items = [{**i, "guid": "Fiction-KNOWN", "duration": 999} if i["number"] == 3 else i for i in full_feed()]
+        before = self.site.episode(3)
+        self.site.sync(items)
+        after = self.site.episode(3)
+        self.assertEqual((after["audio_url"], after["duration"], after["artwork_url"]), (before["audio_url"], before["duration"], before["artwork_url"]))
+
+    def test_a_reupload_matched_by_title_alone_is_applied_and_one_matched_by_a_similar_title_too(self):
+        no_number = [{**i, "guid": "Fiction-REUP-2", "number": None, "duration": 950} if i["number"] == 2 else i for i in full_feed()]
+        self.site.sync(no_number)
+        self.assertEqual(str(self.site.episode(2)["duration"]), "950")
+        similar = [{**i, "guid": "Fiction-REUP-4", "title": "Fiction Episode 4 | Topic 4 and More", "duration": 575} if i["number"] == 4 else i
+                   for i in full_feed()]
+        archive = self.site.data()
+        next(e for e in archive["episodes"] if e["episode_number"] == 4)["title"] = "Fiction Episode 4 | Topic 4 & More"   # "&" here, "and" in the feed
+        self.site.archive.write_text(json.dumps(archive), encoding="utf-8")
+        self.site.sync(similar)
+        self.assertEqual(str(self.site.episode(4)["duration"]), "575")
+
+    def test_a_held_item_and_an_unmatched_item_never_change_an_episode(self):
+        before = self.site.episode(3)
+        # Not newer than the newest and matching nothing: held. It borrows episode 3's number-free look but is not it.
+        held = {"guid": "Fiction-STRAY", "number": None, "title": "A Completely Unrelated Name", "day": 3, "hour": 23, "duration": 111,
+                "artwork": "https://art.example.test/stray.jpg"}
+        # A new episode with the wrong number: held.
+        wrong = {"guid": "Fiction-NINE", "number": 9, "title": "Fiction Episode Nine", "day": 9, "duration": 222}
+        result = self.site.sync([wrong, held] + full_feed())
+        self.assertEqual(sorted(h["guid"] for h in result["held"]), ["Fiction-NINE", "Fiction-STRAY"])
+        after = self.site.episode(3)
+        self.assertEqual({k: after[k] for k in ("audio_url", "duration", "artwork_url", "alternate_guids")},
+                         {k: before[k] for k in ("audio_url", "duration", "artwork_url", "alternate_guids")})
+        self.assertEqual(len(self.site.data()["episodes"]), 5)
+
+    def test_a_value_the_reupload_leaves_out_never_empties_what_is_known(self):
+        item = {"guid": "Fiction-REUP-3", "number": 3, "title": "Fiction Episode 3 | Topic 3", "day": 3, "duration": ""}
+        before = self.site.episode(3)
+        self.site.sync([item if i["number"] == 3 else i for i in full_feed()])
+        after = self.site.episode(3)
+        self.assertEqual(after["alternate_guids"], ["Fiction-REUP-3"])
+        self.assertEqual(after["duration"], before["duration"])                       # no length given: the old one stays
+        self.assertEqual(after["artwork_url"], before["artwork_url"])                 # no artwork given: the old one stays
+        self.assertEqual(after["audio_url"], "https://audio.example.test/Fiction-REUP-3.mp3")
+
+    def test_a_reupload_with_a_near_title_applies_its_audio_and_warns_about_the_title(self):
+        result = self.site.sync(self.reupload(title="Fiction Episode 3 | Topick 3"))      # a typo fixed: same episode, new wording
+        ep = self.site.episode(3)
+        self.assertEqual(ep["title"], "Fiction Episode 3 | Topic 3")                      # the stored title stays
+        self.assertEqual(ep["audio_url"], "https://audio.example.test/Fiction-REUP-3.mp3")
+        self.assertEqual((result["held"], len(result["warnings"])), ([], 1))
+
+    def test_a_reupload_with_an_unrelated_title_does_not_match_and_changes_nothing(self):
+        before = self.site.snapshot()
+        result = self.site.sync(self.reupload(title="Fiction Episode 3 | A Whole New Name"))
+        self.assertEqual([h["guid"] for h in result["held"]], ["Fiction-REUP-3"])          # held (not newer), never applied
+        self.assertEqual(self.site.episode(3)["audio_url"], "https://audio.example.test/Fiction-3.mp3")
+        self.assertEqual(self.site.snapshot()["episodes.json"].count(b"Fiction-REUP-3"), 1)  # only the held-item memory mentions it
+        self.assertEqual({k: v for k, v in self.site.snapshot().items() if k != "episodes.json"},
+                         {k: v for k, v in before.items() if k != "episodes.json"})
+
+    def test_the_new_length_reaches_the_episode_list_the_database_reads(self):
+        import build_episode_index
+        self.site.sync(self.reupload())
+        site = Path(self.site.dir.name) / "staged"
+        (site / "podcast" / "episodes").mkdir(parents=True)
+        for page in self.site.pages.glob("episode-*.html"):
+            (site / "podcast" / "episodes" / page.name).write_text("x", encoding="utf-8")
+        listed = {e["number"]: e for e in build_episode_index.build(self.site.data(), site)["episodes"]}
+        self.assertEqual(listed[3]["duration_seconds"], 725)
+        self.assertEqual(listed[3]["published_at"], iso(3))                              # the publish time is untouched
+        self.assertEqual(listed[4]["duration_seconds"], 600)
 
 
 class HeldMemoryTests(unittest.TestCase):
