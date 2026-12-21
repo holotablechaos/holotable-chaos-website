@@ -94,6 +94,12 @@ def parse_date(value: str) -> str | None:
         return None
 
 
+def feed_episode_number(item: ET.Element) -> int | None:
+    """The number the feed itself gives (<itunes:episode>), or None. A number in the title text is not one."""
+    number = child_text(item, "itunes:episode")
+    return int(number) if number.isdigit() and int(number) > 0 else None
+
+
 def episode_number(item: ET.Element, title: str) -> int | None:
     number = child_text(item, "itunes:episode")
     if number.isdigit() and int(number) > 0:
@@ -137,6 +143,7 @@ def parse_feed(xml_bytes: bytes) -> list[dict[str, Any]]:
             {
                 "guid": guid,
                 "episode_number": episode_number(item, title),
+                "feed_number": feed_episode_number(item),
                 "title": plain_text(title),
                 "description": plain_text(description),
                 "published_at": parse_date(child_text(item, "pubDate")),
@@ -283,7 +290,8 @@ def newest_published(episodes: list[dict[str, Any]]) -> str | None:
     return max(dates) if dates else None
 
 
-def _refresh_from_feed(match: dict[str, Any], item: dict[str, Any], warnings: list[str] | None = None) -> int:
+def _refresh_from_feed(match: dict[str, Any], item: dict[str, Any], warnings: list[str] | None = None,
+                       held: list[dict[str, Any]] | None = None) -> int:
     """Bring an archived episode up to date with the feed item it matched; returns how many fields changed.
 
     Empty fields are filled, never the other way round: a value the feed leaves out never empties one we
@@ -313,20 +321,46 @@ def _refresh_from_feed(match: dict[str, Any], item: dict[str, Any], warnings: li
         if title_variant_key(title) == title_variant_key(match.get("title", "")):
             match["title"] = title
             changed += 1
-        elif warnings is not None:
-            warnings.append(
-                f"Title held for Episode {match.get('episode_number')}: the site keeps \"{match.get('title')}\"; the feed "
-                f"now says \"{title}\" ({guid}). Titles only follow the feed when they differ in case, \"&\"/\"and\", "
-                "punctuation or spaces. To use the new title, change it in content/episodes.json."
-            )
+        else:
+            _hold(held, warnings, item,
+                  f"title change held for Episode {match.get('episode_number')} (the site keeps \"{match.get('title')}\")",
+                  f"Title held for Episode {match.get('episode_number')}: the site keeps \"{match.get('title')}\"; the feed "
+                  f"now says \"{title}\" ({guid}). Titles only follow the feed when they differ in case, \"&\"/\"and\", "
+                  "punctuation or spaces. To use the new title, change it in content/episodes.json.",
+                  episode=match.get("episode_number"))
     return changed
 
 
+def _hold(held: list[dict[str, Any]] | None, warnings: list[str] | None, item: dict[str, Any], reason: str,
+          message: str, episode: int | None = None) -> None:
+    """Record a feed item (or a change from it) that was NOT applied. Held items fail the workflow run at its end,
+    after the rest of the feed has been applied and published, so they are seen."""
+    record = {"title": item.get("title") or "", "guid": item.get("guid") or "", "number": item.get("feed_number"),
+              "published_at": item.get("published_at"), "reason": reason}
+    if episode is not None:
+        record["episode"] = episode
+    if held is not None:
+        held.append(record)
+    if warnings is not None:
+        warnings.append(message)
+
+
+def describe_held(record: dict[str, Any]) -> str:
+    """One line for the run summary: title, guid, feed number, date (UTC and Eastern day) and reason."""
+    number = record.get("number")
+    published = record.get("published_at")
+    when = f"{published} (Eastern: {episode_display_date(published)})" if published else "no date"
+    return (f"\"{record.get('title')}\" | guid {record.get('guid')} | feed number {number if number else 'none'} | "
+            f"published {when} | {record.get('reason')}")
+
+
 def merge_items(archive: dict[str, Any], feed_items: list[dict[str, Any]],
-                warnings: list[str] | None = None) -> tuple[dict[str, Any], list[dict[str, Any]], int]:
+                warnings: list[str] | None = None,
+                held: list[dict[str, Any]] | None = None) -> tuple[dict[str, Any], list[dict[str, Any]], int]:
     """Merge feed items into the permanent archive. Episodes are never removed because the feed lacks them.
 
-    Anything notable that is NOT applied is appended to `warnings` (the run summary shows it).
+    Anything notable that is NOT applied is appended to `warnings` (the run summary shows it), and each held
+    item to `held` (the workflow ends with a failing step that lists them). Everything else still applies.
     """
     warnings = warnings if warnings is not None else []
     excluded_guids = {
@@ -358,31 +392,35 @@ def merge_items(archive: dict[str, Any], feed_items: list[dict[str, Any]],
         seen_in_feed.add(guid)
         match = _match_item(episodes, item)
         if match:
-            updated += _refresh_from_feed(match, item, warnings)
+            updated += _refresh_from_feed(match, item, warnings, held)
             continue
 
         # Not an episode we know. A genuinely new episode is newer than everything archived. One that is
-        # not newer (older, or published at the very same time) is almost always an old episode reuploaded under a changed title, and archiving it would make
-        # a duplicate that could take the "latest episode" slot: hold it back and say so.
+        # not newer (older, or published at the very same time) is almost always an old episode reuploaded under
+        # a changed title, and archiving it would make a duplicate that could take the "latest episode" slot.
         published = item.get("published_at")
         if published and newest_known and published <= newest_known:
-            warnings.append(
-                f"Held back, not archived: the feed item \"{item['title']}\" ({guid}) matches no archived episode "
-                f"and was published {published}, which is not after the newest archived episode ({newest_known}). If it is an "
-                "old episode reuploaded with a changed title, add its guid to that episode's alternate_guids in "
-                "content/episodes.json; if it really is a new episode, say so and it can be imported by hand."
-            )
+            _hold(held, warnings, item,
+                  f"not newer than the newest archived episode ({newest_known}) and matches no archived episode",
+                  f"Held back, not archived: the feed item \"{item['title']}\" ({guid}) matches no archived episode "
+                  f"and was published {published}, which is not after the newest archived episode ({newest_known}). If it is an "
+                  "old episode reuploaded with a changed title, add its guid to that episode's alternate_guids in "
+                  "content/episodes.json; if it really is a new episode, say so and it can be imported by hand.")
             continue
-        claimed = item.get("episode_number")
-        if claimed and any(e.get("episode_number") == claimed for e in episodes):
-            other = next(e for e in episodes if e.get("episode_number") == claimed)
-            warnings.append(
-                f"The feed item \"{item['title']}\" is numbered {claimed}, which is archived as \"{other.get('title')}\". "
-                f"Numbers are never reused for a different title, so it was archived as Episode {max_number + 1}."
-            )
+        # A new episode the feed numbers (<itunes:episode>) must be the next number. Any other number (one
+        # already taken by a different title, or a gap) is held, never filed under a number of our choosing.
+        # A number only mentioned in the title ("What We Learned from Episode 15") is not the feed's number.
+        claimed = item.get("feed_number")
+        if claimed and claimed != max_number + 1:
+            other = next((e for e in episodes if e.get("episode_number") == claimed), None)
+            why = (f"feed number {claimed} is already Episode {claimed} \"{other.get('title')}\" and the titles are not alike"
+                   if other else f"feed number {claimed} is not the next episode number ({max_number + 1})")
+            _hold(held, warnings, item, why,
+                  f"Held back, not archived: the feed item \"{item['title']}\" ({guid}): {why}. Fix the number on "
+                  "Buzzsprout, or add the episode to content/episodes.json by hand.")
+            continue
 
-        # New records continue the permanent archive's numbering rather than inheriting feed position or
-        # a stale RSS episode number after a correction.
+        # The next number: the feed's own number (already checked to be max+1), or max+1 when it gives none.
         max_number += 1
         assigned_number = max_number
         new_episode = {
@@ -897,7 +935,8 @@ def sync(url: str = FEED_URL, feed_file: Path | None = None, archive_path: Path 
         dates = [item["published_at"] for item in usable if item.get("published_at")]
         feed_state = {"items": len({item["guid"] for item in usable}), "newest_published_at": max(dates) if dates else None}
     warnings: list[str] = []
-    merged, additions, updated = merge_items(archive, feed_items, warnings)
+    held: list[dict[str, Any]] = []
+    merged, additions, updated = merge_items(archive, feed_items, warnings, held)
     validate_index(index_path)
     if home_path is not None:
         validate_home(home_path)
@@ -931,7 +970,7 @@ def sync(url: str = FEED_URL, feed_file: Path | None = None, archive_path: Path 
             update_home(merged["episodes"], home_path)
         save_archive(merged, archive_path)
     return {"feed_items": len(feed_items), "added": len(additions), "metadata_filled": updated,
-            "archived": len(merged["episodes"]), "warnings": warnings}
+            "archived": len(merged["episodes"]), "warnings": warnings, "held": held}
 
 
 def write_run_summary(*lines: str) -> None:
@@ -946,14 +985,31 @@ def write_run_summary(*lines: str) -> None:
         pass
 
 
-def main() -> int:
+def report_held(held: list[dict[str, Any]], report_path: Path | None) -> None:
+    """Tell the workflow about held items: `held=<count>` in GITHUB_OUTPUT, and one line per item in the report
+    file, which the workflow's last step prints before it fails. The file is always written (empty when none)."""
+    lines = [f"- {describe_held(record)}" for record in held]
+    if report_path is not None:
+        report_path.write_text("".join(f"{line}\n" for line in lines), encoding="utf-8")
+    output = os.environ.get("GITHUB_OUTPUT")
+    if output:
+        try:
+            with open(output, "a", encoding="utf-8") as handle:
+                handle.write(f"held={len(held)}\n")
+        except OSError:
+            pass
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Import new Buzzsprout episodes into the permanent Holotable Chaos archive.")
     parser.add_argument("--url", default=FEED_URL, help="RSS feed URL (defaults to the Holotable Chaos Buzzsprout feed).")
     parser.add_argument("--feed-file", type=Path, help="Read RSS from a local fixture instead of the network.")
     parser.add_argument("--dry-run", action="store_true", help="Parse and merge in memory without changing files.")
     parser.add_argument("--accept-smaller-feed", action="store_true",
                         help="Apply a feed with fewer episodes, or an older newest episode, than the last one applied.")
-    args = parser.parse_args()
+    parser.add_argument("--held-report", type=Path,
+                        help="Write one line per held feed item here (the workflow fails its last step when any are held).")
+    args = parser.parse_args(argv)
     try:
         result = sync(args.url, args.feed_file, dry_run=args.dry_run, home_path=HOME_INDEX,
                       accept_smaller_feed=args.accept_smaller_feed)
@@ -967,6 +1023,11 @@ def main() -> int:
         print(f"WARNING: {warning}", file=sys.stderr)
     if result["warnings"]:
         write_run_summary("### Episode sync: items not applied", *[f"- {warning}" for warning in result["warnings"]])
+    # Held items do not stop the run: everything else is applied and published, and the workflow's last step
+    # fails afterwards so the failure email names them.
+    report_held(result["held"], args.held_report)
+    if result["held"]:
+        print(f"HELD: {len(result['held'])} feed item(s) were not applied (see the run summary).", file=sys.stderr)
     return 0
 
 

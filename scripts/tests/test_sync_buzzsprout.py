@@ -250,10 +250,20 @@ class BuzzsproutSyncTests(unittest.TestCase):
             <pubDate>Sun, 01 Nov 2026 08:00:00 -0500</pubDate><itunes:episode>21</itunes:episode>
             <enclosure url="https://audio.example/next.mp3" type="audio/mpeg" /></item>
         </channel></rss>''', encoding="utf-8")
-        merged, additions, _ = syncer.merge_items(archive, syncer.parse_feed(feed.read_bytes()))
+        held = []
+        merged, additions, _ = syncer.merge_items(json.loads(json.dumps(archive)), syncer.parse_feed(feed.read_bytes()), held=held)
         by_guid = {entry["guid"]: entry for entry in merged["episodes"]}
         self.assertEqual(by_guid["Buzzsprout-19951449"]["episode_number"], 18)
         self.assertEqual(by_guid["Buzzsprout-20003110"]["episode_number"], 19)
+        # The feed numbers the new episode 21 but the next number is 20: held, not filed under a number we pick.
+        self.assertNotIn("Buzzsprout-20100000", by_guid)
+        self.assertEqual(additions, [])
+        self.assertEqual([(h["guid"], h["number"]) for h in held], [("Buzzsprout-20100000", 21)])
+        self.assertIn("not the next episode number (20)", held[0]["reason"])
+        # Once Buzzsprout numbers it 20, it is imported as Episode 20.
+        feed.write_text(feed.read_text(encoding="utf-8").replace("<itunes:episode>21</itunes:episode>", "<itunes:episode>20</itunes:episode>"), encoding="utf-8")
+        merged, additions, _ = syncer.merge_items(archive, syncer.parse_feed(feed.read_bytes()))
+        by_guid = {entry["guid"]: entry for entry in merged["episodes"]}
         self.assertEqual(by_guid["Buzzsprout-20100000"]["episode_number"], 20)
         self.assertEqual(by_guid["Buzzsprout-19951449"]["description"], "Manually preserved Zeta description")
         self.assertEqual(by_guid["Buzzsprout-19951449"]["audio_url"], "https://audio.example/zeta.mp3")

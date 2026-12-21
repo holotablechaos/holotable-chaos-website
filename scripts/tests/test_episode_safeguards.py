@@ -77,6 +77,17 @@ class Site:
     def data(self):
         return json.loads(self.archive.read_text(encoding="utf-8"))
 
+    def run_main(self, items, report, env):
+        """Run the command line (as the workflow does) against this throwaway site, with the given environment."""
+        import functools
+        import os
+        from unittest import mock
+        real = functools.partial(syncer.sync, archive_path=self.archive, index_path=self.index, episodes_dir=self.pages)
+        def against_site(url, feed_file, dry_run=False, home_path=None, accept_smaller_feed=False):
+            return real(url, feed_file, dry_run=dry_run, home_path=self.home, accept_smaller_feed=accept_smaller_feed)
+        with mock.patch.dict(os.environ, env), mock.patch.object(syncer, "sync", against_site):
+            return syncer.main(["--feed-file", str(self.feed(items)), "--held-report", str(report)])
+
     def episode(self, number):
         return next(e for e in self.data()["episodes"] if e["episode_number"] == number)
 
@@ -232,14 +243,89 @@ class SafeguardTests(unittest.TestCase):
         self.assertEqual({k: v for k, v in self.site.snapshot().items() if k != "episodes.json"},
                          {k: v for k, v in before.items() if k != "episodes.json"})
 
-    def test_a_number_is_never_given_to_a_different_title(self):
-        """A new, newer episode tagged with an old number is archived under the next free number."""
+    def test_a_new_episode_numbered_as_an_old_one_is_held_not_renumbered(self):
+        """A new, newer episode tagged with a number another title has: held, never filed under another number."""
         items = [{"guid": "Fiction-FRESH", "number": 2, "title": "Nothing Like Episode Two", "day": 9}] + full_feed()
         result = self.site.sync(items)
-        self.assertEqual(result["added"], 1)
+        self.assertEqual(result["added"], 0)
         self.assertEqual(self.site.episode(2)["title"], "Fiction Episode 2 | Topic 2")
-        self.assertEqual(self.site.episode(6)["title"], "Nothing Like Episode Two")
-        self.assertIn("never reused", " ".join(result["warnings"]))
+        self.assertEqual(len(self.site.data()["episodes"]), 5)
+        self.assertEqual([(h["guid"], h["number"]) for h in result["held"]], [("Fiction-FRESH", 2)])
+        self.assertIn("already Episode 2", result["held"][0]["reason"])
+
+    def test_a_new_item_numbered_30_when_the_newest_is_26_is_held(self):
+        site = Site(26)
+        self.addCleanup(site.cleanup)
+        site.sync(full_feed(26))
+        before = site.snapshot()
+        items = [{"guid": "Fiction-THIRTY", "number": 30, "title": "Fiction Episode Thirty", "day": 28, "hour": 1}] + full_feed(26)
+        result = site.sync(items)
+        self.assertEqual(result["added"], 0)
+        self.assertEqual(max(e["episode_number"] for e in site.data()["episodes"]), 26)
+        self.assertFalse((site.pages / "episode-30.html").exists())
+        self.assertFalse((site.pages / "episode-27.html").exists())
+        self.assertEqual(len(result["held"]), 1)
+        held = result["held"][0]
+        self.assertEqual((held["title"], held["guid"], held["number"], held["published_at"]),
+                         ("Fiction Episode Thirty", "Fiction-THIRTY", 30, iso(28, 1)))
+        self.assertIn("not the next episode number (27)", held["reason"])
+        self.assertEqual(site.snapshot()["home.html"], before["home.html"])          # the latest episode is still 26
+
+    def test_a_normal_monday_item_numbered_27_publishes_and_nothing_is_held(self):
+        site = Site(26)
+        self.addCleanup(site.cleanup)
+        site.sync(full_feed(26))
+        items = [{"guid": "Fiction-27", "number": 27, "title": "Fiction Episode 27 | Monday", "day": 28, "hour": 1}] + full_feed(26)
+        result = site.sync(items)
+        self.assertEqual((result["added"], result["held"], result["warnings"]), (1, [], []))
+        self.assertEqual(site.episode(27)["guid"], "Fiction-27")
+        self.assertTrue((site.pages / "episode-27.html").is_file())
+        self.assertIn("/ 27", site.home.read_text(encoding="utf-8"))
+
+    def test_a_new_item_with_no_feed_number_is_filed_as_the_next_only_when_newer(self):
+        items = [{"guid": "Fiction-NONUM", "number": None, "title": "An Unnumbered New One", "day": 9}] + full_feed()
+        result = self.site.sync(items)
+        self.assertEqual((result["added"], result["held"]), (1, []))
+        self.assertEqual(self.site.episode(6)["guid"], "Fiction-NONUM")
+        older = [{"guid": "Fiction-NONUM-OLD", "number": None, "title": "An Unnumbered Old One", "day": 4, "hour": 3}] + items
+        result = self.site.sync(older)
+        self.assertEqual(result["added"], 0)
+        self.assertEqual([h["guid"] for h in result["held"]], ["Fiction-NONUM-OLD"])
+        self.assertIn("not newer than the newest", result["held"][0]["reason"])
+
+    def test_a_number_only_mentioned_in_a_title_is_not_the_feed_number(self):
+        items = [{"guid": "Fiction-MENTION", "number": None, "title": "What We Learned from Episode 2", "day": 9}] + full_feed()
+        result = self.site.sync(items)
+        self.assertEqual((result["added"], result["held"]), (1, []))
+        self.assertEqual(self.site.episode(6)["title"], "What We Learned from Episode 2")
+
+    def test_a_held_reupload_turns_the_run_red_while_the_rest_of_the_feed_applies(self):
+        """A reupload with a new guid and an unrelated title, dated older than the newest: held; the run reports it
+        (held=1 for the workflow's failing last step) while the new episode and new show notes still apply."""
+        items = full_feed(**{"3": {"description": "Updated notes for three."}})
+        items = [{"guid": "Fiction-6", "number": 6, "title": "Fiction Episode 6 | Next", "day": 9},
+                 {"guid": "Fiction-REUP-UNRELATED", "number": None, "title": "A Completely Unrelated Name", "day": 2, "hour": 23}] + items
+        root = Path(self.site.dir.name)
+        output, summary, report = root / "gh-output", root / "gh-summary", root / "held.md"
+        code = self.site.run_main(items, report, {"GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary)})
+        self.assertEqual(code, 0)                                        # the commit and deploy steps still run
+        self.assertIn("held=1\n", output.read_text(encoding="utf-8"))   # the workflow's last step fails on this
+        lines = report.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(lines), 1)
+        for part in ('"A Completely Unrelated Name"', "guid Fiction-REUP-UNRELATED", "feed number none",
+                     f"published {iso(2, 23)} (Eastern: Jan 2, 2030)", "not newer than the newest archived episode"):
+            self.assertIn(part, lines[0])
+        self.assertEqual(self.site.episode(6)["title"], "Fiction Episode 6 | Next")     # the rest applied
+        self.assertEqual(self.site.episode(3)["description"], "Updated notes for three.")
+        self.assertEqual(len(self.site.data()["episodes"]), 6)
+        self.assertIn("A Completely Unrelated Name", summary.read_text(encoding="utf-8"))
+
+    def test_no_held_items_writes_held_0_and_an_empty_report(self):
+        root = Path(self.site.dir.name)
+        output, report = root / "gh-output", root / "held.md"
+        self.assertEqual(self.site.run_main(full_feed(), report, {"GITHUB_OUTPUT": str(output)}), 0)
+        self.assertEqual(output.read_text(encoding="utf-8"), "held=0\n")
+        self.assertEqual(report.read_text(encoding="utf-8"), "")
 
     def test_the_next_new_episode_takes_the_next_number_and_becomes_latest(self):
         items = [{"guid": "Fiction-NEXT", "number": 6, "title": "Fiction Episode 6 | The Newest", "day": 8, "hour": 23,
@@ -305,6 +391,27 @@ class SafeguardTests(unittest.TestCase):
         archive = self.site.data()
         self.site.sync(items)
         self.assertEqual(self.site.episode(5)["description"], archive["episodes"][0]["description"])
+
+
+class WorkflowTests(unittest.TestCase):
+    """The scheduled workflow runs these tests and turns red (after publishing) when items were held."""
+
+    def setUp(self):
+        self.text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "update-episodes.yml").read_text(encoding="utf-8")
+
+    def test_the_safeguard_and_snapshot_date_tests_run_before_the_sync(self):
+        tests = self.text.index("-p test_episode_safeguards.py")
+        self.assertLess(self.text.index("-p test_render_comment_snapshots.py"), self.text.index("scripts/sync_buzzsprout.py"))
+        self.assertLess(tests, self.text.index("scripts/sync_buzzsprout.py"))
+
+    def test_held_items_fail_the_last_step_after_the_deploy(self):
+        self.assertIn('run: python3 scripts/sync_buzzsprout.py --held-report "$RUNNER_TEMP/held-episodes.md"', self.text)
+        last = self.text.index("- name: Fail when feed items were held back")
+        self.assertGreater(last, self.text.index("- name: Start the Pages deploy"))
+        step = self.text[last:]
+        self.assertIn("if: always() && steps.sync.outputs.held != '' && steps.sync.outputs.held != '0'", step)
+        self.assertIn("exit 1", step)
+        self.assertNotIn("- name:", step[len("- name:"):])   # it is the last step
 
 
 class DateTests(unittest.TestCase):
