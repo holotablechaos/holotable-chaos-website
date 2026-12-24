@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-23T17:26:43Z",
+  "last_successful_refresh": "2026-12-24T17:20:58Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "25a317a7bf0cd8885d2971e266e7070d",
-      "title": "Rebel Roundup - Assault Battles",
-      "start_date": "2026-12-23",
-      "end_date": "2026-12-23",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "ASSAULT BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/rebel-roundup\n\nRequires Bounty Hunters or Imperial Troopers",
-      "url": "https://swgohevents.com/event/rebel-roundup",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "a5dfac52d537803b7c7f0b10dd019ec7",
+      "uid": "7b323ee1ace435d314f87ab7ad7f2a69",
       "title": "Credit Heist - Resource Event",
       "start_date": "2026-12-24",
       "end_date": "2026-12-24",
@@ -33,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "7c005b908b1240d2e75a6923760fdd76",
+      "uid": "2ae114d48b40f7b53b1f79cc4596a0e8",
       "title": "Contraband Cargo - Resource Event",
       "start_date": "2026-12-25",
       "end_date": "2026-12-25",
@@ -47,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "79b5d10529279732eeea78ae1136377e",
+      "uid": "bf04cc90a7b0a5512651c71e81cedb81",
       "title": "Ghosts of Dathomir - Heroic Battle",
       "start_date": "2026-12-25",
       "end_date": "2026-12-25",
@@ -61,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "87df6aff31819a64ae6e9c5d3cfaa9ef",
+      "uid": "49f607604e3d48396a10fc8ba1a1f1ba",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-26",
       "end_date": "2026-12-26",
@@ -75,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "31fdf8fc50481c621f8306c236f29892",
+      "uid": "9f2e368612af9795c5192548041c1fce",
       "title": "Galactic Bounties I - Special Event",
       "start_date": "2026-12-27",
       "end_date": "2026-12-27",
@@ -89,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "df045f0ab93e8d8f6a63c006dbe8b715",
+      "uid": "3f5f2a3142cab97df67c28b6b1004f46",
       "title": "Endor Omega Battle - Omega Battles",
       "start_date": "2026-12-28",
       "end_date": "2026-12-28",
@@ -103,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "7f86aaea7f24871ecb8f3aaae2ad7a64",
+      "uid": "3581cd1fb9b7cf9bbb9e730ca3c902fc",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
