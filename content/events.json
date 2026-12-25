@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-24T17:20:58Z",
+  "last_successful_refresh": "2026-12-25T17:16:10Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "7b323ee1ace435d314f87ab7ad7f2a69",
-      "title": "Credit Heist - Resource Event",
-      "start_date": "2026-12-24",
-      "end_date": "2026-12-24",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "RESOURCE EVENT",
-      "reward": "",
-      "description": "https://swgohevents.com/event/credit-heist\n\nOccurs roughly every 10-16 days, however, there is no official cadence.\n\nRequires Scoundrels",
-      "url": "https://swgohevents.com/event/credit-heist",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "2ae114d48b40f7b53b1f79cc4596a0e8",
+      "uid": "c936e31be957cac72f1b5e55b643977d",
       "title": "Contraband Cargo - Resource Event",
       "start_date": "2026-12-25",
       "end_date": "2026-12-25",
@@ -33,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "bf04cc90a7b0a5512651c71e81cedb81",
+      "uid": "bb5a79b7cb7dc732a48fda450ff979da",
       "title": "Ghosts of Dathomir - Heroic Battle",
       "start_date": "2026-12-25",
       "end_date": "2026-12-25",
@@ -47,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "49f607604e3d48396a10fc8ba1a1f1ba",
+      "uid": "e5fd5925b4f2aa3535dc617351b56357",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-26",
       "end_date": "2026-12-26",
@@ -61,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "9f2e368612af9795c5192548041c1fce",
+      "uid": "72eba7d685d8acb41b9cec2ff0e61a4f",
       "title": "Galactic Bounties I - Special Event",
       "start_date": "2026-12-27",
       "end_date": "2026-12-27",
@@ -75,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "3f5f2a3142cab97df67c28b6b1004f46",
+      "uid": "71585ba4a266d1964960f2ef187fc04f",
       "title": "Endor Omega Battle - Omega Battles",
       "start_date": "2026-12-28",
       "end_date": "2026-12-28",
@@ -89,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "3581cd1fb9b7cf9bbb9e730ca3c902fc",
+      "uid": "15afc0f30aa44ee2a63980bc49ac8089",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
