@@ -1,39 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-25T17:16:10Z",
+  "last_successful_refresh": "2026-12-26T16:29:36Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "c936e31be957cac72f1b5e55b643977d",
-      "title": "Contraband Cargo - Resource Event",
-      "start_date": "2026-12-25",
-      "end_date": "2026-12-25",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "RESOURCE EVENT",
-      "reward": "",
-      "description": "https://swgohevents.com/event/contraband-cargo",
-      "url": "https://swgohevents.com/event/contraband-cargo",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "bb5a79b7cb7dc732a48fda450ff979da",
-      "title": "Ghosts of Dathomir - Heroic Battle",
-      "start_date": "2026-12-25",
-      "end_date": "2026-12-25",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "HEROIC BATTLE",
-      "reward": "",
-      "description": "https://swgohevents.com/event/ghosts-dathomir\n\nRequires: Any Characters. Level 20",
-      "url": "https://swgohevents.com/event/ghosts-dathomir",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "e5fd5925b4f2aa3535dc617351b56357",
+      "uid": "2859defe1c5eeee17f7258781905c67d",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-26",
       "end_date": "2026-12-26",
@@ -47,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "72eba7d685d8acb41b9cec2ff0e61a4f",
+      "uid": "a0a93302062b0a6813cdd5040adc5013",
       "title": "Galactic Bounties I - Special Event",
       "start_date": "2026-12-27",
       "end_date": "2026-12-27",
@@ -61,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "71585ba4a266d1964960f2ef187fc04f",
+      "uid": "c3e742a81f33d16b05b3a8b249bfe70d",
       "title": "Endor Omega Battle - Omega Battles",
       "start_date": "2026-12-28",
       "end_date": "2026-12-28",
@@ -75,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "15afc0f30aa44ee2a63980bc49ac8089",
+      "uid": "2cc21226ec0beb6fa4aafc480c87d9f9",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
