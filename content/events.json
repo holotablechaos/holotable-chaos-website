@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-26T18:53:21Z",
+  "last_successful_refresh": "2026-12-26T23:04:54Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "11ded374f98dd39b8cd549d140809078",
+      "uid": "b191f018e89ef4325080f3c0f24a06d1",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-26",
       "end_date": "2026-12-26",
@@ -19,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "f87dbfb560cb18a6717e644438294f72",
+      "uid": "79326b6541deb71cfed27a0000500e9d",
       "title": "Galactic Bounties I - Special Event",
       "start_date": "2026-12-27",
       "end_date": "2026-12-27",
@@ -33,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "7feb91fa624b6c56948c7c4c72f6a2f3",
+      "uid": "96bbe24a3928759ec3e388f327dd8432",
       "title": "Endor Omega Battle - Omega Battles",
       "start_date": "2026-12-28",
       "end_date": "2026-12-28",
@@ -47,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "cee9e5fb58c06eccdd359dc8678078b4",
+      "uid": "f09698e5c759ddaf19ffd7ccd6f74db5",
       "title": "Smuggler's Run II - Resource Event",
       "start_date": "2026-12-30",
       "end_date": "2026-12-30",
@@ -61,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "18f250cbcf846a442b03c9306c16bdef",
+      "uid": "7ad4ef9cfb42b0a7a118b528822b0bf1",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
@@ -75,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "c8c99d876620403fcc38898a38af19e4",
+      "uid": "01ee4ed90f140442bf4edf18d8b4cf18",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2027-01-04",
       "end_date": "2027-01-04",
