@@ -190,6 +190,7 @@ def read_archive(path: Path = ARCHIVE_PATH) -> dict[str, Any]:
 
 
 def _clean_summary(description: str) -> str:
+    description = strip_show_footer(description)  # a short description must not carry the footer into its summary
     if not description:
         return "Listen to the latest Holotable Chaos episode."
     if len(description) <= 210:
@@ -206,6 +207,26 @@ FOOTER_MARKERS = re.compile(
     re.IGNORECASE,
 )
 MAX_FOOTER_LENGTH = 500
+# Lines Buzzsprout inserts on its own (fan mail, "Support the show"). They open the footer only when they
+# start a sentence, so a mention such as "to support the show" inside real show notes never cuts anything.
+BUZZSPROUT_LINES = re.compile(
+    r"\b(?:support the show|send us a (?:text message|text|message))\b!?",
+    re.IGNORECASE,
+)
+
+
+def _first_footer_start(text: str) -> int | None:
+    """Where the footer begins: the earliest footer phrase or sentence-initial Buzzsprout line, if any."""
+    starts = []
+    match = FOOTER_MARKERS.search(text)
+    if match:
+        starts.append(match.start())
+    for inserted in BUZZSPROUT_LINES.finditer(text):
+        before = text[: inserted.start()].rstrip()
+        if not before or before[-1] in ".!?\u2026\"')]":
+            starts.append(inserted.start())
+            break
+    return min(starts) if starts else None
 
 
 def strip_show_footer(description: str) -> str:
@@ -216,10 +237,10 @@ def strip_show_footer(description: str) -> str:
     email address in the middle of real show notes never removes the rest of them.
     """
     text = str(description or "")
-    match = FOOTER_MARKERS.search(text)
-    if not match:
+    start = _first_footer_start(text)
+    if start is None:
         return text.strip()
-    boundary = max((m.end() for m in re.finditer(r"[.!?\u2026](?:[\"')\]]*)\s", text[: match.start()])), default=0)
+    boundary = max((m.end() for m in re.finditer(r"[.!?\u2026](?:[\"')\]]*)\s", text[:start])), default=0)
     if len(text) - boundary > MAX_FOOTER_LENGTH:
         return text.strip()
     return text[:boundary].strip()

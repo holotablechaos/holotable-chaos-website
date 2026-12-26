@@ -47,18 +47,18 @@ DISPLAY_TIMEZONE = "America/New_York"
 #   2. then the first "?" (plus an immediately following "(…)" note such as "(Non-GL)"),
 #      or, with no "?", the first sentence end.
 # Exception: when the question block is closed by a KNOWN footer marker (KNOWN_END: "Support the
-# show", "Want your roster reviewed", or an "Also Question of the Week" label), everything between
+# show", the lines Buzzsprout inserts itself ("Send us a message/text"), "Want your roster reviewed", or an "Also Question of the Week" label), everything between
 # the label and that marker is the question, so a question of several sentences is read whole.
 # Without a known marker, an unrecognised footer is never swallowed (rule 2 applies), and anything
 # that still looks like footer text is rejected, so the build warns and the question can be added
 # by hand to content/qotw.json.
 QUESTION_LABEL = re.compile(r"Question of the Week\s*:", re.IGNORECASE)
 HARD_STOPS = re.compile(
-    r"\n|support the show|also question of the week|want your roster reviewed|send (?:us )?your (?:ally code|answers?|questions)|check out the website|join (?:the|our) [\w ]*discord"
+    r"\n|support the show|send us a (?:text message|text|message)|also question of the week|want your roster reviewed|send (?:us )?your (?:ally code|answers?|questions)|check out the website|join (?:the|our) [\w ]*discord"
     r"|\S+@\S+|https?://",
     re.IGNORECASE,
 )
-KNOWN_END = re.compile(r"support the show|want your roster reviewed|also question of the week", re.IGNORECASE)
+KNOWN_END = re.compile(r"support the show|send us a (?:text message|text|message)|want your roster reviewed|also question of the week", re.IGNORECASE)
 QUESTION_END = re.compile(r"\?(?:\s*\([^()\n]{1,80}\))?")
 SENTENCE_END = re.compile(r"[.!](?=\s|$)")
 MAX_QUESTION_LENGTH = 300

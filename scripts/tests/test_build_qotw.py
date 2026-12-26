@@ -77,6 +77,26 @@ class ExtractionTests(unittest.TestCase):
                     notes = f"We break down the raid. Question of the Week: {question}{separator}{footer}"
                     self.assertEqual(builder.extract_question(notes), question)
 
+    def test_buzzsprout_inserted_lines_end_the_question(self):
+        question = "Which fictional squad would you build around a droid?"
+        footer = "Want your roster reviewed? Send your ally code to holotablechaos@gmail.com."
+        for inserted in ("Send us a message!", "Send us a message", "send us a text!", "Send us a Text Message!", "Send us a text"):
+            for separator in (" ", "\n"):
+                with self.subTest(inserted=inserted, separator=repr(separator)):
+                    notes = f"Intro. Question of the Week: {question}{separator}{inserted}{separator}Support the show{separator}{footer}"
+                    self.assertEqual(builder.extract_question(notes), question)
+                    self.assertEqual(builder.extract_question(f"Intro. Question of the Week: {question} {inserted}"), question)
+
+    def test_a_multi_sentence_question_is_read_whole_up_to_an_inserted_line(self):
+        question = "Which fictional squad would you build around a droid? Explain why."
+        for inserted in ("Send us a message!", "Send us a text!"):
+            notes = f"Intro. Question of the Week: {question} {inserted} Support the show Footer text here."
+            self.assertEqual(builder.extract_question(notes), question)
+
+    def test_a_question_with_no_marker_still_reads_only_its_first_sentence(self):
+        notes = "Question of the Week: Which fictional ship is best? It is a close call. Thanks for listening!"
+        self.assertEqual(builder.extract_question(notes), "Which fictional ship is best?")
+
     def test_question_endings(self):
         cases = {
             "Question of the Week: What is your Defensive MVP? (Non-GL) Thanks for listening!": "What is your Defensive MVP? (Non-GL)",
