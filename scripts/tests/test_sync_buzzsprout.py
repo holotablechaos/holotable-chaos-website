@@ -406,6 +406,29 @@ class ShowFooterTests(unittest.TestCase):
                     self.assertIn("Question of the Week:", syncer.strip_show_footer(description))
 
 
+class BuzzsproutInsertedLineTests(unittest.TestCase):
+    BODY = "A fictional deep dive into droid squads. Question of the Week: Which droid would you bring?"
+    FOOTER = "Want your roster reviewed? Send your ally code to holotablechaos@gmail.com."
+
+    def test_inserted_lines_are_stripped_with_the_footer(self):
+        for inserted in ("Send us a message!", "Send us a message", "Send us a text!", "send us a text message!"):
+            with self.subTest(inserted=inserted):
+                notes = f"{self.BODY} {inserted} Support the show {self.FOOTER}"
+                self.assertEqual(syncer.strip_show_footer(notes), self.BODY)
+                self.assertEqual(syncer._episode_display_description(notes), self.BODY)
+                self.assertEqual(syncer.strip_show_footer(f"{self.BODY} {inserted}"), self.BODY)
+
+    def test_a_short_description_does_not_carry_the_inserted_lines_into_its_summary(self):
+        notes = f"{self.BODY} Send us a message! Support the show {self.FOOTER}"
+        self.assertEqual(syncer._clean_summary(notes), self.BODY)
+
+    def test_stripping_is_stable_and_leaves_mid_sentence_mentions_alone(self):
+        once = syncer.strip_show_footer(f"{self.BODY} Send us a message! Support the show {self.FOOTER}")
+        self.assertEqual(syncer.strip_show_footer(once), once)
+        notes = "We say thanks to everyone who helps support the show. Question of the Week: Which droid? Plus more notes."
+        self.assertEqual(syncer.strip_show_footer(notes), notes)
+
+
 class HomeLatestEpisodeTests(unittest.TestCase):
     """The home page "Latest episode" card always shows the newest episode. Fictional episodes only."""
 
