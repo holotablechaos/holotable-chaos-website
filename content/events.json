@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-26T16:29:36Z",
+  "last_successful_refresh": "2026-12-26T18:53:21Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "2859defe1c5eeee17f7258781905c67d",
+      "uid": "11ded374f98dd39b8cd549d140809078",
       "title": "Ground War - Assault Battles",
       "start_date": "2026-12-26",
       "end_date": "2026-12-26",
@@ -19,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "a0a93302062b0a6813cdd5040adc5013",
+      "uid": "f87dbfb560cb18a6717e644438294f72",
       "title": "Galactic Bounties I - Special Event",
       "start_date": "2026-12-27",
       "end_date": "2026-12-27",
@@ -33,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "c3e742a81f33d16b05b3a8b249bfe70d",
+      "uid": "7feb91fa624b6c56948c7c4c72f6a2f3",
       "title": "Endor Omega Battle - Omega Battles",
       "start_date": "2026-12-28",
       "end_date": "2026-12-28",
@@ -47,7 +47,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "2cc21226ec0beb6fa4aafc480c87d9f9",
+      "uid": "cee9e5fb58c06eccdd359dc8678078b4",
+      "title": "Smuggler's Run II - Resource Event",
+      "start_date": "2026-12-30",
+      "end_date": "2026-12-30",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/smugglers-run-ii",
+      "url": "https://swgohevents.com/event/smugglers-run-ii",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "18f250cbcf846a442b03c9306c16bdef",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
@@ -58,6 +72,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/profundity\n\nUnlocks at 4 stars\n\nEvent requires you to complete 4 tiers with 4, 5, 6, 7 star ships. Once you complete the 4 tiers you unlock the Profundity at 4 stars. This also unlocks a bonus tier that rewards 10 ship blueprints that is replayable every time the event returns. The bonus event can be refreshed 19 times for 999 crystals each time. Packs will be available after meeting the character requirements at 1250 crystals for 10 blueprints (with no limit on purchases).\n\nThe event is expected to run 1 time per month but may change its frequency in the future\n\nCost to Star\n\nBelow is the cost to star Profundity during one event. If you are grinding Profundity over several events then this won't be relevant. This assumes you will refresh the event as many times as needed before buying packs.\n\n4 star - 0 crystals\n5 star - 5,994 crystals\n6 star - 13,986 crystals\n7 star - 25,231 crystals\n\nRequirements to View and Begin the Event\nThese requirements are necessary before you can even attempt to do the event.\nAdmiral Raddus Relic 9\nCassian Andor Relic 8\nDash Rendar Relic 7\nMon Mothma Relic 5\nBistan Relic 5\nJyn Erso Relic 5\nHera Syndulla Relic 5\n\n\nTier 1\nRewards: 10 Profundity Shards\nPlayable once\n\nOutrider (4-stars)\nCassian's U-wing (4-stars)\nBistan's U-wing (4-stars)\nWedge Antilles' X-wing (4-stars)\nBiggs Darklighter's X-wing (4-stars)\nRebel Y-wing (4-stars)\nGhost (4-stars)\n\n\nTier 2\nRewards: 10 Profundity Shards\nPlayable once\n\nOutrider (5-stars)\nCassian's U-wing (5-stars)\nBistan's U-wing (5-stars)\nWedge Antilles' X-wing (5-stars)\nBiggs Darklighter's X-wing (5-stars)\nRebel Y-wing (5-stars)\nGhost (5-stars)\n\n\nTier 3\nRewards: 20 Profundity Shards\nPlayable once\n\nOutrider (6-stars)\nCassian's U-wing (6-stars)\nBistan's U-wing (6-stars)\nWedge Antilles' X-wing (6-stars)\nBiggs Darklighter's X-wing (6-stars)\nRebel Y-wing (6-stars)\nGhost (6-stars)\n\n\nTier 4\nRewards: 40 Profundity Shards\nPlayable once\n\nOutrider (7-stars)\nCassian's U-wing (7-stars)\nBistan's U-wing (7-stars)\nWedge Antilles' X-wing (7-stars)\nBiggs Darklighter's X-wing (7-stars)\nRebel Y-wing (7-stars)\nGhost (7-stars)\n\n\nBonus Tier\nRewards: 10 Profundity Shards\nPlayable for free once per event. Replayable 19 times at 999 crystals each. \n\nProfundity (4-stars)\nOutrider\nCassian's U-wing\nBistan's U-wing\nWedge Antilles' X-wing\nBiggs Darklighter's X-wing\nRebel Y-wing\nGhost",
       "url": "https://swgohevents.com/event/profundity",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "c8c99d876620403fcc38898a38af19e4",
+      "title": "Bespin Omega Battle - Omega Battles",
+      "start_date": "2027-01-04",
+      "end_date": "2027-01-04",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "OMEGA BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/bespin-omega-battles\n\nRequires: Rebels & Geonosian",
+      "url": "https://swgohevents.com/event/bespin-omega-battles",
       "status": "CONFIRMED"
     }
   ]
