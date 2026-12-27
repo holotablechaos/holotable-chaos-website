@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-26T23:04:54Z",
+  "last_successful_refresh": "2026-12-27T17:00:14Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "b191f018e89ef4325080f3c0f24a06d1",
-      "title": "Ground War - Assault Battles",
-      "start_date": "2026-12-26",
-      "end_date": "2026-12-26",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "ASSAULT BATTLES",
-      "reward": "",
-      "description": "https://swgohevents.com/event/ground-war\n\nRequires Jedi, Ewoks, or Ugnaught",
-      "url": "https://swgohevents.com/event/ground-war",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "79326b6541deb71cfed27a0000500e9d",
+      "uid": "b1ccb34859998c97b01c103b78695e1f",
       "title": "Galactic Bounties I - Special Event",
       "start_date": "2026-12-27",
       "end_date": "2026-12-27",
@@ -33,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "96bbe24a3928759ec3e388f327dd8432",
+      "uid": "c01d7a6e3fe87c8bb4710af796d534c0",
       "title": "Endor Omega Battle - Omega Battles",
       "start_date": "2026-12-28",
       "end_date": "2026-12-28",
@@ -47,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "f09698e5c759ddaf19ffd7ccd6f74db5",
+      "uid": "e50caa6dace90d3cdffd19701a31bcd8",
       "title": "Smuggler's Run II - Resource Event",
       "start_date": "2026-12-30",
       "end_date": "2026-12-30",
@@ -61,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "7ad4ef9cfb42b0a7a118b528822b0bf1",
+      "uid": "9b4980cc5df316bf341531af8c9a16a2",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
@@ -75,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "01ee4ed90f140442bf4edf18d8b4cf18",
+      "uid": "91613965870a0b7456ee393bc738fb01",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2027-01-04",
       "end_date": "2027-01-04",
