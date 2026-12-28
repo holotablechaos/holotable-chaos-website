@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-27T17:00:14Z",
+  "last_successful_refresh": "2026-12-28T20:55:11Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "b1ccb34859998c97b01c103b78695e1f",
-      "title": "Galactic Bounties I - Special Event",
-      "start_date": "2026-12-27",
-      "end_date": "2026-12-27",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "SPECIAL EVENT",
-      "reward": "",
-      "description": "https://swgohevents.com/event/galactic-bounties",
-      "url": "https://swgohevents.com/event/galactic-bounties",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "c01d7a6e3fe87c8bb4710af796d534c0",
+      "uid": "06f78c46325d37acbd042d77332fb06c",
       "title": "Endor Omega Battle - Omega Battles",
       "start_date": "2026-12-28",
       "end_date": "2026-12-28",
@@ -33,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "e50caa6dace90d3cdffd19701a31bcd8",
+      "uid": "39763948128ac09bac03835e8bc5f62f",
       "title": "Smuggler's Run II - Resource Event",
       "start_date": "2026-12-30",
       "end_date": "2026-12-30",
@@ -47,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "9b4980cc5df316bf341531af8c9a16a2",
+      "uid": "4675d1db69e80483a51fd8444d2f2a96",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
@@ -61,7 +47,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "91613965870a0b7456ee393bc738fb01",
+      "uid": "af48e46e402dd066f5aa379e02b69f73",
+      "title": "Smuggler's Run III - Resource Event",
+      "start_date": "2027-01-01",
+      "end_date": "2027-01-01",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/smugglers-run-iii",
+      "url": "https://swgohevents.com/event/smugglers-run-iii",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "93e98d41823294a4a933407ac8337943",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2027-01-04",
       "end_date": "2027-01-04",
