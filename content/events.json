@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-29T18:08:52Z",
+  "last_successful_refresh": "2026-12-30T17:47:51Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "a7b81b5385f5232f86423e04e940c65c",
+      "uid": "5250a83bbf17967f8c679a43606121cd",
       "title": "Smuggler's Run II - Resource Event",
       "start_date": "2026-12-30",
       "end_date": "2026-12-30",
@@ -19,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "3c18b560508dab9df0917bbbdf4a57b3",
+      "uid": "8a99f733155f37376255df1853b2e632",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
@@ -33,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "4e1ba0bd36fba2f3a57541a844fda453",
+      "uid": "7557f8f0f5601b20e4a21c4513dd4438",
       "title": "Smuggler's Run III - Resource Event",
       "start_date": "2027-01-01",
       "end_date": "2027-01-01",
@@ -47,7 +47,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "fd913668d8478ad57d0c62de8fafcd35",
+      "uid": "d763afb147aded25e4081e24b786f789",
+      "title": "Credit Heist - Resource Event",
+      "start_date": "2027-01-03",
+      "end_date": "2027-01-03",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/credit-heist\n\nOccurs roughly every 10-16 days, however, there is no official cadence.\n\nRequires Scoundrels",
+      "url": "https://swgohevents.com/event/credit-heist",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "a4c1c501bfb9e1479d06a28bad0bbffc",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2027-01-04",
       "end_date": "2027-01-04",
@@ -58,6 +72,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/bespin-omega-battles\n\nRequires: Rebels & Geonosian",
       "url": "https://swgohevents.com/event/bespin-omega-battles",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "3d1478fde34402be849ea421e54e837d",
+      "title": "Jakku Omega Battle - Omega Battles",
+      "start_date": "2027-01-08",
+      "end_date": "2027-01-08",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "OMEGA BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/jakku-omega-battles\n\nRequires: Nightsister or Jawa characters - 3 minimum",
+      "url": "https://swgohevents.com/event/jakku-omega-battles",
       "status": "CONFIRMED"
     }
   ]
