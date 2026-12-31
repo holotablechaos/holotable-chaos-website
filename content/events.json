@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-30T17:47:51Z",
+  "last_successful_refresh": "2026-12-31T17:58:05Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "5250a83bbf17967f8c679a43606121cd",
-      "title": "Smuggler's Run II - Resource Event",
-      "start_date": "2026-12-30",
-      "end_date": "2026-12-30",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "RESOURCE EVENT",
-      "reward": "",
-      "description": "https://swgohevents.com/event/smugglers-run-ii",
-      "url": "https://swgohevents.com/event/smugglers-run-ii",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "8a99f733155f37376255df1853b2e632",
+      "uid": "638c478b76bc47c9f98ba5c8efcba127",
       "title": "Stardust Transmission - Journey Guide Fleet Mastery",
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
@@ -33,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "7557f8f0f5601b20e4a21c4513dd4438",
+      "uid": "2ad387a802b7832a133ac7f0b46156ae",
       "title": "Smuggler's Run III - Resource Event",
       "start_date": "2027-01-01",
       "end_date": "2027-01-01",
@@ -47,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "d763afb147aded25e4081e24b786f789",
+      "uid": "811ec987803ed42f2ec781ae09f847a2",
       "title": "Credit Heist - Resource Event",
       "start_date": "2027-01-03",
       "end_date": "2027-01-03",
@@ -61,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "a4c1c501bfb9e1479d06a28bad0bbffc",
+      "uid": "db3660fae2f40b3ba44365f17fb28a65",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2027-01-04",
       "end_date": "2027-01-04",
@@ -75,7 +61,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "3d1478fde34402be849ea421e54e837d",
+      "uid": "e7d7df3a7b8420ab01632360d0896502",
+      "title": "Smuggler's Run - Resource Event",
+      "start_date": "2027-01-04",
+      "end_date": "2027-01-04",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/smugglers-run",
+      "url": "https://swgohevents.com/event/smugglers-run",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "778ef1a1ff12a7355e70fd1dbdae2103",
       "title": "Jakku Omega Battle - Omega Battles",
       "start_date": "2027-01-08",
       "end_date": "2027-01-08",
@@ -86,6 +86,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/jakku-omega-battles\n\nRequires: Nightsister or Jawa characters - 3 minimum",
       "url": "https://swgohevents.com/event/jakku-omega-battles",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "82e3c929e154aca75f5ec5d7ae2805e3",
+      "title": "Forest Moon - Assault Battles",
+      "start_date": "2027-01-09",
+      "end_date": "2027-01-09",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "ASSAULT BATTLES",
+      "reward": "",
+      "description": "https://swgohevents.com/event/forest-moon\n\nRequires Empire or Droids",
+      "url": "https://swgohevents.com/event/forest-moon",
       "status": "CONFIRMED"
     }
   ]
