@@ -113,7 +113,7 @@ const isOpen = (page, sel) => page.evaluate((s) => { const e = document.querySel
         check(L.scrollW <= L.vw, tag(`no sideways scrolling (${L.scrollW} <= ${L.vw})`));
         check(!/\b(null|undefined)\b/.test(L.text), tag("no null or undefined in the header"));
         check(!!(L.brand && L.search && account), tag("logo, search and account control are visible"));
-        if (who === "signed out") check(!!L.beta || width < 360, tag("BETA tag visible"));
+        check(!L.beta, tag("no BETA tag"));
         if (who === "long name") check(L.title === LONG_NAME, tag("the account button's tooltip has the full name"));
         if (who === "long name" && L.nameClipped) check(L.nameEllipsis, tag("a capped name ends in an ellipsis"));
         const parts = [["logo", L.brand], ["search", L.search], ["account", account]];
