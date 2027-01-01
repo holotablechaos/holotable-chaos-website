@@ -8,7 +8,7 @@
 // The sign-in view, Terms and Privacy also carry a plain-HTML copy (marked data-beta-notice) so
 // they read correctly without JavaScript; this script rewords them from the text below.
 window.HC_BETA = {
-  enabled: true,
+  enabled: false,
   text: "Accounts are in beta. Listener accounts are still being built and tested. Some features aren't finished, things may break or change, and accounts or data may be reset. Found a problem? Email holotablechaos@gmail.com.",
   short: "Accounts are in beta: features may change and data may be reset. Found a problem? Email holotablechaos@gmail.com.",
   legal: "The listener accounts system is in beta: features may change, and accounts or data may be reset while it is being built and tested.",

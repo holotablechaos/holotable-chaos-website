@@ -395,7 +395,7 @@ footer .brand{min-height:44px}
 .beta-dismiss:hover,.beta-dismiss:focus-visible{color:var(--ink)}
 .beta-dismiss:focus-visible{outline:2px solid var(--blue);outline-offset:-4px}
 .beta-inline{margin:14px 0 0}
-.beta-legal{margin-top:16px;max-width:760px}
+.beta-legal{margin-top:16px;max-width:760px}.legal-note{margin-top:16px;max-width:760px}
 .beta-alerts{margin:-6px 0 16px}
 .beta-tag{position:absolute;top:-9px;right:-6px;z-index:3;padding:1px 5px;border:1px solid #60c9ff88;background:#07111f;color:var(--blue);font:700 11px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
 @media(max-width:359px){.beta-tag{display:none}}

@@ -1,4 +1,4 @@
-// Beta notice. LOCAL ONLY (pre-flight + hosted-request blocking).
+// The accounts beta is over (flag off): no notice, banner or tag anywhere. LOCAL ONLY (pre-flight + hosted-request blocking).
 const { chromium, webkit } = require("playwright");
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
@@ -30,83 +30,54 @@ const BETA_FILE = `${SP}/localsite/assets/js/beta-notice.js`;
     };
     const over = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
-    // Signed out, every width
+    // The beta is over: signed out, every width, nothing says "beta"
+    const PAGES = ["/index.html", "/account/index.html", "/community/question-of-the-week.html", "/roster-review/index.html", "/terms/index.html", "/privacy/index.html", "/podcast/episodes/episode-23.html"];
+    const words = (page) => page.evaluate(() => document.body.innerText);
     let { ctx, page } = await newPage();
-    for (const width of [320, 375, 430]) {
+    for (const width of [320, 375, 430, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(BASE + "/account/index.html", { waitUntil: "networkidle" });
-      const notice = page.locator('[data-beta-notice="full"]');
-      const order = await page.evaluate(() => {
-        const n = document.querySelector('[data-beta-notice="full"]'); const b = document.querySelector(".account-sign-in-buttons");
-        return !!(n && b && (n.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
-      });
-      check(await notice.isVisible() && order && (await notice.getAttribute("role")) === "note", tag(`${width}px: sign-in notice above the buttons, role=note`));
-      const fontSize = await notice.evaluate((n) => parseFloat(getComputedStyle(n).fontSize));
-      check(fontSize >= 11, tag(`${width}px: notice text is at least 11px (${fontSize}px)`));
-      const tagVisible = await page.isVisible(".beta-tag");
-      // With the small-screen menu the header has room for the tag at every width, 320px included.
-      check(tagVisible, tag(`${width}px: header Beta tag shown`));
-      for (const path of ["/index.html", "/account/index.html", "/community/question-of-the-week.html", "/roster-review/index.html", "/terms/index.html", "/privacy/index.html", "/podcast/episodes/episode-23.html"]) {
+      for (const path of PAGES) {
         await page.goto(BASE + path, { waitUntil: "networkidle" });
         const o = await over(page);
         if (o > 0) check(false, tag(`${width}px ${path} scrolls sideways by ${o}px`));
+        const found = await page.evaluate(() => ({ tag: !!document.querySelector(".beta-tag"), banner: !!document.querySelector(".beta-banner, .beta-inline"), notes: [...document.querySelectorAll("[data-beta-notice]:not([data-beta-notice=alerts])")].length }));
+        if (found.tag || found.banner || found.notes || /\bbeta\b|data may be reset/i.test(await words(page))) check(false, tag(`${width}px ${path} still shows beta wording`));
       }
-      check(true, tag(`${width}px: no sideways scrolling on the checked pages`));
+      check(true, tag(`${width}px: no beta tag, banner, note or wording; no sideways scrolling on the checked pages`));
     }
-    await page.goto(BASE + "/community/question-of-the-week.html", { waitUntil: "networkidle" });
-    check(await page.isVisible(".qotw-current .beta-inline"), tag("one-line notice above the QotW answer area"));
-    await page.goto(BASE + "/roster-review/index.html", { waitUntil: "networkidle" });
-    check(await page.isVisible(".beta-inline"), tag("one-line notice above the roster review forms"));
     for (const path of ["/terms/index.html", "/privacy/index.html"]) {
       await page.goto(BASE + path, { waitUntil: "networkidle" });
-      check(await page.isVisible('[data-beta-notice="legal"]'), tag(`${path} says the accounts system is in beta`));
+      const text = await words(page);
+      check(text.includes("Your account and data are backed up daily, and we don't plan to reset them. Features may change as the site grows. Found a problem or have an idea? Tell us on the feedback form.") && (await page.getAttribute(".legal-note a", "href")) === "../community/#general-questions-feedback" && !(await page.getAttribute(".legal-note a", "target")) && text.includes("Last updated January 1, 2027."), tag(`${path} has the neutral line and the new date`));
     }
     await ctx.close();
     ({ ctx, page } = await newPage({ javaScriptEnabled: false }));
-    await page.goto(BASE + "/terms/index.html");
-    check(await page.isVisible('[data-beta-notice="legal"]'), tag("without JavaScript the Terms beta line still shows"));
-    await page.goto(BASE + "/index.html");
-    check(!(await page.$(".beta-tag")), tag("without JavaScript there is no header tag and nothing breaks"));
+    for (const path of ["/terms/index.html", "/privacy/index.html", "/account/index.html"]) {
+      await page.goto(BASE + path);
+      check(!/\bbeta\b|data may be reset/i.test(await words(page)), tag(`without JavaScript ${path} shows no beta wording`));
+    }
     await ctx.close();
 
-    // Signed in: banner, dismiss for this session, alerts note
+    // Signed in: no banner or tag; the Alerts note stays
     ({ ctx, page } = await newPage());
     await page.goto(BASE + "/account/index.html", { waitUntil: "networkidle" });
     await page.evaluate(() => HCAccount.createClient().auth.signInWithPassword({ email: "listener@example.test", password: "test-password-123" }));
-    await page.goto(BASE + "/account/index.html", { waitUntil: "networkidle" });
-    await page.waitForSelector("#account-signed-in:not([hidden])");
-    check(await page.isVisible(".beta-banner"), tag("signed-in banner shows"));
+    for (const width of [320, 375, 430, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(BASE + "/account/index.html", { waitUntil: "networkidle" });
+      await page.waitForSelector("#account-signed-in:not([hidden])");
+      check(!(await page.$(".beta-banner, .beta-tag")) && !/\bbeta\b|data may be reset/i.test(await words(page)), tag(`${width}px signed in: no banner, tag or beta wording`));
+      check(await page.isVisible(".account-menu-button"), tag(`${width}px signed in: the avatar button is shown`));
+    }
     await page.click("#account-tab-alerts");  // the note sits on the Alerts tab
-    check(await page.isVisible('[data-beta-notice="alerts"]') && (await page.textContent('[data-beta-notice="alerts"]')).includes("no alerts are sent yet"), tag("alerts 'coming soon' note shows on the Alerts tab"));
-    const box = await page.locator(".beta-dismiss").boundingBox();
-    check(box.width >= 44 && box.height >= 44, tag("dismiss button is at least 44px"));
-    await page.focus(".beta-dismiss");
-    await page.keyboard.press("Enter");
-    check(await page.isHidden(".beta-banner"), tag("dismiss works from the keyboard"));
-    await page.reload({ waitUntil: "networkidle" });
-    await page.waitForSelector("#account-signed-in:not([hidden])");
-    check(await page.isHidden(".beta-banner"), tag("stays dismissed for the rest of the session"));
-    const state = await ctx.storageState();
-    await ctx.close();
-    ({ ctx, page } = await newPage({ storageState: state }));   // new session, same sign-in
-    await page.goto(BASE + "/account/index.html", { waitUntil: "networkidle" });
-    await page.waitForSelector("#account-signed-in:not([hidden])");
-    check(await page.isVisible(".beta-banner"), tag("the banner returns on the next visit"));
-    check(await page.isVisible(".account-slot .beta-tag") && await page.isVisible(".account-menu-button"), tag("header shows the tag beside the avatar"));
+    check(await page.isVisible('[data-beta-notice="alerts"]') && (await page.textContent('[data-beta-notice="alerts"]')).includes("no alerts are sent yet"), tag("alerts 'coming soon' note still shows on the Alerts tab"));
     await ctx.close();
 
-    // The one-line switch
-    fs.writeFileSync(BETA_FILE, original.replace("  enabled: true,", "  enabled: false,").replace("  alertsComingSoon: true,", "  alertsComingSoon: false,"));
-    ({ ctx, page } = await newPage({ storageState: state }));
+    // The switch still works: turning it back on brings the notices back (restored right after)
+    fs.writeFileSync(BETA_FILE, original.replace("  enabled: false,", "  enabled: true,"));
+    ({ ctx, page } = await newPage());
     await page.goto(BASE + "/account/index.html", { waitUntil: "networkidle" });
-    await page.waitForSelector("#account-signed-in:not([hidden])");
-    const off = await page.evaluate(() => ({
-      banner: !!document.querySelector(".beta-banner"), tag: !!document.querySelector(".beta-tag"),
-      visibleNotes: [...document.querySelectorAll("[data-beta-notice]")].filter((n) => !n.closest("[hidden]") && !n.hidden).length,
-    }));
-    check(!off.banner && !off.tag && off.visibleNotes === 0, tag("enabled:false + alertsComingSoon:false hides every notice"));
-    await page.goto(BASE + "/terms/index.html", { waitUntil: "networkidle" });
-    check(await page.isHidden('[data-beta-notice="legal"]'), tag("the switch hides the Terms beta line too"));
+    check(await page.isVisible(".beta-tag"), tag("enabled:true brings the header tag back"));
     await ctx.close();
     fs.writeFileSync(BETA_FILE, original);
 

@@ -176,24 +176,37 @@ class AccountPageTests(unittest.TestCase):
         export = migration[migration.index("admin_export_everything"):]
         self.assertNotRegex(export.split("$$;")[0], r"blocked_terms|allowed_terms|reserved_names")
 
-    def test_beta_notice_has_one_switch_and_plain_html_fallbacks(self):
+    def test_beta_is_off_and_no_page_shows_it(self):
         script = self.read("assets/js/beta-notice.js")
-        self.assertEqual(len(re.findall(r"^  enabled: (?:true|false),$", script, re.M)), 1)
+        self.assertEqual(re.findall(r"^  enabled: (true|false),$", script, re.M), ["false"])
         self.assertEqual(len(re.findall(r"^  alertsComingSoon: (?:true|false),$", script, re.M)), 1)
         self.assertIn("sessionStorage", script)
         self.assertNotIn("localStorage", script)
         account = self.read("account/index.html")
-        self.assertRegex(account, r'class="beta-notice" role="note" data-beta-notice="full"')
-        self.assertLess(account.index('data-beta-notice="full"'), account.index("account-sign-in-buttons"))
-        self.assertIn('id="beta-banner"', account)
-        self.assertIn('data-beta-notice="alerts"', account)
+        self.assertNotIn('data-beta-notice="full"', account)
+        self.assertIn('data-beta-notice="alerts"', account)  # the Alerts coming-soon note stays
         for path in ("terms/index.html", "privacy/index.html"):
-            self.assertIn('data-beta-notice="legal"', self.read(path))
+            page = self.read(path)
+            self.assertNotIn("data-beta-notice", page)
+            self.assertIn("Your account and data are backed up daily, and we don&#x27;t plan to reset them. Features may change as the site grows. Found a problem or have an idea? Tell us on the", page)
+            self.assertIn('<a class="card-link" href="../community/#general-questions-feedback">feedback form</a>.', page)
+            self.assertIn("Last updated January 1, 2027.", page)
         pages = [p for p in stage_pages.PAGES if not p.startswith("podcast/episodes/")]
         pages += [p.relative_to(ROOT).as_posix() for p in (ROOT / "podcast" / "episodes").glob("episode-*.html")]
-        for path in pages:
+        pages += ["community/question-of-the-week.html"]
+        for path in dict.fromkeys(pages):
+            if not path.endswith(".html"):
+                continue
             with self.subTest(page=path):
-                self.assertEqual(self.read(path).count("assets/js/beta-notice.js"), 1)
+                html = self.read(path)
+                self.assertEqual(html.count("assets/js/beta-notice.js"), 1)
+                # Episode show notes are the podcast's own words from Buzzsprout, so they are not checked.
+                visible = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<section class=\"episode-notes\".*?</section>"
+                                 r"|<article class=\"episode-card\".*?</article>|<meta name=\"description\"[^>]*>|data-search=\"[^\"]*\"",
+                                 "", html, flags=re.S)
+                visible = re.sub(r"<[^>]+>", " ", visible)  # the words on the page, not class names
+                self.assertNotRegex(visible, r"(?i)\bbeta\b")
+                self.assertNotRegex(visible, r"(?i)accounts or data may be reset|data may be reset")
         for script_path in ("scripts/build_qotw.py", "scripts/sync_buzzsprout.py"):
             self.assertIn("assets/js/beta-notice.js", self.read(script_path))
 

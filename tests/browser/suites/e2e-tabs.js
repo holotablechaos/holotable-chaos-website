@@ -67,7 +67,7 @@ const LISTENER = "(select id from auth.users where email = 'listener@example.tes
       }), TABS);
 
       check((await visiblePanels()).join() === "profile" && (await state()).hash === "", vtag("no hash: Profile shows and the URL is left alone"));
-      check(await page.isVisible(".profile-header") && await page.isVisible("#beta-banner .beta-notice, #beta-banner"), vtag("the header card and beta banner sit above the tabs"));
+      check(await page.isVisible(".profile-header") && !(await page.$("#beta-banner .beta-notice")), vtag("the header card sits above the tabs with no beta banner"));
       check((await page.getAttribute("#account-tabs", "role")) === "tablist", vtag("the tabs are a real tablist"));
 
       // Click every tab (Profile last: clicking the tab that's already selected deliberately does nothing).
