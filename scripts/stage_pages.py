@@ -54,6 +54,7 @@ ASSETS = (
     "account/badges.js",
     "account/privacy.js",
     "account/discord-role.js",
+    "account/out-of-beta.js",
     "members/members.js",
     "admin/members.js",
     "roster-review/form.js",
