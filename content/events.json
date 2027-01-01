@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2026-12-31T17:58:05Z",
+  "last_successful_refresh": "2027-01-01T18:19:39Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "638c478b76bc47c9f98ba5c8efcba127",
-      "title": "Stardust Transmission - Journey Guide Fleet Mastery",
-      "start_date": "2026-12-31",
-      "end_date": "2026-12-31",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "JOURNEY GUIDE FLEET MASTERY",
-      "reward": "",
-      "description": "https://swgohevents.com/event/profundity\n\nUnlocks at 4 stars\n\nEvent requires you to complete 4 tiers with 4, 5, 6, 7 star ships. Once you complete the 4 tiers you unlock the Profundity at 4 stars. This also unlocks a bonus tier that rewards 10 ship blueprints that is replayable every time the event returns. The bonus event can be refreshed 19 times for 999 crystals each time. Packs will be available after meeting the character requirements at 1250 crystals for 10 blueprints (with no limit on purchases).\n\nThe event is expected to run 1 time per month but may change its frequency in the future\n\nCost to Star\n\nBelow is the cost to star Profundity during one event. If you are grinding Profundity over several events then this won't be relevant. This assumes you will refresh the event as many times as needed before buying packs.\n\n4 star - 0 crystals\n5 star - 5,994 crystals\n6 star - 13,986 crystals\n7 star - 25,231 crystals\n\nRequirements to View and Begin the Event\nThese requirements are necessary before you can even attempt to do the event.\nAdmiral Raddus Relic 9\nCassian Andor Relic 8\nDash Rendar Relic 7\nMon Mothma Relic 5\nBistan Relic 5\nJyn Erso Relic 5\nHera Syndulla Relic 5\n\n\nTier 1\nRewards: 10 Profundity Shards\nPlayable once\n\nOutrider (4-stars)\nCassian's U-wing (4-stars)\nBistan's U-wing (4-stars)\nWedge Antilles' X-wing (4-stars)\nBiggs Darklighter's X-wing (4-stars)\nRebel Y-wing (4-stars)\nGhost (4-stars)\n\n\nTier 2\nRewards: 10 Profundity Shards\nPlayable once\n\nOutrider (5-stars)\nCassian's U-wing (5-stars)\nBistan's U-wing (5-stars)\nWedge Antilles' X-wing (5-stars)\nBiggs Darklighter's X-wing (5-stars)\nRebel Y-wing (5-stars)\nGhost (5-stars)\n\n\nTier 3\nRewards: 20 Profundity Shards\nPlayable once\n\nOutrider (6-stars)\nCassian's U-wing (6-stars)\nBistan's U-wing (6-stars)\nWedge Antilles' X-wing (6-stars)\nBiggs Darklighter's X-wing (6-stars)\nRebel Y-wing (6-stars)\nGhost (6-stars)\n\n\nTier 4\nRewards: 40 Profundity Shards\nPlayable once\n\nOutrider (7-stars)\nCassian's U-wing (7-stars)\nBistan's U-wing (7-stars)\nWedge Antilles' X-wing (7-stars)\nBiggs Darklighter's X-wing (7-stars)\nRebel Y-wing (7-stars)\nGhost (7-stars)\n\n\nBonus Tier\nRewards: 10 Profundity Shards\nPlayable for free once per event. Replayable 19 times at 999 crystals each. \n\nProfundity (4-stars)\nOutrider\nCassian's U-wing\nBistan's U-wing\nWedge Antilles' X-wing\nBiggs Darklighter's X-wing\nRebel Y-wing\nGhost",
-      "url": "https://swgohevents.com/event/profundity",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "2ad387a802b7832a133ac7f0b46156ae",
+      "uid": "7e705f5d234b1e36cdf45e8250d1ac58",
       "title": "Smuggler's Run III - Resource Event",
       "start_date": "2027-01-01",
       "end_date": "2027-01-01",
@@ -33,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "811ec987803ed42f2ec781ae09f847a2",
+      "uid": "97cd11a53ed478c36edfd7462e06334e",
       "title": "Credit Heist - Resource Event",
       "start_date": "2027-01-03",
       "end_date": "2027-01-03",
@@ -47,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "db3660fae2f40b3ba44365f17fb28a65",
+      "uid": "313882ca81b38f499e7ef85e528a4c6f",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2027-01-04",
       "end_date": "2027-01-04",
@@ -61,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "e7d7df3a7b8420ab01632360d0896502",
+      "uid": "da11a3b84e930e58b2a7cb0606d7e237",
       "title": "Smuggler's Run - Resource Event",
       "start_date": "2027-01-04",
       "end_date": "2027-01-04",
@@ -75,7 +61,21 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "778ef1a1ff12a7355e70fd1dbdae2103",
+      "uid": "f13433836b2cde33f3a383c3e525e223",
+      "title": "Training Droid Smuggling - Resource Event",
+      "start_date": "2027-01-05",
+      "end_date": "2027-01-05",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "RESOURCE EVENT",
+      "reward": "",
+      "description": "https://swgohevents.com/event/training-droid-smuggling",
+      "url": "https://swgohevents.com/event/training-droid-smuggling",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "665e0a911376aae9f9acc28354b08cc8",
       "title": "Jakku Omega Battle - Omega Battles",
       "start_date": "2027-01-08",
       "end_date": "2027-01-08",
@@ -89,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "82e3c929e154aca75f5ec5d7ae2805e3",
+      "uid": "1b97da94a50fa93f626ac997a0da348e",
       "title": "Forest Moon - Assault Battles",
       "start_date": "2027-01-09",
       "end_date": "2027-01-09",
@@ -100,6 +100,20 @@
       "reward": "",
       "description": "https://swgohevents.com/event/forest-moon\n\nRequires Empire or Droids",
       "url": "https://swgohevents.com/event/forest-moon",
+      "status": "CONFIRMED"
+    },
+    {
+      "uid": "310cd74a148877e16317d8c23b02a609",
+      "title": "Endor Escalation - Heroic Battle",
+      "start_date": "2027-01-10",
+      "end_date": "2027-01-10",
+      "start_datetime": null,
+      "end_datetime": null,
+      "all_day": true,
+      "category": "HEROIC BATTLE",
+      "reward": "",
+      "description": "https://swgohevents.com/event/endor-escalation\n\nRequires: Ewoks",
+      "url": "https://swgohevents.com/event/endor-escalation",
       "status": "CONFIRMED"
     }
   ]
