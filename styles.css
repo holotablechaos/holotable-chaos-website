@@ -247,6 +247,11 @@ footer .brand{min-height:44px}
 .panel-feature{border-color:#60c9ff55;background:radial-gradient(ellipse at 90% 0%,#168fe324,transparent 55%),linear-gradient(135deg,#0d1d2d,#091522)}
 .account-intro{padding-bottom:26px}
 .account-signed-out-layout,.account-signed-in-layout{display:grid;gap:18px;min-width:0}
+/* Empty notice slots (beta-banner, discord-role-note, privacy-setup, badges-celebration, badges-notice) stay in the page
+   but take no space: no grid gap around them. Whatever is showing gets 22px above it when something shows before it. */
+.account-page>.account-signed-in-layout{gap:0}
+.account-signed-in-layout>:not(:empty)~:not(:empty){margin-top:22px}
+.account-signed-in-layout .account-notice,.account-signed-in-layout .celebration,.account-signed-in-layout .privacy-setup{margin-bottom:0}
 .account-signed-out-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);max-width:1100px}
 .provider-button{gap:10px}.provider-icon{width:18px;height:18px;flex:none}
 .benefit-list{margin:12px 0 16px;padding:0;list-style:none;display:grid;gap:12px;color:#c2d2e3;font-size:14px}
