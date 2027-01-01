@@ -1,5 +1,5 @@
 // Account page: sign in with Discord or Google, edit an optional profile, choose a picture,
-// connect or disconnect sign-in methods, set alert switches, see activity, download or delete.
+// connect or disconnect sign-in methods, turn Discord notifications on or off, see activity, download or delete.
 // Nothing is stored until the listener saves; empty fields never break anything.
 (() => {
   "use strict";
@@ -11,7 +11,6 @@
   const views = { unavailable: $("account-unavailable"), signedOut: $("account-signed-out"), signedIn: $("account-signed-in") };
   const fields = { displayName: $("display-name"), inGameName: $("in-game-name"), allyCode: $("ally-code"), swgohGgUrl: $("swgoh-gg-url"), bio: $("bio") };
   const errorIds = { displayName: "display-name-error", inGameName: "in-game-name-error", allyCode: "ally-code-error", swgohGgUrl: "swgoh-gg-url-error", bio: "bio-error" };
-  const PREFS = ["episode_alerts", "qotw_alerts", "roster_aired_dm", "weekly_digest"];
   const state = { user: null, card: null, profile: null, banned: false, nameLockedUntil: null };
 
   function show(view) {
@@ -289,43 +288,6 @@
     }));
   }
 
-  // ---------- alert switches (read-only until "Edit alerts") ----------
-  const switches = Array.from(document.querySelectorAll("#alert-switches input[data-pref]"));
-  const PREF_LABELS = { episode_alerts: "New episodes", qotw_alerts: "New Question of the Week",
-                        roster_aired_dm: "Your roster review aired", weekly_digest: "Weekly digest" };
-  function renderAlertsView() {
-    const prefs = state.prefs || {};
-    A.fill($("alerts-summary"), ...PREFS.map((key) => A.el("li", { className: "alert-summary-row" }, [
-      A.el("span", { text: PREF_LABELS[key] }),
-      A.el("span", { className: `status-pill${prefs[key] ? "" : " is-off"}`, text: prefs[key] ? "On" : "Off" }),
-    ])));
-    $("alerts-edit").disabled = state.banned;
-  }
-  const alertsNow = () => switches.map((input) => input.checked).join(",");
-  let alertsSnapshot = "";
-  window.HCEdit.create({
-    name: "alerts", view: $("alerts-view"), form: $("alerts-form"),
-    editButton: $("alerts-edit"), cancelButton: $("alerts-cancel"), announcer: $("alerts-announce"),
-    onOpen() {
-      setStatus($("alerts-status"), "");
-      switches.forEach((input) => { input.checked = Boolean(state.prefs && state.prefs[input.dataset.pref]); });
-      alertsSnapshot = alertsNow();
-    },
-    onCancel() { setStatus($("alerts-status"), ""); },
-    isDirty: () => alertsNow() !== alertsSnapshot,
-    async onSave() {
-      const row = { user_id: state.user.id };
-      switches.forEach((item) => { row[item.dataset.pref] = item.checked; });
-      setStatus($("alerts-status"), "Saving…", "");
-      const { error } = await client.from("notification_prefs").upsert(row);
-      if (error) { setStatus($("alerts-status"), A.friendlyError(error), "error"); return false; }
-      state.prefs = row;
-      renderAlertsView();
-      setStatus($("alerts-status"), "Saved.", "success");
-      return true;
-    },
-  });
-
   // ---------- data download and deletion ----------
   $("download-data").addEventListener("click", async () => {
     const { data, error } = await client.rpc("export_my_data");
@@ -363,7 +325,8 @@
     if (typeof window.HCDiscordRole === "function") Promise.resolve().then(() => window.HCDiscordRole(client, state)).catch(() => {});
     Promise.resolve()
       .then(() => (typeof window.HCBadges === "function" ? window.HCBadges(client, state) : null)).catch(() => {})
-      .then(() => (typeof window.HCPrivacy === "function" ? window.HCPrivacy(client, state) : null)).catch(() => {});
+      .then(() => (typeof window.HCPrivacy === "function" ? window.HCPrivacy(client, state) : null)).catch(() => {})
+      .then(() => (typeof window.HCNotifications === "function" ? window.HCNotifications(client, state) : null)).catch(() => {});
     if (typeof window.HCActivity === "function") await Promise.resolve().then(() => window.HCActivity(client, state)).catch(() => {});
   }
   // The Listening tab's lists load the first time the tab is opened, not with every page view.
@@ -450,11 +413,10 @@
       return false;
     }
     state.user = data.user;
-    const [cardResult, profileResult, banResult, prefsResult, lockResult] = await Promise.all([
+    const [cardResult, profileResult, banResult, lockResult] = await Promise.all([
       client.rpc("my_member_card"),
       client.from("profiles").select("display_name, bio, in_game_name, ally_code, swgoh_gg_url, avatar_source").eq("id", state.user.id).maybeSingle(),
       client.rpc("is_banned"),
-      client.from("notification_prefs").select("episode_alerts, qotw_alerts, roster_aired_dm, weekly_digest").eq("user_id", state.user.id).maybeSingle(),
       client.rpc("my_name_change_available_at"),
     ]);
     state.nameLockedUntil = lockResult.data || null;
@@ -465,10 +427,8 @@
     $("account-intro-text").hidden = true;
     renderHeader();
     announceHeader(state.card);
-    state.prefs = prefsResult.data || null;
     if (!profileEditor.editing) { fillForm(); renderProfileView(); }
     renderMethods();
-    renderAlertsView();
     loadActivity();
     if (currentTab === "listening") { listeningLoaded = false; loadListening(); }
     return true;

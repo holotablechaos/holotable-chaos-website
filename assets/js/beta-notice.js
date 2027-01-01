@@ -2,8 +2,8 @@
 //
 //   enabled: false          -> every beta notice disappears (banner, inline notes, header tag, and
 //                              the plain-HTML notes on the sign-in view, Terms and Privacy are hidden)
-//   alertsComingSoon: false -> the "alerts are coming soon" note next to the alert switches disappears
-//                              (switch it off when Discord alerts launch in Phase 5)
+//   alertsComingSoon: false -> the "alerts are coming soon" note is gone (Discord notifications are live; the note
+//                              no longer exists on the account page)
 //
 // The sign-in view, Terms and Privacy also carry a plain-HTML copy (marked data-beta-notice) so
 // they read correctly without JavaScript; this script rewords them from the text below.
@@ -12,7 +12,7 @@ window.HC_BETA = {
   text: "Accounts are in beta. Listener accounts are still being built and tested. Some features aren't finished, things may break or change, and accounts or data may be reset. Found a problem? Email holotablechaos@gmail.com.",
   short: "Accounts are in beta: features may change and data may be reset. Found a problem? Email holotablechaos@gmail.com.",
   legal: "The listener accounts system is in beta: features may change, and accounts or data may be reset while it is being built and tested.",
-  alertsComingSoon: true,
+  alertsComingSoon: false,
   alertsText: "Alerts are coming soon. These switches save your choice, but no alerts are sent yet.",
 };
 

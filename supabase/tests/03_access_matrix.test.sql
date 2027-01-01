@@ -13,7 +13,7 @@ select pg_temp.new_user('b@example.test', 'discord', true, '876543210987654321')
 insert into public.user_roles (user_id, role) values (:'admin_id', 'admin');
 insert into public.profiles (id, display_name, ally_code) values (:'a_id', 'Reader A', '123-456-789');
 insert into public.profiles (id, display_name) values (:'b_id', 'Reader B');
-insert into public.notification_prefs (user_id, episode_alerts) values (:'b_id', true);
+insert into public.notification_prefs (user_id, discord_notifications) values (:'b_id', true);
 insert into public.bans (user_id, reason) values (:'b_id', 'test ban');
 insert into public.admin_invites (kind, value) values ('email', 'future@example.test');
 insert into public.audit_log (action) values ('test_entry');
@@ -59,7 +59,9 @@ select throws_ok('select count(*) from private.allowed_terms', '42501', null, 'A
 
 select lives_ok($$update public.profiles set bio = 'Hello' where id = auth.uid()$$, 'A can edit their own profile');
 update public.profiles set bio = 'hacked' where id = :'b_id';
-select lives_ok($$insert into public.notification_prefs (user_id, qotw_alerts) values (auth.uid(), true)$$, 'A can turn on their own switch');
+select lives_ok($$select public.set_discord_notifications(true)$$, 'A can turn on their own switch (through the function, which also syncs the role)');
+select throws_ok($$insert into public.notification_prefs (user_id, discord_notifications) values (auth.uid(), true)$$, '42501', null,
+  'but not by writing the table directly');
 select throws_ok(format($$insert into public.profiles (id, display_name) values (%L, 'Fake')$$, :'b_id'), '42501', null,
   'A cannot create a profile for B');
 select throws_ok(format($$insert into public.notification_prefs (user_id) values (%L)$$, :'owner_id'), '42501', null,
@@ -69,7 +71,7 @@ select is((select count(*)::int from public.profiles where id = auth.uid()), 1,
   'A cannot move their profile onto B''s account (the id is pinned)');
 select throws_ok(format('delete from public.profiles where id = %L', :'b_id'), '42501', null,
   'A cannot delete profiles at all (not even their own row; clearing fields is an update)');
-delete from public.notification_prefs where user_id = :'b_id';
+select throws_ok(format('delete from public.notification_prefs where user_id = %L', :'b_id'), '42501', null, 'A cannot delete B''s switches');
 select throws_ok(format($$insert into public.user_roles (user_id, role) values (%L, 'admin')$$, :'a_id'), '42501', null,
   'A cannot make themselves admin');
 select throws_ok(format($$insert into public.bans (user_id) values (%L)$$, :'b_id'), '42501', null, 'A cannot ban directly');
@@ -96,7 +98,7 @@ select is(public.is_banned(), true, 'B knows they are banned');
 select is((select count(*)::int from public.bans), 1, 'B can see their own ban');
 select throws_ok($$update public.profiles set bio = 'still here' where id = auth.uid()$$, '42501', null,
   'a banned listener cannot edit their profile');
-select throws_ok($$update public.notification_prefs set qotw_alerts = true where user_id = auth.uid()$$, '42501', null,
+select throws_ok($$update public.notification_prefs set discord_notifications = true where user_id = auth.uid()$$, '42501', null,
   'a banned listener cannot change switches');
 select is((select count(*)::int from public.profiles), 1, 'a banned listener can still read their own profile');
 select ok(public.export_my_data() ? 'profile', 'a banned listener can still download their data');

@@ -17,7 +17,7 @@
       <a class="discord-link" href="https://discord.gg/4HNxXZBkbf" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><div class="account-slot" data-admin-href="../admin/"><a class="account-link" href="./" aria-current="page">Sign in</a></div>
     </header>
     <main>
-      <section class="page-intro account-intro"><p class="eyebrow"><span></span> YOUR HOLOTABLE</p><h1>Your <em>account.</em></h1><p id="account-intro-text">Optional, free, and built for listeners: answer the Question of the Week on the site, track your roster review, and pick the alerts you want.</p></section>
+      <section class="page-intro account-intro"><p class="eyebrow"><span></span> YOUR HOLOTABLE</p><h1>Your <em>account.</em></h1><p id="account-intro-text">Optional, free, and built for listeners: answer the Question of the Week on the site, track your roster review, and turn on Discord notifications.</p></section>
 
       <section class="page-content account-page" aria-live="polite">
         <!-- Shown when JavaScript is off, accounts aren't set up yet, or the sign-in library can't load. -->
@@ -44,7 +44,7 @@
             <ul class="benefit-list">
               <li><strong>Answer the Question of the Week</strong> right on the site, and see everyone's answers once it closes.</li>
               <li><strong>Request a roster review</strong> and follow its status until it airs.</li>
-              <li><strong>Choose your alerts</strong> for new episodes and questions, delivered in our Discord.</li>
+              <li><strong>Get Discord notifications</strong> for each new episode, and when your roster review airs.</li>
               <li><strong>Your profile</strong> with your Discord or Google picture, in-game name and ally code.</li>
             </ul>
             <p class="form-footnote"><strong>Guest mode:</strong> just keep browsing. Playback progress stays in this browser, and nothing is sent to us.</p>
@@ -217,7 +217,7 @@
             <h2>How you sign in</h2>
             <ul class="method-list" id="method-list"></ul>
             <p class="account-error" id="link-error" role="alert" hidden></p>
-            <p class="field-help">Connect Discord to receive Discord alerts. You can disconnect a method as long as one stays connected.</p>
+            <p class="field-help">Connect Discord to get Discord notifications. You can disconnect a method as long as one stays connected.</p>
             <section class="account-subsection" id="discord-role" aria-labelledby="discord-role-title">
               <h3 id="discord-role-title">Discord server role</h3>
               <div id="discord-role-body"><p class="field-help">Loading…</p></div>
@@ -226,29 +226,13 @@
 
           <article class="panel account-tabpanel" id="alerts" role="tabpanel" aria-labelledby="account-tab-alerts" hidden>
             <span class="card-kicker">ALERTS</span>
-            <h2>Discord alerts</h2>
-            <p class="panel-lead">Everything starts off. Alerts will arrive in the Holotable Chaos Discord.</p>
-            <p class="beta-notice beta-alerts" role="note" data-beta-notice="alerts"><strong class="beta-label">Soon</strong><span data-beta-text>Alerts are coming soon. These switches save your choice, but no alerts are sent yet.</span></p>
-            <div class="edit-view" id="alerts-view">
-              <ul class="detail-list alert-summary" id="alerts-summary"></ul>
-              <div class="form-actions">
-                <button type="button" class="button button-outline edit-button" id="alerts-edit" aria-controls="alerts-form">Edit alerts</button>
-              </div>
+            <h2>Discord notifications</h2>
+            <p class="panel-lead">Notifications arrive in the Holotable Chaos Discord. They start off.</p>
+            <div class="switch-list" id="notify-switches">
+              <label class="switch-row"><span><strong>Discord notifications</strong><span class="field-help" id="notify-help">Get pinged in the Holotable Chaos Discord for each new episode, with the week's question and any topics open for voting, and get a direct message when your roster review airs. Turn it off any time.</span></span><input type="checkbox" role="switch" id="notify-switch" aria-describedby="notify-help notify-note notify-status" disabled /></label>
             </div>
-            <p class="sr-only" id="alerts-announce" aria-live="polite"></p>
-            <form id="alerts-form" class="edit-form" novalidate hidden>
-            <div class="switch-list" id="alert-switches">
-              <label class="switch-row"><span><strong>New episodes</strong><span class="field-help">A ping when an episode is published.</span></span><input type="checkbox" role="switch" data-pref="episode_alerts" /></label>
-              <label class="switch-row"><span><strong>New Question of the Week</strong><span class="field-help">A ping when a new question opens.</span></span><input type="checkbox" role="switch" data-pref="qotw_alerts" /></label>
-              <label class="switch-row"><span><strong>Your roster review aired</strong><span class="field-help">A direct message with the episode link.</span></span><input type="checkbox" role="switch" data-pref="roster_aired_dm" /></label>
-              <label class="switch-row"><span><strong>Weekly digest</strong><span class="field-help">One post a week with what's new.</span></span><input type="checkbox" role="switch" data-pref="weekly_digest" /></label>
-            </div>
-              <div class="form-actions">
-                <button type="submit" class="button button-primary" id="alerts-save">Save</button>
-                <button type="button" class="button button-outline" id="alerts-cancel">Cancel</button>
-              </div>
-            </form>
-            <p class="save-status" id="alerts-status" role="status" aria-live="polite"></p>
+            <p class="field-help notify-note" id="notify-note"></p>
+            <p class="save-status" id="notify-status" role="status" aria-live="polite"></p>
           </article>
 
           <article class="panel account-tabpanel" id="activity" role="tabpanel" aria-labelledby="account-tab-activity" hidden>
@@ -305,6 +289,7 @@
     <script src="privacy.js"></script>
     <script src="discord-role.js"></script>
     <script src="out-of-beta.js"></script>
+    <script src="notifications.js"></script>
     <script src="../members/members.js"></script>
     <script src="account.js"></script>
     <script src="../assets/js/site-header.js"></script>

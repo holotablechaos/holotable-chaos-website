@@ -34,7 +34,7 @@ const blocked = [];
     const details = await page.textContent("#profile-details");
     check(details.includes("Holo Tester") && details.includes("Add your in-game name") && details.includes("Self-reported · unverified"),
       tag("values, friendly empty states and unverified labels show as text"));
-    check(await page.isHidden("#alerts-form") && (await page.textContent("#alerts-summary")).includes("Off"), tag("alerts show as On/Off text"));
+    check(!(await page.$("#alerts-form")) && (await page.$("#notify-switch")) !== null, tag("alerts are one live switch (no edit form)"));
     const box = await page.locator("#profile-edit").boundingBox();
     check(box.height >= 44, tag(`the Edit button is at least 44px tall (${Math.round(box.height)}px)`));
 
@@ -111,23 +111,20 @@ const blocked = [];
     await page2.goto(BASE + "/index.html", { waitUntil: "networkidle" });
     check(!warnedAfterCancel, tag("no warning once edits are cancelled"));
 
-    // Alerts edit
+    // Alerts: the one Discord notifications switch saves at once and is remembered
     await page2.goto(BASE + "/account/index.html", { waitUntil: "networkidle" });
     await page2.waitForSelector("#account-signed-in:not([hidden])");
-    await page2.click("#account-tab-alerts");  // alerts have their own tab
-    await page2.click("#alerts-edit");
-    await page2.click('label.switch-row:has(input[data-pref="weekly_digest"])');
-    await page2.click("#alerts-cancel");
-    check((await page2.textContent("#alerts-summary")).includes("Weekly digestOff"), tag("alerts Cancel discards the change"));
-    await page2.click("#alerts-edit");
-    await page2.click('label.switch-row:has(input[data-pref="weekly_digest"])');
-    await page2.click("#alerts-save");
-    await page2.waitForFunction(() => document.getElementById("alerts-status").dataset.kind === "success");
-    check((await page2.textContent("#alerts-summary")).includes("Weekly digestOn"), tag("alerts Save persists"));
-    await page2.click("#alerts-edit");
-    await page2.click('label.switch-row:has(input[data-pref="weekly_digest"])');
-    await page2.click("#alerts-save");
-    await page2.waitForFunction(() => document.getElementById("alerts-status").dataset.kind === "success");
+    await page2.click("#account-tab-alerts");
+    await page2.waitForFunction(() => !document.getElementById("notify-switch").disabled);
+    check(!(await page2.isChecked("#notify-switch")), tag("the notifications switch starts off"));
+    await page2.click("label.switch-row:has(#notify-switch)");
+    await page2.waitForFunction(() => document.getElementById("notify-status").dataset.kind);
+    await page2.reload({ waitUntil: "networkidle" });
+    await page2.click("#account-tab-alerts");
+    await page2.waitForFunction(() => !document.getElementById("notify-switch").disabled);
+    check(await page2.isChecked("#notify-switch"), tag("the notifications switch persists"));
+    await page2.click("label.switch-row:has(#notify-switch)");
+    await page2.waitForFunction(() => !document.getElementById("notify-switch").disabled && !document.getElementById("notify-switch").checked);
 
     await page2.click("#account-tab-profile");
     for (const width of [320, 375, 430]) {

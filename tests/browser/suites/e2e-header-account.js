@@ -71,20 +71,17 @@ async function signIn(page, email) {
     await page.click("#profile-save");
     await page.waitForFunction(() => document.getElementById("profile-status").dataset.kind === "success");
     check(true, tag("profile saves with a clear success message"));
-    // Alerts live on their own tab, behind Edit and Save.
+    // Alerts live on their own tab: one Discord notifications switch that saves at once.
     await page.click("#account-tab-alerts");
-    await page.click("#alerts-edit");
-    const before = await page.isChecked('input[data-pref="qotw_alerts"]');
-    await page.click('label.switch-row:has(input[data-pref="qotw_alerts"])');
-    await page.click("#alerts-save");
-    await page.waitForFunction(() => document.getElementById("alerts-status").dataset.kind === "success");
+    await page.waitForFunction(() => !document.getElementById("notify-switch").disabled);
+    const before = await page.isChecked("#notify-switch");
+    await page.click("label.switch-row:has(#notify-switch)");
+    await page.waitForFunction(() => document.getElementById("notify-status").dataset.kind);
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector("#account-signed-in:not([hidden])");
     await page.click("#account-tab-alerts");
-    await page.click("#alerts-edit");
-    check((await page.isChecked('input[data-pref="qotw_alerts"]')) === !before && !(await page.isChecked('input[data-pref="episode_alerts"]')),
-      tag("an alert switch change persists, and the others stay off"));
-    await page.click("#alerts-cancel").catch(() => {});
+    await page.waitForFunction(() => !document.getElementById("notify-switch").disabled);
+    check((await page.isChecked("#notify-switch")) === !before, tag("the notifications switch change persists"));
     await page.click("#account-tab-profile");
     await page.click("#profile-edit");
     check((await page.inputValue("#in-game-name")) === "HoloDee" && (await page.inputValue("#ally-code")) === "987-654-321", tag("saved fields reload"));

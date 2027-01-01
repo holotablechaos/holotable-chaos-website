@@ -58,7 +58,7 @@ const BETA_FILE = `${SP}/localsite/assets/js/beta-notice.js`;
     }
     await ctx.close();
 
-    // Signed in: no banner or tag; the Alerts note stays
+    // Signed in: no banner or tag; the old "alerts coming soon" note is gone
     ({ ctx, page } = await newPage());
     await page.goto(BASE + "/account/index.html", { waitUntil: "networkidle" });
     await page.evaluate(() => HCAccount.createClient().auth.signInWithPassword({ email: "listener@example.test", password: "test-password-123" }));
@@ -69,8 +69,8 @@ const BETA_FILE = `${SP}/localsite/assets/js/beta-notice.js`;
       check(!(await page.$(".beta-banner, .beta-tag")) && !/\bbeta\b|data may be reset/i.test((await words(page)).replace(/out of beta/gi, "")), tag(`${width}px signed in: no banner, tag or beta wording (only "out of beta" in the one-time note)`));
       check(await page.isVisible(".account-menu-button"), tag(`${width}px signed in: the avatar button is shown`));
     }
-    await page.click("#account-tab-alerts");  // the note sits on the Alerts tab
-    check(await page.isVisible('[data-beta-notice="alerts"]') && (await page.textContent('[data-beta-notice="alerts"]')).includes("no alerts are sent yet"), tag("alerts 'coming soon' note still shows on the Alerts tab"));
+    await page.click("#account-tab-alerts");
+    check(!(await page.$('[data-beta-notice="alerts"]')) && !/coming soon|no alerts are sent yet/i.test(await page.textContent("#alerts")), tag("the alerts 'coming soon' note is gone"));
     await ctx.close();
 
     // The switch still works: turning it back on brings the notices back (restored right after)
