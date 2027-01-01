@@ -138,12 +138,14 @@ class AccountPageTests(unittest.TestCase):
         for view in ("account-signed-out", "account-signed-in"):
             self.assertRegex(page, rf'id="{view}"[^>]*hidden')
 
-    def test_profile_and_alerts_are_read_only_until_edit(self):
+    def test_profile_is_read_only_until_edit_and_alerts_are_one_live_switch(self):
         page = self.read("account/index.html")
-        for form in ("profile-form", "alerts-form"):
-            self.assertRegex(page, rf'<form id="{form}"[^>]*hidden')
+        self.assertRegex(page, r'<form id="profile-form"[^>]*hidden')
         self.assertIn('id="profile-edit"', page)
-        self.assertIn('id="alerts-edit"', page)
+        self.assertNotIn('id="alerts-form"', page)
+        self.assertEqual(len(re.findall(r'role="switch"', page[page.index('id="alerts"'):page.index('id="activity"')])), 1)
+        self.assertIn('id="notify-switch"', page)
+        self.assertIn("account/notifications.js", stage_pages.ASSETS)
         self.assertLess(page.index("edit-mode.js"), page.index('src="account.js"'))
 
     def test_qotw_page_answers_on_site_with_email_fallback(self):
@@ -184,7 +186,7 @@ class AccountPageTests(unittest.TestCase):
         self.assertNotIn("localStorage", script)
         account = self.read("account/index.html")
         self.assertNotIn('data-beta-notice="full"', account)
-        self.assertIn('data-beta-notice="alerts"', account)  # the Alerts coming-soon note stays
+        self.assertNotIn('data-beta-notice="alerts"', account)  # the Alerts coming-soon note is gone (notifications are live)
         for path in ("terms/index.html", "privacy/index.html"):
             page = self.read(path)
             self.assertNotIn("data-beta-notice", page)
@@ -266,3 +268,16 @@ class AccountPageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AnnouncementLinkTests(unittest.TestCase):
+    """The links in the Discord announcement must point at things that exist on the site."""
+
+    def test_announcement_links_match_real_pages_and_anchors(self):
+        migration = (ROOT / "supabase" / "migrations" / "20261224000000_discord_notifications.sql").read_text(encoding="utf-8")
+        self.assertIn("https://holotablechaos.com/community/#topic-voting", migration)
+        self.assertIn('id="topic-voting"', (ROOT / "community" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("https://holotablechaos.com/community/question-of-the-week", migration)
+        self.assertTrue((ROOT / "community" / "question-of-the-week.html").exists())
+        self.assertIn("https://holotablechaos.com/podcast/episodes/episode-", migration)
+        self.assertTrue(any((ROOT / "podcast" / "episodes").glob("episode-*.html")))
