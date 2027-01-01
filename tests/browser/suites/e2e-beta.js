@@ -66,7 +66,7 @@ const BETA_FILE = `${SP}/localsite/assets/js/beta-notice.js`;
       await page.setViewportSize({ width, height: 900 });
       await page.goto(BASE + "/account/index.html", { waitUntil: "networkidle" });
       await page.waitForSelector("#account-signed-in:not([hidden])");
-      check(!(await page.$(".beta-banner, .beta-tag")) && !/\bbeta\b|data may be reset/i.test(await words(page)), tag(`${width}px signed in: no banner, tag or beta wording`));
+      check(!(await page.$(".beta-banner, .beta-tag")) && !/\bbeta\b|data may be reset/i.test((await words(page)).replace(/out of beta/gi, "")), tag(`${width}px signed in: no banner, tag or beta wording (only "out of beta" in the one-time note)`));
       check(await page.isVisible(".account-menu-button"), tag(`${width}px signed in: the avatar button is shown`));
     }
     await page.click("#account-tab-alerts");  // the note sits on the Alerts tab

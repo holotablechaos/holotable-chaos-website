@@ -210,6 +210,22 @@ class AccountPageTests(unittest.TestCase):
         for script_path in ("scripts/build_qotw.py", "scripts/sync_buzzsprout.py"):
             self.assertIn("assets/js/beta-notice.js", self.read(script_path))
 
+    def test_out_of_beta_is_said_in_one_notice_only(self):
+        holders = []
+        for folder in ("account", "admin", "assets", "community", "members", "podcast", "privacy", "terms", "about", "resources", "roster-review", "search"):
+            for path in (ROOT / folder).rglob("*"):
+                if path.suffix in (".js", ".html") and "podcast/episodes" not in path.as_posix() and "out of beta" in path.read_text(encoding="utf-8").lower():
+                    holders.append(path.relative_to(ROOT).as_posix())
+        self.assertEqual(holders, ["account/out-of-beta.js"])
+        script = self.read("account/out-of-beta.js")
+        self.assertIn("localStorage", script)
+        self.assertRegex(script, r"try \{[^}]*localStorage\.getItem")
+        self.assertRegex(script, r"try \{[^}]*localStorage\.setItem")
+        account = self.read("account/index.html")
+        self.assertIn('<div id="beta-banner" role="status" aria-live="polite"></div>', account)
+        self.assertLess(account.index('id="beta-banner"'), account.index('class="panel profile-header"'))
+        self.assertEqual(account.count("out-of-beta.js"), 1)
+
     def test_admin_page_is_not_indexed(self):
         self.assertIn('name="robots" content="noindex, nofollow"', self.read("admin/index.html"))
 
