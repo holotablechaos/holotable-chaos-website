@@ -107,6 +107,15 @@ whether it has a Question of the Week); the database reads it every ten minutes 
 answers a HEAD request with 200 and the episode's own question is published (it waits up to two hours for it, then posts
 without). Failures retry with backoff and never block the episode sync.
 
+Also in the same switch (Part B): when an admin sets a roster request to "aired", a per-minute job sends the person a direct
+message (only if their switch is on and Discord is linked; closed DMs or not being in the server are recorded and skipped) and
+the account page shows a one-time banner, whatever the switch says. One notice per request; re-marking it never sends again.
+A very rare achievement (Completionist) is posted once, with no pings, to the Completionist channel (or the announcements
+channel); it is skipped for banned or deleted accounts and for anyone who turned off "Show my badges". The owner's **Alerts** tab
+in the admin dashboard shows whether each feature is set up, counts for the last 7 days, a test message (pings no one) and
+"Announce now" (newest episode, once, with a confirmation because it pings the Episode Alerts role). Milestones were removed:
+badges are the only achievement list.
+
 ## Applying database changes
 
 Migrations are applied from a maintainer's computer, so no deploy token is stored in GitHub:

@@ -99,7 +99,7 @@ class SearchIndexTests(unittest.TestCase):
 
     def test_people_find_the_account_tabs_by_the_words_they_type(self):
         self.assertIn("Account: Activity", self.find("badges"))
-        self.assertIn("Account: Activity", self.find("milestones"))
+        self.assertIn("Account: Activity", self.find("badges"))
         self.assertIn("Account: Listening", self.find("favorites"))
         self.assertEqual(self.find("delete account"), ["Account: Your data"])
         self.assertIn("Account: Sign-in", self.find("sync my role"))

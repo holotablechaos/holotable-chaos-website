@@ -1,4 +1,4 @@
-// Badges, milestones and the "Show my badges" switch. LOCAL ONLY (pre-flight check + hosted-request blocking).
+// Badges and the "Show my badges" switch. LOCAL ONLY (pre-flight check + hosted-request blocking).
 // Fictional data. Never deletes an account.
 const { chromium, webkit } = require("playwright");
 const { execFileSync } = require("node:child_process");
@@ -86,7 +86,8 @@ const over = (page) => page.evaluate(() => document.documentElement.scrollWidth 
       .map(async (s) => ({ src: s.src, text: await (await fetch(s.src)).text() }))));
     const leaking = scripts.filter((s) => HIDDEN.test(s.text)).map((s) => s.src.split("/").pop());
     check(scripts.length >= 5 && leaking.length === 0, tag(`no site script names a hidden badge (${scripts.length} checked${leaking.length ? "; found in " + leaking.join(", ") : ""})`));
-    check(activity.includes("First episode listened") && activity.includes("Only you can see these"), tag("milestones show privately"));
+    check(!/Milestones|Only you can see these|No milestones|First episode listened/.test(activity) && !(await page.$("#activity-milestones")), tag("there is no Milestones section any more"));
+    check(await page.evaluate(() => { const panel = document.getElementById("activity"); const last = document.getElementById("activity-badges").closest("section"); return panel.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom < 60; }), tag("Badges is the last section and leaves no empty gap below"));
     check(!BAD.test(activity), tag("no null/undefined text in the Activity tab"));
     for (const width of [320, 375, 430]) {
       await page.setViewportSize({ width, height: 900 });

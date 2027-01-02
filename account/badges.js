@@ -1,5 +1,5 @@
 // Account page badges: the "Show my badges" switch (Profile tab) with a preview of what others see,
-// earned and not-yet-earned badges and private milestones (Activity tab), the one-time "badges are now
+// earned and not-yet-earned badges (Activity tab), the one-time "badges are now
 // shown" notice for existing accounts, and the one-time celebration for the always-public hidden achievement. Called by account.js
 // after sign-in. Hidden badges that aren't earned arrive from the server only as a count ("???" slots).
 window.HCBadges = async function (client, state) {
@@ -12,7 +12,6 @@ window.HCBadges = async function (client, state) {
   const { data, error } = await client.rpc("my_badges");
   if (error || !data) {
     A.fill($("activity-badges"), el("p", { className: "empty-note", text: "Badges couldn't be loaded. Please refresh the page to try again." }));
-    A.fill($("activity-milestones"), el("p", { className: "empty-note", text: "Milestones couldn't be loaded." }));
     $("badges-setting-text").textContent = "Your badge setting couldn't be loaded.";
     return;
   }
@@ -20,7 +19,6 @@ window.HCBadges = async function (client, state) {
   state.earnedBadges = earned;  // used by the Privacy tab's "View as another member" preview
   const locked = Array.isArray(data.locked) ? data.locked : [];
   const hiddenLocked = Number(data.hidden_locked) || 0;
-  const milestones = Array.isArray(data.milestones) ? data.milestones : [];
   let showBadges = data.show_badges !== false;
 
   // ---------- Activity: badges ----------
@@ -45,12 +43,6 @@ window.HCBadges = async function (client, state) {
       ...locked.map((b) => badgeItem(b, false)),
       ...Array.from({ length: hiddenLocked }, hiddenItem),
     ]));
-
-  // ---------- Activity: milestones (private) ----------
-  A.fill($("activity-milestones"), milestones.length
-    ? el("ul", { className: "account-list milestone-list" }, milestones.map((m) => el("li", {}, [
-        el("strong", { text: m.name }), el("span", { className: "person-chip-detail", text: ` · ${A.formatDate(m.earned_at)}` })])))
-    : el("p", { className: "empty-note", text: "No milestones yet. Your first listen, comment, answer and roster request will show here." }));
 
   // ---------- Profile: the switch and its preview ----------
   // ---------- Featured badge: what shows beside my name ----------

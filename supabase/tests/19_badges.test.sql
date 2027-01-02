@@ -1,4 +1,4 @@
--- Earned badges, milestones and the "Show my badges" switch. Fictional people, episodes and dates only.
+-- Earned badges and the "Show my badges" switch. Fictional people, episodes and dates only.
 begin;
 create extension if not exists pgtap with schema extensions;
 select no_plan();
@@ -75,12 +75,12 @@ select is((select count(*)::int from private.listening_devices where user_id = :
 -- ---------------- listening rules ----------------
 select pg_temp.listen(:'a_id', 1, 1);
 select pg_temp.eval(:'a_id');
-select ok(pg_temp.has_badge(:'a_id', 'first_listen') and pg_temp.has_badge(:'a_id', 'm_first_listen'), 'one credited listen earns First Listen and the milestone');
+select ok(pg_temp.has_badge(:'a_id', 'first_listen'), 'one credited listen earns First Listen');
 select ok(not pg_temp.has_badge(:'a_id', 'archive'), 'one of three episodes is not the archive');
 select pg_temp.listen(:'a_id', 2, 1);
 select pg_temp.listen(:'a_id', 3, 1);
 select pg_temp.eval(:'a_id');
-select ok(pg_temp.has_badge(:'a_id', 'archive') and pg_temp.has_badge(:'a_id', 'm_archive'), 'every existing episode listened earns Archive');
+select ok(pg_temp.has_badge(:'a_id', 'archive'), 'every existing episode listened earns Archive');
 insert into public.episodes (number, title, duration_seconds) values (4, 'Fictional episode four', 1200);
 select pg_temp.eval(:'a_id');
 select ok(pg_temp.has_badge(:'a_id', 'archive'), 'Archive stays earned when a new episode appears');
@@ -99,7 +99,7 @@ select pg_temp.eval(:'b_id');
 select ok(not pg_temp.has_badge(:'b_id', 'tuned_in'), 'nine listens are not Tuned In');
 select pg_temp.listen(:'b_id', 10, 1);
 select pg_temp.eval(:'b_id');
-select ok(pg_temp.has_badge(:'b_id', 'tuned_in') and pg_temp.has_badge(:'b_id', 'm_ten_listens'), 'ten listens earn Tuned In and the milestone');
+select ok(pg_temp.has_badge(:'b_id', 'tuned_in'), 'ten listens earn Tuned In');
 select pg_temp.listen(:'b_id', e, 1) from generate_series(11, 25) e;
 select pg_temp.eval(:'b_id');
 select ok(pg_temp.has_badge(:'b_id', 'binge_listener'), 'twenty-five listens earn Binge Listener');
@@ -172,8 +172,8 @@ select private.qotw_apply(jsonb_build_object('schema', 1, 'current_episode', 13,
   (select jsonb_agg(jsonb_build_object('episode', e, 'episode_title', 'Episode ' || e, 'text', 'Fictional question ' || e || '?',
                                        'published_at', '2026-01-01T12:00:00Z')) from generate_series(1, 13) e)));
 insert into public.qotw_answers (episode, user_id, body) values (1, :'c_id', 'A fictional answer');
-select ok(pg_temp.has_badge(:'c_id', 'rookie') and pg_temp.has_badge(:'c_id', 'm_first_answer'),
-  'one answer earns Rookie and the first-answer milestone');
+select ok(pg_temp.has_badge(:'c_id', 'rookie'),
+  'one answer earns Rookie');
 select ok(not pg_temp.has_badge(:'c_id', 'first_answer'), 'and nothing tries to award First Answer');
 insert into public.qotw_answers (episode, user_id, body) select e, :'c_id', 'A fictional answer' from generate_series(3, 5) e;
 select ok(pg_temp.has_badge(:'c_id', 'on_a_roll'), 'three questions in a row earn On a Roll');
@@ -203,7 +203,7 @@ select ok(pg_temp.has_badge(:'c_id', 'crowd_favorite'), 'ten upvotes from others
 
 -- ---------------- comment rules ----------------
 insert into public.comments (episode, user_id, body) values (1, :'b_id', 'A fictional first comment');
-select ok(pg_temp.has_badge(:'b_id', 'first_word') and pg_temp.has_badge(:'b_id', 'm_first_comment'), 'a first comment earns First Word and the milestone');
+select ok(pg_temp.has_badge(:'b_id', 'first_word'), 'a first comment earns First Word');
 insert into public.comments (episode, user_id, body) select 1, :'b_id', 'Fictional comment ' || n from generate_series(2, 9) n;
 select ok(not pg_temp.has_badge(:'b_id', 'in_the_conversation'), 'nine comments are not In the Conversation');
 insert into public.comments (episode, user_id, body) values (1, :'b_id', 'Fictional comment 10');
@@ -250,7 +250,7 @@ insert into auth.identities (provider_id, user_id, identity_data, provider, last
 select pg_temp.eval(:'c_id');
 select ok(pg_temp.has_badge(:'c_id', 'connected'), 'Discord and Google both linked earn Connected');
 insert into public.roster_requests (user_id, ally_code, goals) values (:'c_id', '123456789', 'Fictional goals');
-select ok(pg_temp.has_badge(:'c_id', 'm_first_roster_request') and not pg_temp.has_badge(:'c_id', 'roster_reviewed'), 'a request is a milestone, not yet a badge');
+select ok(not pg_temp.has_badge(:'c_id', 'roster_reviewed'), 'a request alone is not yet Roster Reviewed');
 update public.roster_requests set status = 'aired', aired_episode = 2 where user_id = :'c_id';
 select ok(pg_temp.has_badge(:'c_id', 'roster_reviewed'), 'an aired request earns Roster Reviewed');
 update auth.users set created_at = now() - interval '366 days' where id = :'c_id';
@@ -293,8 +293,7 @@ select is((select e ->> 'description' from jsonb_array_elements(public.my_badges
 select is((public.my_badges() ->> 'celebrate')::boolean, true, 'and its owner gets a one-time celebration');
 select lives_ok('select public.dismiss_celebration()', 'which they can dismiss');
 select is((public.my_badges() ->> 'celebrate')::boolean, false, 'and it does not come back');
-select is((select array_agg(m ->> 'name' order by m ->> 'name') from jsonb_array_elements(public.my_badges() -> 'milestones') m),
-  array['Entire archive completed', 'First episode listened'], 'milestones are listed privately, with the ones reached');
+select ok(not (public.my_badges() ? 'milestones'), 'my badges no longer list milestones');
 reset role;
 
 -- ---------------- who sees whose badges ----------------
@@ -343,8 +342,8 @@ select is((public.my_badges() ->> 'badges_notice')::boolean, true, 'an existing 
 select lives_ok('select public.dismiss_badges_notice()', 'and can dismiss it');
 select is((public.my_badges() ->> 'badges_notice')::boolean, false, 'it stays dismissed');
 select ok(jsonb_array_length(public.export_my_data() -> 'badges') >= 5, 'Download my data includes earned badges');
-select ok(public.export_my_data() ? 'milestones' and public.export_my_data() ? 'display_settings' and public.export_my_data() ? 'listening_activity',
-  'and milestones, the badge switch and listening activity');
+select ok(not (public.export_my_data() ? 'milestones') and public.export_my_data() ? 'display_settings' and public.export_my_data() ? 'listening_activity',
+  'and no milestones, but the badge switch and listening activity');
 select pg_temp.as_user(:'owner_id');
 select ok(public.admin_export_everything() ? 'earned_badges' and public.admin_export_everything() ? 'completionist_events', 'Export everything includes badges');
 select ok(public.admin_export_everything()::text !~* 'grobble', 'and never the moderation lists');
