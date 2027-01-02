@@ -86,6 +86,27 @@ update private.owner_claim set email = lower('NEW-OWNER-EMAIL@example.com');
   whatever list is loaded; run `supabase test db supabase/tests/07_false_positives.test.sql` after
   loading the real lists into the local stack.
 
+## Discord notifications
+
+One switch ("Discord notifications") gives a listener the **Episode Alerts** role, and the bot posts each new episode in the
+announcements channel (pinging only that role). The bot token is in Vault (`discord_bot_token`); the IDs live in the private
+settings row and never in the repository. Until the token and the three IDs exist everything skips quietly. Set each ID in the
+Supabase SQL Editor (the server ID is shared with the Site Member role):
+
+```sql
+update private.site_settings set discord_guild_id = '<server id>' where id;
+update private.site_settings set discord_alert_role_id = '<Episode Alerts role id>' where id;
+update private.site_settings set discord_announce_channel_id = '<announcements channel id>' where id;
+-- optional, Completionist announcements go to the announcements channel unless this is set:
+update private.site_settings set discord_completionist_channel_id = '<channel id>' where id;
+```
+
+How a new episode is announced: the Pages deploy publishes `podcast/episodes.json` (with each episode's plain-text summary and
+whether it has a Question of the Week); the database reads it every ten minutes and queues each NEW episode published in the last
+7 days (everything that already existed was marked done). A per-minute job posts the queued ones, once, after the episode page
+answers a HEAD request with 200 and the episode's own question is published (it waits up to two hours for it, then posts
+without). Failures retry with backoff and never block the episode sync.
+
 ## Applying database changes
 
 Migrations are applied from a maintainer's computer, so no deploy token is stored in GitHub:

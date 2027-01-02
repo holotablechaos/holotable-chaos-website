@@ -145,19 +145,17 @@ const LISTENER = "(select id from auth.users where email = 'listener@example.tes
       await page.click("#account-tab-profile");
       check(await page.isHidden("#profile-form") && psql(`select coalesce(bio, '') from public.profiles where id = ${LISTENER}`) !== "Unsaved fictional bio",
         vtag("Leave discarded the edits; nothing was saved"));
-      // Alerts dirty, then Save still works and no prompt afterwards.
+      // The notifications switch saves at once, so it never leaves unsaved changes behind.
       await page.click("#account-tab-alerts");
-      await page.click("#alerts-edit");
-      await page.click('label.switch-row:has(input[data-pref="weekly_digest"])');
-      await page.focus("#account-tab-alerts");
-      await page.keyboard.press("ArrowRight");
-      await page.waitForSelector("dialog.confirm-dialog");
-      check(true, vtag("unsaved alert switches also ask before a keyboard tab change"));
-      await page.click('dialog.confirm-dialog button[value="cancel"]');
-      await page.click("#alerts-save");
-      await page.waitForFunction(() => document.getElementById("alerts-status").dataset.kind === "success");
+      await page.waitForFunction(() => !document.getElementById("notify-switch").disabled);
+      await page.click("label.switch-row:has(#notify-switch)");
+      await page.waitForFunction(() => document.getElementById("notify-status").dataset.kind);
       await page.click("#account-tab-activity");
-      check(!(await page.$("dialog.confirm-dialog")) && (await visiblePanels()).join() === "activity", vtag("after Save, switching tabs needs no confirmation"));
+      check(!(await page.$("dialog.confirm-dialog")) && (await visiblePanels()).join() === "activity", vtag("the notifications switch saves at once: switching tabs needs no confirmation"));
+      await page.click("#account-tab-alerts");
+      await page.waitForFunction(() => !document.getElementById("notify-switch").disabled);
+      await page.click("label.switch-row:has(#notify-switch)");
+      await page.waitForFunction(() => !document.getElementById("notify-switch").disabled && !document.getElementById("notify-switch").checked);
       // Profile Cancel still works.
       await page.click("#account-tab-profile");
       await page.click("#profile-edit");

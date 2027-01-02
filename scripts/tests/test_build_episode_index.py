@@ -57,3 +57,50 @@ class BuildTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AnnouncementFieldsTests(unittest.TestCase):
+    """The episode list carries each episode's Discord summary and whether it has a Question of the Week."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.site = Path(self.tmp.name)
+        (self.site / "podcast" / "episodes").mkdir(parents=True)
+        (self.site / "community").mkdir()
+        for n in (1, 2):
+            (self.site / "podcast" / "episodes" / f"episode-{n}.html").write_text("<html></html>", encoding="utf-8")
+        (self.site / "community" / "qotw.json").write_text(json.dumps({"questions": [{"episode": 2, "text": "Fictional?"}]}), encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_summary_is_plain_short_and_footer_free(self):
+        description = ("<p>We talk about <b>Jabba</b> &amp; friends, @everyone see https://example.test/x or me@example.test.</p> "
+                       "Question of the Week: What is your favorite? Send us a message! Support the show Want your roster reviewed? Email us.")
+        summary = bei.announcement_summary(description)
+        self.assertNotIn("Question of the Week", summary)
+        self.assertNotIn("Support the show", summary)
+        self.assertNotIn("<", summary)
+        self.assertNotIn("@", summary)
+        self.assertNotIn("http", summary)
+        self.assertTrue(summary.startswith("We talk about Jabba & friends"))
+
+    def test_summary_is_at_most_300_characters(self):
+        summary = bei.announcement_summary("word " * 200)
+        self.assertLessEqual(len(summary), 300)
+        self.assertTrue(summary.endswith("\u2026"))
+
+    def test_has_question_comes_from_the_published_question_list(self):
+        archive = {"episodes": [
+            {"episode_number": 1, "title": "One", "description": "First."},
+            {"episode_number": 2, "title": "Two", "description": "Second."},
+        ]}
+        listed = {e["number"]: e for e in bei.build(archive, self.site)["episodes"]}
+        self.assertFalse(listed[1]["has_question"])
+        self.assertTrue(listed[2]["has_question"])
+        self.assertEqual(listed[2]["summary"], "Second.")
+
+    def test_a_missing_question_list_means_no_questions(self):
+        (self.site / "community" / "qotw.json").unlink()
+        archive = {"episodes": [{"episode_number": 2, "title": "Two", "description": "Second."}]}
+        self.assertFalse(bei.build(archive, self.site)["episodes"][1]["has_question"])
