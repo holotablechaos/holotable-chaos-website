@@ -601,5 +601,16 @@ class HomeLatestEpisodeTests(unittest.TestCase):
         self.assertIn(self.label(int(newest['episode_number'])), home)
 
 
+class SupportLinkTests(unittest.TestCase):
+    def test_episode_page_has_one_support_link_under_the_player(self):
+        episode = {"episode_number": 7, "title": "T", "description": "D", "audio_url": "https://example.test/a.mp3",
+                   "audio_type": "audio/mpeg", "source": "buzzsprout"}
+        page = syncer._episode_page(episode, [episode])
+        self.assertEqual(page.count("Support the show"), 1)
+        self.assertIn('href="https://www.buzzsprout.com/2606659/support" target="_blank" rel="noopener noreferrer"', page)
+        self.assertLess(page.index("</audio>"), page.index("Support the show"))
+
+
 if __name__ == "__main__":
     unittest.main()
+

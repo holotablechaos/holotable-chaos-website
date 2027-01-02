@@ -674,6 +674,12 @@ def render_date_block(published_at: str | None) -> str:
     return f'<p class="episode-date">Published <time datetime="{html.escape(str(published_at), quote=True)}">{html.escape(text)}</time></p>'
 
 
+SUPPORT_LINE_HTML = (
+    '<p class="support-line">Enjoy the show? <a class="card-link support-link" href="https://www.buzzsprout.com/2606659/support" '
+    'target="_blank" rel="noopener noreferrer">Support the show</a></p>'
+)
+
+
 def _episode_page(episode: dict[str, Any], episodes: list[dict[str, Any]] | None = None) -> str:
     number = int(episode["episode_number"])
     title = episode.get("title") or f"Episode {number}"
@@ -694,6 +700,7 @@ def _episode_page(episode: dict[str, Any], episodes: list[dict[str, Any]] | None
         if audio_url
         else '<p class="episode-description">The audio link is not available in the feed metadata.</p>'
     )
+    support_block = SUPPORT_LINE_HTML
     date_block = render_date_block(episode.get("published_at"))
     external_link = episode.get("link", "")
     episode_link_block = (
@@ -721,7 +728,7 @@ def _episode_page(episode: dict[str, Any], episodes: list[dict[str, Any]] | None
     </header>
     <main>
       <section class="page-intro"><p class="eyebrow"><span></span> THE SHOW / EPISODE {number}</p><h1>{safe_title}</h1>{date_block}{episode_link_block}<p><a class="card-link" href="../">← Back to all episodes</a></p></section>
-      <section class="page-content" aria-label="Episode {number} player"><article class="episode-card"><span class="card-kicker">LISTEN TO THE EPISODE</span>{audio_block}</article>{description_block}{navigation_block}</section>
+      <section class="page-content" aria-label="Episode {number} player"><article class="episode-card"><span class="card-kicker">LISTEN TO THE EPISODE</span>{audio_block}{support_block}</article>{description_block}{navigation_block}</section>
       <section class="page-content episode-comments" id="comments" aria-labelledby="comments-title" data-episode="{number}"><div class="comments-head"><h2 id="comments-title">Comments</h2><a class="card-link comments-jump" href="#comments-newest">Jump to newest <span aria-hidden="true">↓</span></a></div><div class="comments-body" id="comments-body"><!-- HC_COMMENTS_SNAPSHOT_START --><p class="empty-note">Turn on JavaScript to read the comments and join the conversation.</p><!-- HC_COMMENTS_SNAPSHOT_END --><span id="comments-newest"></span></div></section>
     </main>
     <footer><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
