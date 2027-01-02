@@ -1,10 +1,13 @@
-// Question of the Week on the site. The page works without this script (the email button stays).
-// Signed-out visitors get a "sign in to answer" link and never load the Supabase library.
-// Signed-in listeners can answer the open question (read-only until Edit), see their stats and
-// past answers, and read and upvote answers to closed questions.
+// Question of the Week on the site. The page works without this script: the email draft link stays (with the
+// question and blank answer fields, as before). With it, everyone can type the answer once and choose a route:
+// "Send with my account" (signed in) or the email draft, which is built from what was typed.
+// Signed-out visitors keep the "Sign in to send with your account" link and never load the Supabase library; their
+// draft is kept in this browser. Signed-in listeners can see their saved answer, edit it until the question closes,
+// see their stats and past answers, and read and upvote answers to closed questions.
 (async () => {
   "use strict";
   const A = window.HCAccount;
+  const T = window.HCTwoRoute;
   const config = window.HC_SUPABASE_CONFIG;
   if (!A || !A.isConfigured(config)) return;
   const el = A.el;
@@ -14,14 +17,34 @@
   const archiveList = document.querySelector(".qotw-archive-list");
   const accountHref = "../account/";
 
+  // ---------- the form everyone sees: the answer, the in-game name, and the email draft built from them ----------
+  const compose = document.getElementById("qotw-compose");
+  const answerInput = document.getElementById("qotw-answer-input");
+  const ignInput = document.getElementById("qotw-ign");
+  const emailLink = document.getElementById("qotw-email-answer");
+  const copyBox = document.querySelector(".qotw-email-fallback textarea");
+  const countNode = document.getElementById("qotw-answer-count");
+  const draft = T && compose && answerInput && ignInput ? T.drafts(`qotw-${currentEpisode}`, { answer: answerInput, ign: ignInput }) : null;
+  const encodeMailto = (value) => encodeURIComponent(value).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  const baseMailto = emailLink ? emailLink.getAttribute("href").split("&body=")[0] : "";
+  // The same text the page's static email link carries, with what was typed filled in.
+  const emailBody = () => `Permanent question ID: ${compose.dataset.questionId}\n\nQuestion:\n${compose.dataset.question}\n\n`
+    + `In-game name (optional):\n${ignInput.value.trim()}\n\nYour answer:\n${answerInput.value.trim()}`.replace(/\n$/, "\n");
+  const updateCount = () => { if (countNode) countNode.textContent = `${answerInput.value.length} / 1000`; };
+  if (compose && answerInput && ignInput && emailLink) {
+    if (draft) draft.restore();
+    updateCount();
+    const refresh = () => {
+      updateCount();
+      emailLink.href = `${baseMailto}&body=${encodeMailto(emailBody())}`;
+      if (copyBox) copyBox.value = emailBody();
+    };
+    [answerInput, ignInput].forEach((input) => input.addEventListener("input", refresh));
+    emailLink.addEventListener("click", refresh);
+    refresh();
+  }
+
   function signedOutView() {
-    if (answerSlot) {
-      answerSlot.hidden = false;
-      A.fill(answerSlot, el("p", { className: "qotw-signin-note" }, [
-        "Have a Holotable Chaos account? ", el("a", { className: "card-link", href: accountHref, text: "Sign in to answer here on the site" }),
-        ". Or email your answer below.",
-      ]));
-    }
     if (archiveList && archiveSlots.length) {
       archiveList.before(el("p", { className: "qotw-signin-note qotw-archive-note" }, [
         el("a", { className: "card-link", href: accountHref, text: "Sign in" }), " to read listeners' answers to past questions.",
@@ -30,7 +53,7 @@
   }
 
   if (!A.storedSession(config)) { signedOutView(); return; }
-  if (!(await A.loadSupabase())) return;            // library blocked: the email button still works
+  if (!(await A.loadSupabase())) return;            // library blocked: the email draft still works
   const client = A.createClient();
   if (!client) return;
   const { data: auth } = await client.auth.getUser();
@@ -39,56 +62,63 @@
 
   // ---------- the open question ----------
   async function mountAnswer() {
-    if (!answerSlot || !currentEpisode) return;
+    if (!answerSlot || !currentEpisode || !compose || !T) return;
     const [{ data: question }, { data: mine }, { data: banned }] = await Promise.all([
       client.from("qotw_questions").select("episode, closed_at").eq("episode", currentEpisode).maybeSingle(),
       client.from("qotw_answers").select("id, body, updated_at").eq("episode", currentEpisode).eq("user_id", me.id).maybeSingle(),
       client.rpc("is_banned"),
     ]);
-    answerSlot.hidden = false;
-    const email = document.getElementById("qotw-email-answer");
+    const sendButton = T.toButton(document.getElementById("qotw-account-route"), "Send with my account");
+    const routeStatus = document.getElementById("qotw-route-status");
+    const noteAccount = document.getElementById("qotw-note-account");
+    const NOTE_ACCOUNT = noteAccount.textContent;
+    const fieldError = document.getElementById("qotw-answer-input-error");
+    const say = (text, kind) => { routeStatus.textContent = text; routeStatus.dataset.kind = kind || ""; };
     if (!question || question.closed_at) {
+      sendButton.hidden = true;
+      answerSlot.hidden = false;
       A.fill(answerSlot, el("p", { className: "qotw-signin-note" },
         ["Answering on the site opens shortly for this question. You can email your answer meanwhile."]));
       return;
     }
-    if (email) {
-      email.classList.remove("button-primary");
-      email.classList.add("button-outline");
-      email.firstChild.textContent = "Email your answer instead ";
-    }
     let saved = mine || null;
+    sendButton.disabled = banned === true;
+    if (banned === true) say("Your account is suspended, so you can't answer with it right now. You can still use email.", "error");
+
+    // ---------- the saved answer: Edit, Save, Cancel ----------
     const view = el("div", { className: "edit-view qotw-my-answer" });
-    const textarea = el("textarea", { id: "qotw-answer-text", rows: "5", maxlength: "1000", "aria-describedby": "qotw-answer-count qotw-answer-error" });
-    const count = el("span", { className: "optional-label", id: "qotw-answer-count" });
+    const textarea = el("textarea", { id: "qotw-answer-text", rows: "5", maxlength: "1000", "aria-describedby": "qotw-answer-count-edit qotw-answer-error" });
+    const count = el("span", { className: "optional-label", id: "qotw-answer-count-edit" });
     const error = el("p", { className: "field-error", id: "qotw-answer-error", hidden: true });
     const status = el("p", { className: "save-status", id: "qotw-answer-status", role: "status", "aria-live": "polite" });
     const announcer = el("p", { className: "sr-only", "aria-live": "polite" });
-    const editButton = el("button", { type: "button", className: "button button-primary edit-button", id: "qotw-answer-edit" });
+    const editButton = el("button", { type: "button", className: "button button-primary edit-button", id: "qotw-answer-edit", text: "Edit answer" });
     const cancel = el("button", { type: "button", className: "button button-outline", id: "qotw-answer-cancel", text: "Cancel" });
     const form = el("form", { className: "edit-form qotw-answer-form", id: "qotw-answer-form", novalidate: true, hidden: true }, [
       el("div", { className: "form-field" }, [el("label", { for: "qotw-answer-text" }, ["Your answer ", count]), textarea, error]),
       el("div", { className: "form-actions" }, [
         el("button", { type: "submit", className: "button button-primary", id: "qotw-answer-save", text: "Save answer" }), cancel]),
     ]);
-    const updateCount = () => { count.textContent = `${textarea.value.length} / 1000`; };
-    textarea.addEventListener("input", updateCount);
-    function renderView() {
-      A.fill(view, 
+    const updateEditCount = () => { count.textContent = `${textarea.value.length} / 1000`; };
+    textarea.addEventListener("input", updateEditCount);
+    function renderAll() {
+      answerSlot.hidden = !saved;
+      sendButton.hidden = Boolean(saved);
+      noteAccount.textContent = saved ? "An emailed copy is separate from the answer saved above." : NOTE_ACCOUNT;
+      if (!saved) { A.fill(view); return; }
+      A.fill(view,
         el("h3", { text: "Your answer" }),
-        saved ? el("p", { className: "qotw-answer-body", text: saved.body })
-              : el("p", { className: "empty-note", text: "You haven't answered yet." }),
-        saved ? el("p", { className: "field-help", text: "You can edit it until the question closes. Other listeners see answers once it closes." }) : null,
+        el("p", { className: "qotw-answer-body", text: saved.body }),
+        el("p", { className: "field-help", text: "You can edit it until the question closes. Other listeners see answers once it closes." }),
         el("div", { className: "form-actions" }, [editButton]),
       );
-      editButton.textContent = saved ? "Edit answer" : "Answer on the site";
       editButton.disabled = banned === true;
       if (banned === true) view.append(el("p", { className: "account-error", text: "Your account is suspended, so you can't answer right now." }));
     }
     let snapshot = "";
     window.HCEdit.create({
       name: "answer", view, form, editButton, cancelButton: cancel, announcer,
-      onOpen() { textarea.value = saved ? saved.body : ""; snapshot = textarea.value; updateCount(); error.hidden = true; status.textContent = ""; },
+      onOpen() { textarea.value = saved ? saved.body : ""; snapshot = textarea.value; updateEditCount(); error.hidden = true; status.textContent = ""; },
       onCancel() { error.hidden = true; },
       isDirty: () => textarea.value !== snapshot,
       async onSave() {
@@ -96,23 +126,57 @@
         if (!body) { error.textContent = "Write an answer first."; error.hidden = false; textarea.focus(); return false; }
         if (body.length > 1000) { error.textContent = "Answers can be up to 1000 characters."; error.hidden = false; return false; }
         const checkFailure = await A.checkText(client, "qotw_answer", [saved && saved.body === body ? null : body]);
-        const { data, error: saveError } = checkFailure ? { data: null, error: checkFailure } : await (saved
-          ? client.from("qotw_answers").update({ body }).eq("id", saved.id).select("id, body, updated_at").single()
-          : client.from("qotw_answers").insert({ episode: currentEpisode, user_id: me.id, body }).select("id, body, updated_at").single());
+        const { data, error: saveError } = checkFailure ? { data: null, error: checkFailure }
+          : await client.from("qotw_answers").update({ body }).eq("id", saved.id).select("id, body, updated_at").single();
         if (saveError) { error.textContent = A.friendlyError(saveError); error.hidden = false; return false; }
         saved = data;
-        renderView();
+        renderAll();
         status.textContent = "Saved. Your answer may be featured on the show.";
         status.dataset.kind = "success";
         loadMine();
         return true;
       },
     });
-    renderView();
+
+    // ---------- the account route on the main form ----------
+    let sending = false;
+    sendButton.addEventListener("click", async () => {
+      if (sending) return;
+      fieldError.hidden = true;
+      answerInput.setAttribute("aria-invalid", "false");
+      say("");
+      const body = answerInput.value.trim();
+      const problem = !body ? "Write an answer first."
+        : body.length > 1000 ? `Answers sent with your account can be up to 1,000 characters (yours has ${body.length.toLocaleString("en-US")}). Shorten it, or use the email draft for a longer one.` : "";
+      if (problem) { fieldError.textContent = problem; fieldError.hidden = false; answerInput.setAttribute("aria-invalid", "true"); answerInput.focus(); return; }
+      sending = true;
+      sendButton.disabled = true;
+      sendButton.textContent = "Sending…";
+      const checkFailure = await A.checkText(client, "qotw_answer", [body]);
+      const { data, error: saveError } = checkFailure ? { data: null, error: checkFailure }
+        : await client.from("qotw_answers").insert({ episode: currentEpisode, user_id: me.id, body }).select("id, body, updated_at").single();
+      sending = false;
+      sendButton.disabled = banned === true;
+      sendButton.textContent = "Send with my account";
+      if (saveError) { say(A.friendlyError(saveError), "error"); return; }
+      saved = data;
+      if (draft) draft.clear();
+      answerInput.value = "";
+      ignInput.value = "";
+      answerInput.dispatchEvent(new Event("input"));
+      renderAll();
+      status.textContent = "Saved. Your answer may be featured on the show.";
+      status.dataset.kind = "success";
+      say("Answer saved. You can edit it above until the question closes.", "success");
+      loadMine();
+    });
+
+    renderAll();
     A.fill(answerSlot, view, form, status, announcer);
+    answerSlot.hidden = !saved;
   }
 
-  // ---------- your answers, streak and badge ----------
+// ---------- your answers, streak and badge ----------
   const mySection = document.getElementById("qotw-me");
   async function loadMine() {
     if (!mySection) return;

@@ -64,6 +64,7 @@ ASSETS = (
     "assets/js/clean-url.js",
     "assets/js/supabase-config.js",
     "assets/js/account-core.js",
+    "assets/js/two-route-form.js",
     "assets/js/site-header.js",
     "assets/js/site-search.js",
     "search/search-page.js",

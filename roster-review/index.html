@@ -21,11 +21,12 @@
         <h1>Show us your <em>roster.</em></h1>
         <p>Tell us where your account is now and what you’re working toward. The crew can use these details to prepare a useful roster review.</p>
       </section>
-      <section class="page-content roster-form-layout roster-account" id="roster-account" aria-label="Apply with your account" hidden></section>
+      <section class="page-content roster-form-layout roster-account" id="roster-account" aria-label="Your roster review request" hidden></section>
       <section class="page-content roster-form-layout" aria-label="Roster review application">
         <div class="roster-form-card">
           <p class="card-kicker">APPLICATION DETAILS</p>
-          <p class="form-notice" id="submission-explainer">Submitting this form opens your email app with a prepared message. Please review and send the email yourself; nothing is submitted automatically.</p>
+          <p class="form-notice" id="submission-explainer">The email route opens your email app with a prepared message. Please review and send the email yourself; nothing is submitted automatically.</p>
+          <noscript><p class="form-notice">JavaScript is off, so this form can’t prepare a draft. Email your roster details to <a href="mailto:holotablechaos@gmail.com">holotablechaos@gmail.com</a> instead.</p></noscript>
           <form id="roster-review-form" novalidate aria-describedby="submission-explainer">
             <div class="roster-form-grid">
               <div class="form-field">
@@ -52,8 +53,9 @@
               </div>
               <div class="form-field form-field-full">
                 <label for="current-projects">Current projects <span class="optional-label">(optional)</span></label>
-                <textarea id="current-projects" name="currentProjects" rows="3" aria-describedby="current-projects-help"></textarea>
+                <textarea id="current-projects" name="currentProjects" rows="3" aria-describedby="current-projects-help current-projects-error"></textarea>
                 <p class="field-help" id="current-projects-help">Characters, ships, or game modes you’re focusing on.</p>
+                <p class="field-error" id="current-projects-error" hidden></p>
               </div>
               <div class="form-field form-field-full">
                 <label for="next-major-goal">Next major goal <span aria-hidden="true">*</span></label>
@@ -61,13 +63,26 @@
                 <p class="field-error" id="next-major-goal-error" hidden></p>
               </div>
               <div class="form-field form-field-full">
+                <label for="swgoh-gg-link">SWGOH.GG link <span class="optional-label">(optional)</span></label>
+                <input id="swgoh-gg-link" name="swgohGgLink" type="url" inputmode="url" autocomplete="off" placeholder="https://swgoh.gg/p/123456789/" aria-describedby="swgoh-gg-link-help swgoh-gg-link-error" />
+                <p class="field-help" id="swgoh-gg-link-help">Used only when you send with your account. It isn’t added to the email.</p>
+                <p class="field-error" id="swgoh-gg-link-error" hidden></p>
+              </div>
+              <div class="form-field form-field-full">
                 <label for="additional-context">Additional context <span class="optional-label">(optional)</span></label>
                 <textarea id="additional-context" name="additionalContext" rows="4"></textarea>
               </div>
             </div>
             <p class="form-error-summary" id="form-error-summary" role="alert" aria-live="assertive" hidden></p>
-            <button class="button button-primary form-submit" type="submit">Prepare email application <span aria-hidden="true">→</span></button>
-            <p class="form-footnote">Fields marked with * are required. You’ll still need to send the email from your email app.</p>
+            <div class="route-block" id="roster-routes">
+              <div class="form-actions route-buttons">
+                <a class="button button-outline route-account" id="roster-account-route" href="../account/">Sign in to send with your account</a>
+                <button class="button button-primary form-submit" type="submit">Prepare email application <span aria-hidden="true">→</span></button>
+              </div>
+              <p class="route-note" id="roster-route-note"><span id="roster-note-account">Sending with your account saves your request, lets you edit it until the crew starts on it, and shows its status. You’ll also see when it has aired.</span><span id="roster-note-email">Emailing sends it to the crew’s inbox only.</span></p>
+              <p class="save-status route-status" id="roster-route-status" role="status" aria-live="polite"></p>
+            </div>
+            <p class="form-footnote">Fields marked with * are required for the email. Sending with your account needs an ally code and your goals; Galactic Power, Next major goal and Additional context go in the email only. You’ll still need to send the email from your email app.</p>
           </form>
 
           <section class="roster-confirmation" id="roster-confirmation" aria-labelledby="confirmation-title" aria-live="polite" hidden>
@@ -91,6 +106,6 @@
     <footer><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
     <script src="form.js"></script>
     <script src="../assets/js/supabase-config.js" defer></script><script src="../assets/js/account-core.js" defer></script><script src="../assets/js/site-header.js" defer></script><script src="../assets/js/beta-notice.js" defer></script>
-    <script src="../assets/js/edit-mode.js" defer></script><script src="account.js" defer></script>
+    <script src="../assets/js/edit-mode.js" defer></script><script src="../assets/js/two-route-form.js" defer></script><script src="account.js" defer></script>
   </body>
 </html>

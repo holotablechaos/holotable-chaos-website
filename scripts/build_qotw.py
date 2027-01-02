@@ -319,8 +319,21 @@ def render_current(current: Question | None) -> str:
         f'<p class="qotw-current-metadata">{_metadata(current)}</p>'
         '<p class="qotw-feature-note">Your answer may be discussed or featured in a future Holotable Chaos podcast episode.</p>'
         f'<div class="qotw-answer-slot" data-episode="{current.episode}" hidden></div>'
-        f'<a class="button button-primary qotw-submit" id="qotw-email-answer" href="{html.escape(mailto_url(current), quote=True)}">Submit Your Answer <span aria-hidden="true">→</span></a>'
-        '<p class="qotw-send-note">This opens your email application. Review the message and send it yourself; answers are not submitted automatically.</p>'
+        f'<div class="qotw-compose" id="qotw-compose" role="group" aria-label="Answer the question" data-question-id="{identifier}" data-question="{html.escape(current.text, quote=True)}">'
+        '<div class="form-field form-field-full"><label for="qotw-answer-input">Your answer <span class="optional-label" id="qotw-answer-count"></span></label>'
+        '<textarea id="qotw-answer-input" rows="5" aria-describedby="qotw-answer-count qotw-answer-input-error"></textarea>'
+        '<p class="field-error" id="qotw-answer-input-error" hidden></p></div>'
+        '<div class="form-field form-field-full"><label for="qotw-ign">In-game name <span class="optional-label">(optional)</span></label>'
+        '<input id="qotw-ign" type="text" maxlength="120" autocomplete="nickname" aria-describedby="qotw-ign-help" />'
+        '<p class="field-help" id="qotw-ign-help">Added to the email only. Answers sent with your account come from your profile name.</p></div>'
+        '<div class="route-block"><div class="form-actions route-buttons">'
+        '<a class="button button-outline route-account" id="qotw-account-route" href="../account/">Sign in to send with your account</a>'
+        f'<a class="button button-primary qotw-submit" id="qotw-email-answer" href="{html.escape(mailto_url(current), quote=True)}">Open email draft <span aria-hidden="true">→</span></a></div>'
+        '<p class="route-note" id="qotw-route-note"><span id="qotw-note-account">Answers sent with your account are saved, can be edited until the question closes, and are shown on the site once it closes.</span>'
+        '<span id="qotw-note-email">Emailed answers only reach the crew.</span></p>'
+        '<p class="save-status route-status" id="qotw-route-status" role="status" aria-live="polite"></p></div></div>'
+        '<p class="qotw-send-note">The email route opens your email application. Review the message and send it yourself; answers are not submitted automatically.</p>'
+        '<noscript><p class="qotw-send-note">JavaScript is off, so text typed above is not added to the email. Open the email draft and write your answer there.</p></noscript>'
         '<details class="qotw-email-fallback"><summary>If you don’t have an email app configured</summary>'
         f'<p>To: <strong>{RECIPIENT}</strong><br />Subject: <strong>{html.escape(email_subject(current))}</strong></p>'
         '<p>Copy the message below into a new email to the address above with the subject shown.</p>'
@@ -377,7 +390,7 @@ def render_page(state: QotwState) -> str:
     </main>
     <footer><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
     <script src="../assets/js/supabase-config.js" defer></script><script src="../assets/js/account-core.js" defer></script><script src="../assets/js/site-header.js" defer></script><script src="../assets/js/beta-notice.js" defer></script>
-    <script src="../assets/js/edit-mode.js" defer></script><script src="qotw.js" defer></script>
+    <script src="../assets/js/edit-mode.js" defer></script><script src="../assets/js/two-route-form.js" defer></script><script src="qotw.js" defer></script>
   </body>
 </html>
 '''
