@@ -122,6 +122,14 @@ console.log("feedback form interaction checks passed");'''
         self.assertIn(".community-page-grid .community-card{display:flex;flex-direction:column", styles)
         self.assertNotIn("community-card-featured", page)
         self.assertIn("<span class=\"community-signal\" aria-hidden=\"true\">01</span>", page)
+        guest = page[page.index('id="be-a-guest"'):page.index("</article>", page.index('id="be-a-guest"'))]
+        qotw = page[page.index('id="question-of-the-week"'):page.index("</article>", page.index('id="question-of-the-week"'))]
+        self.assertIn('<a class="button button-primary" href="question-of-the-week">Answer the question <span aria-hidden="true">→</span></a>', qotw)
+        self.assertNotIn("Browse the archive", qotw)
+        self.assertNotIn("or browse the archive", qotw)
+        self.assertNotIn("community-signal", guest)
+        self.assertIn("TAKE PART", guest)
+        self.assertIn("#be-a-guest{grid-column:1/-1", styles)
         self.assertFalse((ROOT / "community" / "chaos-of-the-week.html").exists())
         self.assertTrue((ROOT / "community" / "question-of-the-week.html").is_file())
         self.assertTrue((ROOT / "roster-review" / "index.html").is_file())

@@ -284,7 +284,7 @@ def render_home_card(current: Question | None) -> str:
         '<div class="community-card-heading"><span class="card-kicker">QUESTION OF THE WEEK</span>'
         f'<span class="qotw-status">{state}</span></div>'
         f'<h3>{html.escape(label)}</h3><p>{html.escape(_excerpt(preview))}</p>'
-        '<a class="card-link" href="community/question-of-the-week">Answer the question or browse the archive <span>↗</span></a>'
+        '<a class="button button-primary" href="community/question-of-the-week">Answer the question <span aria-hidden="true">→</span></a>'
         '</article>'
     )
 
@@ -298,7 +298,7 @@ def render_community_card(current: Question | None) -> str:
         '<div class="community-card-heading"><span class="card-kicker">LISTENER QUESTION</span>'
         f'<span class="qotw-status">{state}</span></div>'
         f'<h2>Question of the Week</h2><p class="qotw-preview"><strong>{html.escape(label)}</strong><br />{html.escape(_excerpt(preview))}</p>'
-        '<a class="card-link" href="question-of-the-week">Answer the question or browse the archive <span>↗</span></a>'
+        '<a class="button button-primary" href="question-of-the-week">Answer the question <span aria-hidden="true">→</span></a>'
         '</article>'
     )
 
