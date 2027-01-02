@@ -103,6 +103,8 @@ PAGES: tuple[dict, ...] = (
      "keywords": "segments qotw contact feedback questions suggestions"},
     {"title": "Roster review", "url": "roster-review/", "text": "Apply to have your SWGoH roster reviewed on the show.",
      "keywords": "apply application roster review ally code"},
+    {"title": "Be a guest on the show", "url": "community/be-a-guest/", "text": "Want to talk SWGoH on Holotable Chaos? Tell us about yourself and what you would like to talk about.",
+     "keywords": "guest apply application be a guest interview appear on the show talk"},
     {"title": "About", "url": "about/", "text": "Who makes Holotable Chaos and what the show is about.",
      "keywords": "hosts crew about the show who"},
     {"title": "Members", "url": "members/", "text": "The member list: listeners who chose to be listed.",

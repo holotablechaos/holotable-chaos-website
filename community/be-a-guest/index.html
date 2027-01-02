@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <meta name="description" content="Tell the Holotable Chaos crew a bit about yourself and what you would like to talk about, to be a guest on the show." />
+    <title>Be a guest on the show — Holotable Chaos</title>
+    <link rel="stylesheet" href="../../styles.css" />
+    <script src="../../assets/js/clean-url.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../../" aria-label="Holotable Chaos home"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a>
+      <nav aria-label="Main navigation"><a href="../../podcast/">Podcast</a><a href="../../resources/">SWGoH Resources</a><a href="../../community/">Community</a><a href="../../about/">About</a></nav>
+      <a class="discord-link" href="https://discord.gg/4HNxXZBkbf" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><div class="account-slot" data-admin-href="../../admin/"><a class="account-link" href="../../account/">Sign in</a></div>
+    </header>
+    <main>
+      <section class="page-intro">
+        <p class="eyebrow"><span></span> THE COMMUNITY / BE A GUEST</p>
+        <h1>Be a guest on <em>the show.</em></h1>
+        <p>Want to talk SWGoH on Holotable Chaos? Tell us a bit about yourself and what you'd like to talk about. We generally record on Saturdays.</p>
+      </section>
+      <section class="page-content roster-form-layout roster-account" id="guest-account" aria-label="Your guest application" hidden></section>
+      <section class="page-content roster-form-layout" aria-label="Guest application">
+        <div class="roster-form-card">
+          <p class="card-kicker">APPLICATION DETAILS</p>
+          <p class="form-notice" id="submission-explainer">The email route opens your email app with a prepared message. Please review and send the email yourself; nothing is submitted automatically.</p>
+          <noscript><p class="form-notice">JavaScript is off, so this form can’t prepare a draft. Email your guest application to <a href="mailto:holotablechaos@gmail.com?subject=Guest%20application">holotablechaos@gmail.com</a> instead.</p></noscript>
+          <form id="guest-form" novalidate aria-describedby="submission-explainer">
+            <div class="roster-form-grid">
+              <div class="form-field">
+                <label for="guest-name">Your name or what to be called <span aria-hidden="true">*</span></label>
+                <input id="guest-name" name="name" type="text" maxlength="40" autocomplete="name"  required aria-required="true" aria-describedby="guest-name-error" />
+                <p class="field-error" id="guest-name-error" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="in-game-name">In-game name <span class="optional-label">(optional)</span></label>
+                <input id="in-game-name" name="inGameName" type="text" maxlength="40" autocomplete="nickname"  aria-describedby="in-game-name-error" />
+                <p class="field-error" id="in-game-name-error" hidden></p>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="topic">What you’d like to talk about <span aria-hidden="true">*</span></label>
+                <textarea id="topic" name="topic" rows="4" required aria-required="true" aria-describedby="topic-error"></textarea>
+                <p class="field-error" id="topic-error" hidden></p>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="background">SWGoH background <span class="optional-label">(optional)</span></label>
+                <textarea id="background" name="background" rows="3" aria-describedby="background-help background-error"></textarea>
+                <p class="field-help" id="background-help">How long you’ve played, your role or guild, anything you’re known for.</p>
+                <p class="field-error" id="background-error" hidden></p>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="availability">Availability and time zone <span aria-hidden="true">*</span></label>
+                <p class="field-help" id="availability-help">We generally record on Saturdays. Tell us which Saturdays work for you, and your time zone.</p>
+                <textarea id="availability" name="availability" rows="3" required aria-required="true" aria-describedby="availability-help availability-error"></textarea>
+                <p class="field-error" id="availability-error" hidden></p>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="recording-setup">Recording setup <span class="optional-label">(optional)</span></label>
+                <select id="recording-setup" name="recordingSetup" aria-describedby="recording-setup-error"><option value="">Choose one…</option><option value="mic_quiet_room">Microphone and quiet room</option><option value="phone_only">Phone only</option><option value="not_sure">Not sure</option></select>
+                <p class="field-error" id="recording-setup-error" hidden></p>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="guest-link">Link <span class="optional-label">(optional)</span></label>
+                <input id="guest-link" name="link" type="url" inputmode="url" autocomplete="off" placeholder="https://" maxlength="300"  aria-describedby="guest-link-help guest-link-error" />
+                <p class="field-help" id="guest-link-help">Optional. Must start with https://, for example a YouTube, Twitch or social profile.</p>
+                <p class="field-error" id="guest-link-error" hidden></p>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="extra">Anything else <span class="optional-label">(optional)</span></label>
+                <textarea id="extra" name="extra" rows="3" aria-describedby="extra-error"></textarea>
+                <p class="field-error" id="extra-error" hidden></p>
+              </div>
+            </div>
+            <p class="form-error-summary" id="form-error-summary" role="alert" aria-live="assertive" hidden></p>
+            <div class="route-block" id="guest-routes">
+              <div class="form-actions route-buttons">
+                <a class="button button-outline route-account" id="guest-account-route" href="../../account/">Sign in to send with your account</a>
+                <button class="button button-primary form-submit" type="submit">Prepare email application <span aria-hidden="true">→</span></button>
+              </div>
+              <p class="route-note" id="guest-route-note"><span id="guest-note-account">Sending with your account saves your application, lets you edit it until the crew has been in touch, and shows its status.</span> <span id="guest-note-email">Emailing sends it to the crew’s inbox only.</span></p>
+              <p class="save-status route-status" id="guest-route-status" role="status" aria-live="polite"></p>
+            </div>
+            <p class="form-footnote">Fields marked with * are required. You’ll still need to send the email from your email app.</p>
+          </form>
+
+          <section class="roster-confirmation" id="guest-confirmation" aria-labelledby="confirmation-title" aria-live="polite" tabindex="-1" hidden>
+            <p class="eyebrow">EMAIL DRAFT READY</p>
+            <h2 id="confirmation-title">Your application is ready.</h2>
+            <p>Your email app should open with the application filled in. Review the draft and send it yourself. Holotable Chaos has not received it until you send the email.</p>
+            <p class="confirmation-recipient"><strong>To:</strong> <a href="mailto:holotablechaos@gmail.com">holotablechaos@gmail.com</a></p>
+            <a class="button button-primary email-draft-link" id="open-email-draft" href="#" target="_blank" rel="noopener noreferrer">Open email app <span aria-hidden="true">↗</span></a>
+            <details class="email-fallback">
+              <summary>If your email app didn’t open, copy your application</summary>
+              <label for="application-copy">Application details</label>
+              <textarea id="application-copy" rows="14" readonly></textarea>
+              <button class="button button-outline" id="copy-application" type="button">Copy application details</button>
+              <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+            </details>
+            <button class="edit-application-link" id="edit-application" type="button">Edit my application</button>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">HC</span><span class="brand-name">HOLOTABLE <b>CHAOS</b></span></a><span>Because Nothing Ever Goes to Plan</span><span class="footer-links"><a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></span><span>© 2026 Holotable Chaos</span></footer>
+    <script src="form.js"></script>
+    <script src="../../assets/js/supabase-config.js" defer></script><script src="../../assets/js/account-core.js" defer></script><script src="../../assets/js/site-header.js" defer></script><script src="../../assets/js/beta-notice.js" defer></script>
+    <script src="../../assets/js/edit-mode.js" defer></script><script src="../../assets/js/two-route-form.js" defer></script><script src="account.js" defer></script>
+  </body>
+</html>
