@@ -71,6 +71,88 @@
         else say("It isn't posted yet (the episode page may not be live, or Discord didn't answer). It will keep retrying automatically.", "error");
       });
 
+      // Welcome messages for new Discord members (owner only; counts only, never a name or an ID).
+      const welcomeBox = el("div", { id: "welcome-box" });
+      const welcomeStatus = el("p", { className: "save-status", role: "status", "aria-live": "polite", id: "welcome-status" });
+      const sayWelcome = (text, kind) => { welcomeStatus.textContent = text; welcomeStatus.dataset.kind = kind || "success"; };
+      const PAUSE = {
+        no_intent: "Discord says the bot is missing the Server Members intent. Switch it on in the Discord Developer Portal (Bot, Privileged Gateway Intents), then press Check connection.",
+        no_access: "The bot has no access to the server. Check that it was invited to it, then press Check connection.",
+        wrong_server: "Discord doesn't know that server ID. Check it, then press Check connection.",
+        bad_token: "Discord didn't accept the bot token. Check it, then press Check connection.",
+        channel: "The bot can't post in the welcome channel. Check the channel and its permissions, then press Check connection.",
+        too_many: "The server has more than 10,000 members, which is over the safety limit.",
+      };
+      const CHECK = {
+        ok: "Connection OK: the bot can read the member list and see the welcome channel. Any pause was cleared.",
+        not_set_up: "Not set up yet: the bot token or the server ID is missing.",
+        no_channel: "The connection works, but the welcome channel isn't set yet.",
+        no_intent: PAUSE.no_intent, no_access: PAUSE.no_access, wrong_server: PAUSE.wrong_server, bad_token: PAUSE.bad_token,
+        channel: PAUSE.channel, too_many: PAUSE.too_many,
+        error: "Discord didn't answer properly. Try again in a minute.",
+      };
+      const renderWelcome = async () => {
+        const r = await rpc("owner_welcome_overview");
+        const w = r.ok ? r.data : null;
+        if (!w) { welcomeBox.replaceChildren(el("p", { className: "empty-note", text: "The welcome message overview couldn't be loaded." })); return; }
+        const cfg = w.configured || {};
+        const d = w.days7 || {};
+        const num = (k) => (Number.isFinite(Number(d[k])) ? Number(d[k]) : 0);
+        const state = !w.enabled ? "Off" : w.paused ? "Paused" : "On";
+        const lines = [
+          `Welcome messages: ${state}`,
+          w.paused && w.pause_reason && PAUSE[w.pause_reason] ? PAUSE[w.pause_reason] : null,
+          `Bot token: ${cfg.bot_token ? "Set" : "Not set"}. Server: ${cfg.server ? "Set" : "Not set"}. Welcome channel: ${cfg.channel ? "Set" : "Not set"}. Admin role (for the test): ${cfg.admin_role ? "Set" : "Not set"}.`,
+          `Second line about Discord notifications: ${w.second_line ? "on" : "off"}. Mention the member: ${w.no_ping ? "no (bold name instead)" : "yes"}.`,
+          `Last 7 days: ${num("sent")} sent, ${num("failed")} failed attempts, ${num("skipped")} skipped (${num("skipped_cap")} because of the daily limit).`,
+        ].filter(Boolean);
+        const toggle = el("button", { type: "button", className: w.enabled ? "button button-outline" : "button", id: "welcome-toggle", text: w.enabled ? "Turn welcome messages off" : "Turn welcome messages on" });
+        toggle.addEventListener("click", async () => {
+          toggle.disabled = true;
+          const t = await rpc("owner_set_welcome", { p_on: !w.enabled });
+          toggle.disabled = false;
+          if (!t.ok) return;
+          const res = t.data && t.data.result;
+          if (res === "on") sayWelcome("Welcome messages are on. Only people who join from now on are welcomed.");
+          else if (res === "off") sayWelcome("Welcome messages are off.");
+          else if (res === "already") sayWelcome("They were already on.", "error");
+          else sayWelcome("Not set up yet: add the bot token, the server and the welcome channel first.", "error");
+          renderWelcome();
+        });
+        const check = el("button", { type: "button", className: "button button-outline", id: "welcome-check", text: "Check Discord connection" });
+        check.addEventListener("click", async () => {
+          check.disabled = true;
+          const c = await rpc("owner_check_welcome_connection");
+          check.disabled = false;
+          if (!c.ok) return;
+          const res = c.data && c.data.result;
+          sayWelcome(CHECK[res] || CHECK.error, res === "ok" ? "success" : "error");
+          renderWelcome();
+        });
+        const test = el("button", { type: "button", className: "button button-outline", id: "welcome-test", text: "Send test welcome" });
+        test.addEventListener("click", async () => {
+          const go = await window.HCEdit.confirm({ title: "Send a test welcome?",
+            confirmLabel: cfg.admin_role ? "Send and ping the admin role" : "Send test", cancelLabel: "Cancel",
+            message: cfg.admin_role
+              ? "This posts a message labelled as a test in the welcome channel and pings everyone who has the admin role."
+              : "The admin role isn't set, so this posts a message labelled as a test in the welcome channel without pinging anyone." });
+          if (!go) return;
+          test.disabled = true;
+          const t = await rpc("owner_send_welcome_test");
+          test.disabled = false;
+          if (!t.ok) return;
+          const res = t.data && t.data.result;
+          if (res === "sent") sayWelcome("Test welcome sent. It pinged the admin role.");
+          else if (res === "sent_no_ping") sayWelcome("Test welcome sent with no ping, because the admin role isn't set.");
+          else if (res === "not_set_up") sayWelcome("Not set up yet: add the bot token and the welcome channel first.", "error");
+          else sayWelcome("Discord didn't accept the message. Check the bot's access to the welcome channel.", "error");
+        });
+        welcomeBox.replaceChildren(
+          el("ul", { className: "account-list", id: "welcome-settings" }, lines.map((t) => el("li", { text: t }))),
+          el("div", { className: "form-actions" }, [toggle, check, test]));
+      };
+      renderWelcome();
+
       panel.replaceChildren(
         el("span", { className: "card-kicker", text: "ALERTS" }),
         el("h2", { text: "Discord alerts" }),
@@ -83,7 +165,10 @@
         el("h3", { text: "Announce now" }),
         el("p", { className: "panel-lead", id: "alerts-newest", text: describe }),
         el("div", { className: "form-actions" }, [announce]),
-        status);
+        status,
+        el("h3", { text: "Welcome messages" }),
+        el("p", { className: "panel-lead", text: "Welcomes new Discord members within about 5 minutes of joining. Counts only: no names or IDs are kept." }),
+        welcomeBox, welcomeStatus);
     });
   });
 })();
