@@ -114,7 +114,7 @@ select is((select count(*)::int from private.fake_calls where path = '/users/@me
 select is((select array_agg(body ->> 'recipient_id' order by body ->> 'recipient_id') from private.fake_calls where path = '/users/@me/channels'), array['111111111111111111', '444444444444444444'], 'the DMs go to A''s and D''s own Discord IDs');
 select is((select count(*)::int from private.fake_calls where path = '/channels/999999999999999999/messages'), 2, 'and two messages posted');
 select is((select body ->> 'content' from private.fake_calls where path = '/channels/999999999999999999/messages' order by id limit 1),
-  E'Your roster review has aired. The Holotable Chaos crew covered your roster in Episode 5, "The "Big" \\*Review\\*".\n\nListen here: https://holotablechaos.com/podcast/episodes/episode-5\n\nYou''re getting this because you turned on Discord notifications. You can turn them off any time on the Alerts tab of your account: https://holotablechaos.com/account/#alerts',
+  E'Your roster review has aired. The Holotable Chaos crew covered your roster in Episode 5, "The "Big" \\*Review\\*".\n\nListen here: https://holotablechaos.com/podcast/episodes/episode-5\n\nYou''re getting this because you turned on Discord notifications. You can turn them off any time on the Alerts tab of your account: <https://holotablechaos.com/account/#alerts>',
   'the message text is exact (the title is escaped)');
 select is((select body -> 'allowed_mentions' from private.fake_calls where path = '/channels/999999999999999999/messages' order by id limit 1), '{"parse": []}'::jsonb, 'and it pings no one');
 select ok((select string_agg(body::text, ' ') from private.fake_calls) !~ 'Fictional goals|111222333|fictional-bot-token', 'no request text, ally code or token is in any call');

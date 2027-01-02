@@ -98,7 +98,7 @@ select pg_temp.switch(:'b_id', true);
 select pg_temp.grant_badge(:'a_id', 'first_word');
 select is(private.badge_dm_tick(), 1, 'a new badge sends one message');
 select is((select body ->> 'content' from private.fake_calls where path = '/channels/999999999999999999/messages' order by id limit 1),
-  E'You earned a new badge on Holotable Chaos:\nFirst Word: Post your first comment.\n\nSee all your badges: https://holotablechaos.com/account/#activity\n\nYou''re getting this because you turned on Discord notifications. You can turn them off any time on the Alerts tab of your account: https://holotablechaos.com/account/#alerts',
+  E'You earned a new badge on Holotable Chaos:\nFirst Word: Post your first comment.\n\nSee all your badges: https://holotablechaos.com/account/#activity\n\nYou''re getting this because you turned on Discord notifications. You can turn them off any time on the Alerts tab of your account: <https://holotablechaos.com/account/#alerts>',
   'the text for one badge is exact');
 select is((select body ->> 'recipient_id' from private.fake_calls where path = '/users/@me/channels' limit 1), '111111111111111111', 'it goes to their own Discord ID');
 select is((select body -> 'allowed_mentions' from private.fake_calls where path like '/channels/%/messages' limit 1), '{"parse": []}'::jsonb, 'and pings no one');
@@ -121,7 +121,7 @@ select pg_temp.grant_badge(:'f_id', 'binge_listener', 3);
 delete from private.fake_calls;
 select is(private.badge_dm_send(:'f_id'), 'sent', 'two new badges go in one message');
 select is((select body ->> 'content' from private.fake_calls where path like '/channels/%/messages' limit 1),
-  E'You earned new badges on Holotable Chaos:\nTuned In: Listen to 10 episodes.\nBinge Listener: Listen to 25 episodes.\n\nSee all your badges: https://holotablechaos.com/account/#activity\n\nYou''re getting this because you turned on Discord notifications. You can turn them off any time on the Alerts tab of your account: https://holotablechaos.com/account/#alerts',
+  E'You earned new badges on Holotable Chaos:\nTuned In: Listen to 10 episodes.\nBinge Listener: Listen to 25 episodes.\n\nSee all your badges: https://holotablechaos.com/account/#activity\n\nYou''re getting this because you turned on Discord notifications. You can turn them off any time on the Alerts tab of your account: <https://holotablechaos.com/account/#alerts>',
   'the text for several is exact');
 select pg_temp.grant_badge(:'g_id', 'first_listen', 1);
 select pg_temp.switch(:'g_id', true);
@@ -134,7 +134,7 @@ select pg_temp.grant_badge(:'g_id', 'veteran', 7);
 delete from private.fake_calls;
 select is(private.badge_dm_send(:'g_id'), 'sent', 'seven new badges still send one message');
 select is((select body ->> 'content' from private.fake_calls where path like '/channels/%/messages' limit 1),
-  E'You earned new badges on Holotable Chaos:\nTuned In: Listen to 10 episodes.\nBinge Listener: Listen to 25 episodes.\nRookie: Answer a Question of the Week.\nFirst Word: Post your first comment.\nRegular: Answer 5 Questions of the Week.\nand 1 more\n\nSee all your badges: https://holotablechaos.com/account/#activity\n\nYou''re getting this because you turned on Discord notifications. You can turn them off any time on the Alerts tab of your account: https://holotablechaos.com/account/#alerts',
+  E'You earned new badges on Holotable Chaos:\nTuned In: Listen to 10 episodes.\nBinge Listener: Listen to 25 episodes.\nRookie: Answer a Question of the Week.\nFirst Word: Post your first comment.\nRegular: Answer 5 Questions of the Week.\nand 1 more\n\nSee all your badges: https://holotablechaos.com/account/#activity\n\nYou''re getting this because you turned on Discord notifications. You can turn them off any time on the Alerts tab of your account: <https://holotablechaos.com/account/#alerts>',
   'five are listed, then "and 1 more"');
 select is((select count(*)::int from private.earned_badges where user_id = :'g_id' and dm_notified_at is null), 0, 'the one beyond the list is marked notified too');
 update private.badge_dm_state set last_sent_at = now() - interval '25 hours' where user_id = :'g_id';
