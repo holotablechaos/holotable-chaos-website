@@ -171,7 +171,10 @@
           confirmLabel: "Withdraw", cancelLabel: "Keep it" });
         if (!go) return;
         const { data, error } = await client.rpc("withdraw_guest_application", { p_id: open.id });
-        if (error) { status.textContent = A.friendlyError(error); status.dataset.kind = "error"; return; }
+        if (error) {
+          if (await applicationGone()) { status.textContent = ""; return; }
+          status.textContent = A.friendlyError(error); status.dataset.kind = "error"; return;
+        }
         all = all.map((r) => (r.id === data.id ? data : r));
         open = null;
         renderAll();
@@ -196,6 +199,18 @@
       actions,
       banned === true ? el("p", { className: "account-error", text: "Your account is suspended, so you can't change applications right now." }) : null,
       open.status !== "new" ? el("p", { className: "field-help", text: "The crew has been in touch, so this can't be edited now. You can still withdraw it." }) : null);
+  }
+
+  // An admin may delete an application while its owner has the page open. A refused edit or withdraw then quietly
+  // shows the normal blank form; any other refusal (for example a suspended account) keeps its message.
+  async function applicationGone() {
+    if (!open) return false;
+    const { data: fresh, error } = await client.rpc("my_guest_applications");
+    if (error || !Array.isArray(fresh) || fresh.some((r) => r.id === open.id)) return false;
+    all = fresh;
+    open = all.find((r) => OPEN.includes(r.status)) || null;
+    renderAll();
+    return true;
   }
 
   function renderHistory() {
@@ -240,7 +255,10 @@
       const [texts, names] = textsOf(row, open);
       const checkFailure = await A.checkText(client, "guest_application", texts, names);
       const { data, error } = checkFailure ? { data: null, error: checkFailure } : await client.rpc("update_guest_application", { p_id: open.id, p: row });
-      if (error) { formStatus.textContent = A.friendlyError(error); formStatus.dataset.kind = "error"; return false; }
+      if (error) {
+        if (await applicationGone()) { setTimeout(() => { announcer.textContent = ""; }, 80); return true; }  // closes the editor; nothing to say
+        formStatus.textContent = A.friendlyError(error); formStatus.dataset.kind = "error"; return false;
+      }
       open = data;
       all = [data, ...all.filter((r) => r.id !== data.id)];
       renderAll();

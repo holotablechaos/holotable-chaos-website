@@ -350,6 +350,7 @@ footer .brand{min-height:44px}
 .alert-summary-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #9ab8d914;color:var(--ink);font-size:14px}
 .status-pill.is-off{border-color:#9aa8ba55;color:var(--muted)}
 .confirm-dialog p{color:#c2d2e3}
+.confirm-dialog .button{min-height:44px}
 @media(max-width:560px){.detail-list{grid-template-columns:1fr}.detail-list dt{padding-bottom:2px;border-bottom:0}.detail-list dd{padding-top:0}}
 /* ---------- Question of the Week answers ---------- */
 .qotw-answer-slot{margin:18px 0 16px;padding:16px;border:1px solid #60c9ff33;background:#071321}
