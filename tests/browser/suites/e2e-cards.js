@@ -209,7 +209,7 @@ async function focusSequence(page, n) {
         // ---------- search: Pages group ----------
         await page.goto(BASE + "/podcast/index.html", { waitUntil: "networkidle" });
         await page.click(".site-search-button");
-        for (const [q, want] of [["badges", "Account: Activity"], ["milestones", "Account: Activity"], ["favorites", "Account: Listening"], ["delete account", "Account: Your data"]]) {
+        for (const [q, want] of [["badges", "Account: Activity"], ["achievements", "Account: Activity"], ["favorites", "Account: Listening"], ["delete account", "Account: Your data"]]) {
           await page.fill("#site-search-input", q);
           await page.waitForFunction(() => document.querySelector('#site-search-results section[aria-label="Pages"]'), null, { timeout: 5000 }).catch(() => {});
           await page.waitForTimeout(700);
@@ -223,7 +223,7 @@ async function focusSequence(page, n) {
         }
         check(!BAD.test(await page.textContent("#site-search-results")), tag(`${width}px ${who}: no null/undefined in search results`));
         // follow the Activity result
-        await page.fill("#site-search-input", "milestones");
+        await page.fill("#site-search-input", "achievements");
         await page.waitForTimeout(800);
         await Promise.all([page.waitForURL(/account/, { timeout: 5000 }).catch(() => {}),
           page.click('#site-search-results section[aria-label="Pages"] .search-result:has-text("Account: Activity")')]);

@@ -30,7 +30,7 @@ insert into public.profiles (id, display_name) values (:'a_id', 'Fictional Ana')
   (:'viewer_id', 'Fictional Viewer'), (:'admin_id', 'Fictional Admin');
 insert into public.member_settings (user_id, listed) values (:'a_id', true) on conflict (user_id) do update set listed = true;
 delete from private.earned_badges where user_id in (:'a_id', :'b_id');
-select pg_temp.earn(:'a_id', array['archive', 'crossfader', 'first_word', 'rookie', 'm_first_listen']);
+select pg_temp.earn(:'a_id', array['archive', 'crossfader', 'first_word', 'rookie']);
 select pg_temp.earn(:'b_id', array['first_word']);
 
 set local role authenticated;
@@ -73,7 +73,7 @@ select pg_temp.as_user(:'a_id');
 select throws_ok($$select public.set_featured_badge('legend')$$, 'P0001', 'You can only feature a badge you''ve earned.', 'unearned badges are refused');
 select throws_ok($$select public.set_featured_badge('no_such_badge')$$, 'P0001', 'You can only feature a badge you''ve earned.', 'unknown keys get the same message');
 select throws_ok($$select public.set_featured_badge('fan_favorite')$$, 'P0001', 'You can only feature a badge you''ve earned.', 'so do hidden badges that aren''t earned');
-select throws_ok($$select public.set_featured_badge('m_first_listen')$$, 'P0001', 'You can only feature a badge you''ve earned.', 'milestones aren''t badges');
+select throws_ok($$select public.set_featured_badge('m_first_listen')$$, 'P0001', 'You can only feature a badge you''ve earned.', 'milestone keys are gone');
 select throws_ok($$select public.set_featured_badge(null)$$, 'P0001', 'Choose a badge.', 'an empty choice is refused');
 select throws_ok($$select public.set_featured_badge('  ')$$, 'P0001', 'Choose a badge.', 'so is a blank one');
 select is(public.my_badges() ->> 'featured_choice', 'default', 'a refused save changes nothing');

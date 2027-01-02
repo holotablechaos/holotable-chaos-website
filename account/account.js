@@ -326,6 +326,7 @@
     Promise.resolve()
       .then(() => (typeof window.HCBadges === "function" ? window.HCBadges(client, state) : null)).catch(() => {})
       .then(() => (typeof window.HCPrivacy === "function" ? window.HCPrivacy(client, state) : null)).catch(() => {})
+      .then(() => (typeof window.HCRosterNotice === "function" ? window.HCRosterNotice(client, state) : null)).catch(() => {})
       .then(() => (typeof window.HCNotifications === "function" ? window.HCNotifications(client, state) : null)).catch(() => {});
     if (typeof window.HCActivity === "function") await Promise.resolve().then(() => window.HCActivity(client, state)).catch(() => {});
   }

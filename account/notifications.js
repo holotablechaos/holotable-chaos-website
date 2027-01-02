@@ -107,7 +107,7 @@ window.HCNotifications = async function (client, state) {
     shown = el("div", { className: "panel account-notice notify-notice" }, [
       el("p", {}, [
         el("strong", { text: "New: Discord notifications." }),
-        " Get pinged in the Holotable Chaos Discord for each new episode, and get a direct message when your roster review airs. Turn them on or off on the ",
+        " Get pinged in the Holotable Chaos Discord for each new episode, and get a direct message when your roster review airs or you earn a new badge. Turn them on or off on the ",
         el("a", { className: "card-link", href: "#alerts", text: "Alerts tab" }),
         ". You'll need Discord connected to your account.",
       ]),

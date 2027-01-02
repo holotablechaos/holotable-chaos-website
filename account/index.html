@@ -44,7 +44,7 @@
             <ul class="benefit-list">
               <li><strong>Answer the Question of the Week</strong> right on the site, and see everyone's answers once it closes.</li>
               <li><strong>Request a roster review</strong> and follow its status until it airs.</li>
-              <li><strong>Get Discord notifications</strong> for each new episode, and when your roster review airs.</li>
+              <li><strong>Get Discord notifications</strong> for each new episode, and when your roster review airs or you earn a badge.</li>
               <li><strong>Your profile</strong> with your Discord or Google picture, in-game name and ally code.</li>
             </ul>
             <p class="form-footnote"><strong>Guest mode:</strong> just keep browsing. Playback progress stays in this browser, and nothing is sent to us.</p>
@@ -58,6 +58,7 @@
           <div id="privacy-setup"></div>
           <div id="badges-celebration"></div>
           <div id="badges-notice"></div>
+          <div id="roster-notice" role="status" aria-live="polite"></div>
           <article class="panel profile-header">
             <div id="profile-card"></div>
             <p class="profile-header-meta"><span id="account-member-since"></span><span id="account-email"></span></p>
@@ -229,7 +230,7 @@
             <h2>Discord notifications</h2>
             <p class="panel-lead">Notifications arrive in the Holotable Chaos Discord. They start off.</p>
             <div class="switch-list" id="notify-switches">
-              <label class="switch-row"><span><strong>Discord notifications</strong><span class="field-help" id="notify-help">Get pinged in the Holotable Chaos Discord for each new episode, with the week's question and any topics open for voting, and get a direct message when your roster review airs. Turn it off any time.</span></span><input type="checkbox" role="switch" id="notify-switch" aria-describedby="notify-help notify-note notify-status" disabled /></label>
+              <label class="switch-row"><span><strong>Discord notifications</strong><span class="field-help" id="notify-help">Get pinged in the Holotable Chaos Discord for each new episode, with the week's question and any topics open for voting, and get a direct message when your roster review airs or you earn a new badge. Turn it off any time.</span></span><input type="checkbox" role="switch" id="notify-switch" aria-describedby="notify-help notify-note notify-status" disabled /></label>
             </div>
             <p class="field-help notify-note" id="notify-note"></p>
             <p class="save-status" id="notify-status" role="status" aria-live="polite"></p>
@@ -244,7 +245,6 @@
               <section aria-labelledby="activity-feedback-title"><h3 id="activity-feedback-title">Questions &amp; feedback</h3><div id="activity-feedback"><p class="empty-note">No messages yet. <a class="card-link" href="../community/#general-questions-feedback">Send a question or feedback <span aria-hidden="true">↗</span></a></p></div></section>
             </div>
             <section class="account-subsection" aria-labelledby="activity-badges-title"><h3 id="activity-badges-title">Badges</h3><div id="activity-badges"><p class="empty-note">Loading…</p></div></section>
-            <section class="account-subsection" aria-labelledby="activity-milestones-title"><h3 id="activity-milestones-title">Milestones</h3><p class="field-help">Only you can see these.</p><div id="activity-milestones"><p class="empty-note">Loading…</p></div></section>
           </article>
 
           <article class="panel account-tabpanel" id="listening" role="tabpanel" aria-labelledby="account-tab-listening" hidden>
@@ -290,6 +290,7 @@
     <script src="discord-role.js"></script>
     <script src="out-of-beta.js"></script>
     <script src="notifications.js"></script>
+    <script src="roster-notice.js"></script>
     <script src="../members/members.js"></script>
     <script src="account.js"></script>
     <script src="../assets/js/site-header.js"></script>

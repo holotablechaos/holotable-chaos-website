@@ -56,6 +56,7 @@ ASSETS = (
     "account/discord-role.js",
     "account/out-of-beta.js",
     "account/notifications.js",
+    "account/roster-notice.js",
     "members/members.js",
     "admin/members.js",
     "roster-review/form.js",
@@ -75,6 +76,7 @@ ASSETS = (
     "admin/content.js",
     "admin/comments.js",
     "admin/topics.js",
+    "admin/alerts.js",
 )
 # The MP3s the hand-written episode pages 1-17 used to play. The pages now play Buzzsprout's audio, but these
 # files are still published at their old addresses until a later change removes them.

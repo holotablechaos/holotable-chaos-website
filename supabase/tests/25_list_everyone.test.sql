@@ -77,7 +77,7 @@ select private.qotw_apply(jsonb_build_object('schema', 1, 'current_episode', 1, 
   jsonb_build_array(jsonb_build_object('episode', 1, 'episode_title', 'Episode 1', 'text', 'Fictional question?', 'published_at', '2026-01-01T12:00:00Z'))));
 insert into public.qotw_answers (episode, user_id, body) values (1, :'viewer_id', 'A fictional answer');
 select ok(exists (select 1 from private.earned_badges where user_id = :'viewer_id' and badge_key = 'rookie'), 'a first answer still earns Rookie');
-select ok(exists (select 1 from private.earned_badges where user_id = :'viewer_id' and badge_key = 'm_first_answer'), 'and the private first-answer milestone');
+select is((select count(*)::int from private.earned_badges where badge_key like 'm\_%'), 0, 'and no milestone is recorded');
 select is((select count(*)::int from private.earned_badges where badge_key = 'first_answer'), 0, 'and never First Answer');
 
 select * from finish();
