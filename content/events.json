@@ -1,25 +1,11 @@
 {
   "schema_version": 1,
   "source_url": "https://swgohevents.com/ical",
-  "last_successful_refresh": "2027-01-01T18:19:39Z",
+  "last_successful_refresh": "2027-01-02T01:59:22Z",
   "snapshot_as_of": "2026-10-12",
   "events": [
     {
-      "uid": "7e705f5d234b1e36cdf45e8250d1ac58",
-      "title": "Smuggler's Run III - Resource Event",
-      "start_date": "2027-01-01",
-      "end_date": "2027-01-01",
-      "start_datetime": null,
-      "end_datetime": null,
-      "all_day": true,
-      "category": "RESOURCE EVENT",
-      "reward": "",
-      "description": "https://swgohevents.com/event/smugglers-run-iii",
-      "url": "https://swgohevents.com/event/smugglers-run-iii",
-      "status": "CONFIRMED"
-    },
-    {
-      "uid": "97cd11a53ed478c36edfd7462e06334e",
+      "uid": "220cdcce528d7b76249e3f80ee05cd9a",
       "title": "Credit Heist - Resource Event",
       "start_date": "2027-01-03",
       "end_date": "2027-01-03",
@@ -33,7 +19,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "313882ca81b38f499e7ef85e528a4c6f",
+      "uid": "54e5d29a1dae374e5386b1697cbe88e7",
       "title": "Bespin Omega Battle - Omega Battles",
       "start_date": "2027-01-04",
       "end_date": "2027-01-04",
@@ -47,7 +33,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "da11a3b84e930e58b2a7cb0606d7e237",
+      "uid": "9e8f60fb8c4c536b6926ff0890fe5894",
       "title": "Smuggler's Run - Resource Event",
       "start_date": "2027-01-04",
       "end_date": "2027-01-04",
@@ -61,7 +47,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "f13433836b2cde33f3a383c3e525e223",
+      "uid": "c8b831cac5199c4cba57fac00fd3a790",
       "title": "Training Droid Smuggling - Resource Event",
       "start_date": "2027-01-05",
       "end_date": "2027-01-05",
@@ -75,7 +61,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "665e0a911376aae9f9acc28354b08cc8",
+      "uid": "5e459502c62882785082ecc172d80306",
       "title": "Jakku Omega Battle - Omega Battles",
       "start_date": "2027-01-08",
       "end_date": "2027-01-08",
@@ -89,7 +75,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "1b97da94a50fa93f626ac997a0da348e",
+      "uid": "ad95e0245fe8f351de4ba8169ec42dd6",
       "title": "Forest Moon - Assault Battles",
       "start_date": "2027-01-09",
       "end_date": "2027-01-09",
@@ -103,7 +89,7 @@
       "status": "CONFIRMED"
     },
     {
-      "uid": "310cd74a148877e16317d8c23b02a609",
+      "uid": "ead0cbc0b42b0be51fd7e6d3347e20c5",
       "title": "Endor Escalation - Heroic Battle",
       "start_date": "2027-01-10",
       "end_date": "2027-01-10",
