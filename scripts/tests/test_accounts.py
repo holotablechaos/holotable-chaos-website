@@ -261,6 +261,12 @@ class AccountPageTests(unittest.TestCase):
             self.assertIn(phrase, page)
         self.assertNotRegex(page.lower(), r"we (?:will )?send you (?:an )?email")
 
+    def test_privacy_notice_says_signing_out_keeps_drafts(self):
+        page = self.read("privacy/index.html")
+        self.assertIn("Signing out doesn't remove them, so on a shared computer clear the text first.", page)
+        self.assertIn("never sent to us until you submit the form", page)
+        self.assertNotIn("Signing out removes it", page)
+
     def test_scripts_never_write_untrusted_text_as_html(self):
         for path in ("assets/js/account-core.js", "assets/js/site-header.js", "assets/js/edit-mode.js", "assets/js/activity.js", "account/account.js", "admin/admin.js", "admin/moderation.js", "community/qotw.js", "roster-review/account.js", "admin/content.js", "assets/js/beta-notice.js"):
             self.assertNotRegex(self.read(path), r"innerHTML|outerHTML|insertAdjacentHTML|document\.write", path)
