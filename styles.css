@@ -626,3 +626,10 @@ footer .brand{min-height:44px}
 .site-header.has-nav-toggle .brand-name{display:none}
 }
 .community-support{margin:22px 0 0;color:#aab8c9;font-size:13px;overflow-wrap:anywhere}.community-support a{display:inline-block;padding:14px 0;line-height:18px;color:var(--blue);font-weight:600}
+
+/* Forms with two routes (Roster review, Question of the Week): "Send with my account" and email side by side, stacked on phones. */
+.route-block{margin-top:22px}.route-buttons{margin-top:0}.route-buttons .button{min-height:44px;justify-content:center}
+.route-note{max-width:720px;margin:14px 0 0;color:#aab8c9;font-size:12px}.route-note span{display:block}.route-note span+span{margin-top:6px}
+.route-status{margin:10px 0 0;overflow-wrap:anywhere}.route-status:empty{display:none}
+.route-block .account-error{margin:12px 0 0}
+@media(max-width:560px){.route-buttons{flex-direction:column;align-items:stretch}.route-buttons .button{width:100%}}

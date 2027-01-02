@@ -54,13 +54,12 @@ const psql = (sql) => execFileSync("docker", ["exec", "supabase_db_holotable-cha
     await signIn("listener@example.test");
     // Roster page in the exact state from the bug report (withdrawn request, empty profile).
     await page.goto(BASE + "/roster-review/index.html", { waitUntil: "networkidle" });
-    await scan("roster page (withdrawn request, empty profile)", () => page.waitForSelector("#rr-edit"));
-    check((await page.textContent("#rr-view")).includes("Request a roster review"), tag("the roster heading still shows"));
-    await page.click("#rr-edit");
-    await page.fill("#rr-ally-code", "123456789");  // required, like the goals
-    await page.fill("#rr-goals", "A required-only fictional request.");
-    await page.click("#rr-save");
-    await page.waitForFunction(() => document.getElementById("rr-status").textContent.startsWith("Request sent"));
+    await scan("roster page (withdrawn request, empty profile)", () => page.waitForSelector("button#roster-account-route"));
+    check(await page.isVisible("#roster-review-form") && (await page.textContent("#roster-routes")).includes("Send with my account"), tag("the roster form and both routes still show"));
+    await page.fill("#ally-code", "123456789");  // required, like the goals
+    await page.fill("#goals", "A required-only fictional request.");
+    await page.click("#roster-account-route");
+    await page.waitForFunction(() => document.getElementById("roster-route-status").dataset.kind === "success");
     await scan("roster page (open request with only required fields)", () => page.waitForSelector("#rr-view .qotw-status"));
     await page.goto(BASE + "/account/index.html", { waitUntil: "networkidle" });
     await scan("account page and activity (empty profile)", () => page.waitForSelector("#account-signed-in:not([hidden])"));

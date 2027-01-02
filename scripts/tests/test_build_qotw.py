@@ -124,6 +124,26 @@ class ExtractionTests(unittest.TestCase):
             self.assertEqual(builder.extract_question(notes[number]), question)
 
 
+class TwoRouteMarkupTests(unittest.TestCase):
+    """The answer form shows both routes to everyone; the email route is still a plain mailto link."""
+
+    def test_the_page_has_the_form_and_both_routes(self):
+        question = builder.Question(9, "Episode nine", 'Which "droid" & why?')
+        html_text = builder.render_current(question)
+        self.assertIn('id="qotw-answer-input"', html_text)
+        self.assertIn('id="qotw-ign"', html_text)
+        self.assertIn('href="../account/">Sign in to send with your account</a>', html_text)
+        self.assertIn('id="qotw-email-answer" href="mailto:', html_text)
+        self.assertIn("Answers sent with your account are saved, can be edited until the question closes, and are shown on the site once it closes.", html_text)
+        self.assertIn("Emailed answers only reach the crew.", html_text)
+        self.assertIn('data-question="Which &quot;droid&quot; &amp; why?"', html_text)
+
+    def test_the_email_body_is_unchanged(self):
+        question = builder.Question(9, "Episode nine", "A question?")
+        self.assertEqual(builder.email_body(question),
+                         "Permanent question ID: QotW #9\n\nQuestion:\nA question?\n\nIn-game name (optional):\n\n\nYour answer:\n")
+
+
 class RotationTests(unittest.TestCase):
     def setUp(self):
         self.payload = {
@@ -157,7 +177,7 @@ class RotationTests(unittest.TestCase):
         self.assertIn((4, "Episode title 4"), state.without_question)
         page = builder.render_page(state)
         self.assertIn("Feed question three?", page)
-        self.assertIn("Submit Your Answer", page)
+        self.assertIn("Open email draft", page)
 
     def test_episode_marked_as_having_no_question_does_not_warn(self):
         self.episodes.append(episode(4))
@@ -182,7 +202,7 @@ class RotationTests(unittest.TestCase):
         self.assertEqual(state.current.id, "QotW #8")
         self.assertEqual([q.episode for q in state.archive], [7, 6, 5, 4, 3, 2])
         page = builder.render_page(state)
-        self.assertEqual(page.count("Submit Your Answer"), 1)
+        self.assertEqual(page.count("Open email draft"), 1)
         for number in range(4, 8):
             self.assertEqual(page.count(f"Gap question {number}?"), 1)
 
