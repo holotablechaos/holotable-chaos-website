@@ -383,6 +383,9 @@ footer .brand{min-height:44px}
 /* ---------- Admin: QotW answers and roster requests ---------- */
 .admin-answer-list{margin-top:14px}
 .admin-answer-list .admin-row-actions{justify-content:space-between;align-items:center;margin-top:6px}
+.admin-answer-list .qotw-answer-buttons{display:flex;gap:10px;margin-left:auto}
+.admin-answer-list .admin-row-actions .button{min-height:44px;flex:0 0 auto}
+@media(max-width:600px){.admin-answer-list .admin-row-actions{flex-direction:column;align-items:flex-start;gap:8px}.admin-answer-list .qotw-answer-buttons{flex-wrap:wrap;margin-left:0;max-width:100%}}
 .admin-row-actions .button.is-active{border-color:#f5b94a88;color:#f5c66f}
 .admin-roster-row{grid-template-columns:minmax(0,1fr) minmax(0,240px);align-items:start}
 .admin-roster-row .detail-list{margin-top:10px}

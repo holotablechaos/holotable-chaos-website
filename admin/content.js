@@ -98,7 +98,8 @@
             el("div", { className: "qotw-answer-head" }, [A.personChip(row.author, { size: 32 }),
               el("span", { className: "card-kicker", text: `QOTW #${row.episode}${row.open ? " · OPEN" : ""}` })]),
             el("p", { className: "qotw-answer-body", text: row.answer }),
-            el("div", { className: "admin-row-actions" }, [el("span", { className: "field-help", text: `${row.votes} upvote${row.votes === 1 ? "" : "s"} · ${A.formatDate(row.updated_at)}` }), feature,
+            el("div", { className: "admin-row-actions" }, [el("span", { className: "field-help", text: `${row.votes} upvote${row.votes === 1 ? "" : "s"} · ${A.formatDate(row.updated_at)}` }),
+              el("div", { className: "qotw-answer-buttons" }, [feature,
               el("button", { type: "button", className: "button button-outline button-danger", text: "Delete", "aria-label": `Delete ${A.displayName(row.author)}'s answer to QotW #${row.episode}`,
                 onclick: async () => {
                   const go = await window.HCEdit.confirm({ title: "Delete this answer?", danger: true, confirmLabel: "Delete", cancelLabel: "Cancel",
@@ -109,7 +110,7 @@
                   status.textContent = "Answer deleted.";
                   status.dataset.kind = "success";
                   load();
-                } })]),
+                } })])]),
           ]);
         }) : [el("li", { className: "empty-note", text: "No answers yet." })]));
       }
