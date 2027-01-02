@@ -63,6 +63,18 @@
                 status.textContent = "Notes saved.";
                 status.dataset.kind = "success";
               } }),
+              el("button", { type: "button", className: "button button-outline button-danger", id: `ga-delete-${id}`, text: "Delete",
+                "aria-label": `Delete ${row.name}'s guest application`, onclick: async (event) => {
+                  const opener = event.currentTarget;
+                  const topic = String(row.topic || "").replace(/\s+/g, " ").trim();
+                  const go = await window.HCEdit.confirm({ title: "Delete this guest application?", danger: true, confirmLabel: "Delete application", cancelLabel: "Cancel",
+                    message: `Name: ${row.name}. Topic: ${topic.length > 160 ? topic.slice(0, 157) + "…" : topic}. Status: ${LABEL[row.status]}. This permanently deletes the application and its notes and can't be undone.` });
+                  if (!go) { opener.focus(); return; }
+                  const result = await rpc("admin_delete_guest_application", { p_id: row.id });
+                  if (result.ok) { status.textContent = "Application deleted."; status.dataset.kind = "success"; }
+                  await Promise.all([refreshCount(), load()]);   // a failed delete (already gone, rate limit) still refreshes the list
+                  if (tab) tab.focus();
+                } }),
             ]),
           ]);
         }) : [el("li", { className: "empty-note", text: "No applications here." })]));
